@@ -49,6 +49,10 @@ read-only by design: your agent cannot send WhatsApp messages through it.
 
 Details: [privacy and storage](https://wa2agent.link/privacy).
 
+## Try it without an invite
+
+A public demo with fictional chats: connect any MCP client to `https://demo.wa2agent.link/mcp` with the public key on [wa2agent.link/demo](https://wa2agent.link/demo). Read-only, synthetic data only.
+
 ## Other ways to connect WhatsApp to AI
 
 Comparing options? [Awesome WhatsApp MCP](https://github.com/rosroyros/awesome-whatsapp-mcp) lists self-hosted servers, hosted services, the Business API and the free export route, with their risks. It also has a free skill that reads WhatsApp chat exports, no account needed.
