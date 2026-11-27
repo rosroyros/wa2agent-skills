@@ -109,6 +109,18 @@ message and an export email in new sessions.
 
 ## Agent guides
 
+Step-by-step guides, also in [docs/](docs/README.md):
+
+- [Claude Code](https://wa2agent.link/connect/claude)
+- [Codex](https://wa2agent.link/connect/codex)
+- [Hermes Agent](https://wa2agent.link/connect/hermes)
+- [Cursor](https://wa2agent.link/connect/cursor)
+- [VS Code (GitHub Copilot)](https://wa2agent.link/connect/vscode)
+- [Gemini CLI](https://wa2agent.link/connect/gemini-cli)
+- [OpenClaw](https://wa2agent.link/connect/openclaw)
+- [Kimi Code](https://wa2agent.link/connect/kimi-code)
+- [ZCode (Z.ai)](https://wa2agent.link/connect/zcode)
+- [Grok Build (xAI)](https://wa2agent.link/connect/grok-build)
 - [Muse](https://wa2agent.link/connect/muse)
 - [Instinct](https://wa2agent.link/connect/instinct)
 - [Full setup guide](https://wa2agent.link/docs)
