@@ -1,6 +1,18 @@
 ---
 name: wa2agent-whatsapp
 description: Read the user's WhatsApp chats through wa2agent, a hosted read-only connector. Use when the user wants you to read, summarize or watch their WhatsApp chats or groups (family, school, work), turn WhatsApp messages into tasks, events or follow-ups, or connect WhatsApp to you. It cannot send WhatsApp messages.
+license: MIT-0
+metadata:
+  openclaw:
+    homepage: https://wa2agent.link/docs
+    primaryEnv: WA_VAULT_TOKEN
+    envVars:
+      - name: WA_VAULT_TOKEN
+        required: false
+        description: Access key for direct MCP reads, sent as Authorization Bearer. Not needed for email reads or initial setup.
+      - name: WA2_KEY
+        required: false
+        description: Encryption key from the agent's saved key note, used only for optional local Node decryption. Never send it to the server.
 ---
 
 # Read WhatsApp chats with wa2agent

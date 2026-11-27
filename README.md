@@ -101,6 +101,18 @@ npx skills add rosroyros/wa2agent-skills
 Or copy `skills/wa2agent-whatsapp/` into your agent's skills folder, for
 example `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex).
 
+Install the [Gemini CLI extension](https://geminicli.com/docs/extensions/reference/): `gemini extensions install https://github.com/rosroyros/wa2agent-skills`.
+
+Install from [ClawHub](https://docs.openclaw.ai/clawhub/cli) (after publication): `clawhub install @rosroyros/wa2agent-whatsapp`.
+
+Gemini CLI prompts for your vault MCP URL (`WA_VAULT_URL`) and a secret
+access key (`WA_VAULT_TOKEN`). It loads the existing `skills/` folder.
+For Cursor, the root `.mcp.json` is a template: replace `EXAMPLE` with your
+vault ID in your private installed copy and set `WA_VAULT_TOKEN` in Cursor's
+environment. Keep credentials out of the public repository. In every client,
+keep the separate encryption key note securely so the agent can decrypt
+message text.
+
 Then ask your agent: "Connect my WhatsApp with wa2agent so you can read my
 school and family groups."
 
@@ -131,3 +143,7 @@ Get started at https://wa2agent.link/login. Questions: info@wa2agent.link.
 
 Built and operated by Roy Rosenfeld. Built on open-source WhatsApp connection
 tools, including wacli and whatsmeow.
+
+The repository is [MIT licensed](LICENSE). The published skill bundle in
+`skills/wa2agent-whatsapp/` is [MIT-0 licensed](skills/wa2agent-whatsapp/LICENSE)
+for ClawHub.

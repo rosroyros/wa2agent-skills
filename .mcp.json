@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wa2agent": {
+      "type": "http",
+      "url": "https://vault-EXAMPLE.wa2agent.link/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:WA_VAULT_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "wa2agent",
+  "version": "1.0.0",
+  "description": "A hosted, read-only WhatsApp MCP server for the chats you choose. It cannot send messages.",
+  "mcpServers": {
+    "wa2agent": {
+      "httpUrl": "${WA_VAULT_URL}",
+      "headers": {
+        "Authorization": "Bearer ${WA_VAULT_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Vault MCP URL",
+      "description": "Your vault URL from https://wa2agent.link, in the form https://vault-<id>.wa2agent.link/mcp.",
+      "envVar": "WA_VAULT_URL",
+      "sensitive": false
+    },
+    {
+      "name": "Access key",
+      "description": "The access key from Connect your agent in your vault. Enter only the key, without the Bearer prefix. This is separate from your encryption key note.",
+      "envVar": "WA_VAULT_TOKEN",
+      "sensitive": true
+    }
+  ]
+}
