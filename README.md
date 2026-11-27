@@ -20,6 +20,39 @@ This repo holds the agent skill that sets it up.
 Your agent can then turn school, family and work groups into events, tasks,
 follow-ups and a daily brief.
 
+## Or have your assistant set it up
+
+Copy the prompt for your assistant and paste it into your chat with it: for
+Instinct, in WhatsApp or iMessage; for Muse, in its app or WhatsApp.
+
+### <img src="assets/logos/claude.svg" alt="" width="18" height="18"> Claude Code
+
+```text
+Help me connect my WhatsApp chats to you through wa2agent. Read https://wa2agent.link/connect/claude.md and walk me through it.
+```
+
+### <img src="assets/logos/openai.svg" alt="" width="18" height="18"> Codex
+
+```text
+Help me connect my WhatsApp chats to you through wa2agent. Read https://wa2agent.link/connect/codex.md and walk me through it.
+```
+
+### <img src="assets/logos/instinct.svg" alt="" width="18" height="18"> Instinct
+
+```text
+Help me connect my WhatsApp chats to you through wa2agent. Read https://wa2agent.link/connect/instinct.md and walk me through it.
+```
+
+### <img src="assets/logos/muse.svg" alt="" width="18" height="18"> Muse
+
+```text
+Help me connect my WhatsApp chats to you through wa2agent. Read https://wa2agent.link/connect/muse.md and walk me through it.
+```
+
+### <img src="assets/logos/claude.svg" alt="" width="18" height="18"> Claude and <img src="assets/logos/openai.svg" alt="" width="18" height="18"> ChatGPT
+
+Coming soon. Use Claude Code or Codex today.
+
 ## How is this different from lharries/whatsapp-mcp and other free servers?
 
 Self-hosted servers such as
