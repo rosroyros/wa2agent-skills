@@ -49,7 +49,7 @@ read-only by design: your agent cannot send WhatsApp messages through it.
 
 Details: [privacy and storage](https://wa2agent.link/privacy).
 
-## Try it without an invite
+## Try the demo
 
 A public demo with fictional chats: connect any MCP client to `https://demo.wa2agent.link/mcp` with the public key on [wa2agent.link/demo](https://wa2agent.link/demo). Read-only, synthetic data only.
 
@@ -82,8 +82,7 @@ message and an export email in new sessions.
 
 ## About
 
-wa2agent is invite-only for now; join the waitlist at
-https://wa2agent.link/login. Questions: info@wa2agent.link.
+Get started at https://wa2agent.link/login. Questions: info@wa2agent.link.
 
 Built and operated by Roy Rosenfeld. Built on open-source WhatsApp connection
 tools, including wacli and whatsmeow.

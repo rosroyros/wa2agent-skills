@@ -38,10 +38,9 @@ tool from wa2agent, skip setup and go to "Read messages".
 Do the browser steps for the user only with their permission. Keep the same
 browser session for the whole setup.
 
-1. Sign in: if the user has an invite or sign-in link, open it (the whole
-   link, including everything after `#`). Otherwise the user enters their
-   email at https://wa2agent.link/login and opens the sign-in link. If the
-   page says the email is not invited, they can choose Join the waitlist.
+1. Sign in: if the user has a sign-in link, open it (the whole link,
+   including everything after `#`). Otherwise the user enters their
+   email at https://wa2agent.link/login and opens the sign-in link.
 2. Create the key first: under Create your encryption key, choose Create my
    key. **Save the whole note (the key and the reading page address) in your
    persistent memory now.** It is shown only once. Keys start with `wa2k1_`.
