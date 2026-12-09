@@ -364,8 +364,9 @@ VARIANT_CSS = """
 .th-pop.v-glow::before,.th-pop.v-mesh::before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;
  background:radial-gradient(42% 30% at 78% 22%,var(--b1),transparent 70%),radial-gradient(48% 34% at 18% 82%,var(--b2),transparent 72%),
  radial-gradient(30% 22% at 30% 30%,var(--b3),transparent 70%)}
-.th-pop.v-glow::after,.th-pop.v-mesh::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
- background:url("GRAIN");opacity:.55;mix-blend-mode:overlay}
+.th-pop.v-glow::after,.th-pop.v-mesh::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:url("GRAIN");opacity:.22;will-change:transform}
+.th-pop.v-glow::before,.th-pop.v-mesh::before{will-change:transform}
 .th-pop.v-glow.play::before,.th-pop.v-mesh.play::before{animation:pdrift 9s ease-in-out infinite alternate}
 @keyframes pdrift{from{transform:translate(-4%,3%) rotate(-4deg) scale(1)}to{transform:translate(5%,-4%) rotate(5deg) scale(1.12)}}
 .th-pop.v-glow .lab b{background:var(--a);color:#0b0806}
@@ -407,37 +408,32 @@ def variant_style(variant, kind):
 # Grounded in the chat itself: date-pill labels, chat-bubble jokes, and every number
 # and picture cut out as a sticker (white keyline + drop shadow) on a glowing ground.
 
-KEYLINE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kl" x="-25%" y="-25%" '
-           'width="150%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feComponentTransfer result="d"><feFuncA type="table" tableValues="0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>'
-           '<feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/>'
-           '<feOffset in="d" dy="7" result="s0"/><feFlood flood-color="#000" flood-opacity=".38"/>'
-           '<feComposite in2="s0" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="o"/>'
-           '<feMergeNode in="SourceGraphic"/></feMerge></filter></svg>')
-
 STICKER_CSS = """
 .th-pop.v-sticker{font-family:"Fredoka","Heebo",sans-serif;font-weight:700;isolation:isolate;
  background:radial-gradient(95% 62% at 88% -4%,var(--b1) 0%,transparent 62%),radial-gradient(80% 52% at -6% 104%,var(--b2) 0%,transparent 66%),var(--g)}
-.th-pop.v-sticker::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:url("GRAIN");opacity:.5;mix-blend-mode:overlay}
+.th-pop.v-sticker::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("GRAIN");opacity:.2}
 .th-pop.v-sticker .lab{align-self:center;text-transform:none;letter-spacing:0;margin-bottom:10px}
 .th-pop.v-sticker .lab b{background:#ffffffe6;color:#3b4a54;font:600 15px/1 "Fredoka","Heebo",sans-serif;padding:7px 12px;border-radius:8px;box-shadow:0 1px 1px #0003}
 .th-pop.v-sticker[lang=he] .lab b{font-size:17px}
 .th-pop.v-sticker .who{font-family:"Fredoka","Heebo",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1}
-.th-pop.v-sticker .fig{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--a);filter:url(#kl);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
+.th-pop.v-sticker .fig{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--a);-webkit-text-stroke:11px #fff;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.35);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
 .th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
 .th-pop.v-sticker .line{font-size:20px;opacity:.92}
 .th-pop.v-sticker .note{background:#fff;color:#111b21;font:500 18px/1.35 "Fredoka","Heebo",sans-serif;border-radius:0 14px 14px 14px;padding:10px 14px 11px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
 .th-pop.v-sticker .note::before{content:"";position:absolute;top:0;inset-inline-start:-9px;border-top:12px solid #fff;border-inline-start:10px solid transparent}
 .th-pop.v-sticker[dir=rtl] .note{border-radius:14px 0 14px 14px}
-.th-pop.v-sticker .pic:not(.nokl)>svg,.th-pop.v-sticker .del,.th-pop.v-sticker .qrbox{filter:url(#kl)}
+/* outlines drawn as strokes, not an SVG filter: a filter over moving parts re-renders every frame and stutters */
+.th-pop.v-sticker .pic:not(.nokl) svg :is(.acc,.fill,.pz):not(text){stroke:#fff;stroke-width:9px;stroke-linejoin:round;paint-order:stroke}
+.th-pop.v-sticker .del,.th-pop.v-sticker .qrbox{border:5px solid #fff;box-shadow:0 7px 0 rgba(0,0,0,.35)}
 .th-pop.v-sticker .pic{padding:12px}
 .th-pop.v-sticker .board .r{font-family:"Fredoka","Heebo",sans-serif;font-weight:600}
 .th-pop.v-sticker .board .r.top .bar{background:var(--a)}.th-pop.v-sticker .board .r.top{color:var(--g)}
 .th-pop.v-sticker .aw .r bdi{font-family:"Fredoka","Heebo",sans-serif}
 .th-pop.v-sticker .aw .r span{font-family:"Fredoka","Heebo",sans-serif;font-weight:600}
-.th-pop.v-sticker .punch{font-family:"Fredoka","Heebo",sans-serif;filter:url(#kl);background:var(--a);color:var(--g);transform:rotate(-2deg)}
+.th-pop.v-sticker .punch{font-family:"Fredoka","Heebo",sans-serif;border:5px solid #fff;box-shadow:0 7px 0 rgba(0,0,0,.35);background:var(--a);color:var(--g);transform:rotate(-2deg)}
 .th-pop.v-sticker .send{font-family:"Fredoka","Heebo",sans-serif;font-weight:500;box-shadow:0 3px 3px #0004}
-.th-pop.v-sticker .qrbox{border:0}
+
 .th-pop.v-sticker .ghostyear{font-family:"Fredoka",sans-serif;font-weight:700;opacity:.1;font-size:150px}
 .th-pop.v-sticker .pic div[dir]{font-family:"Fredoka","Rubik",sans-serif!important;font-weight:700!important}
 .th-pop.v-sticker svg text.ml{fill:var(--i);opacity:.85}.th-pop.v-sticker svg text.cm{fill:var(--g)}

@@ -564,7 +564,7 @@ def render_slides(stats, notes=None, theme="chat"):
             cls = f"th-pop v-{theme}"
             style = f' style="{pop.variant_style(theme, s["kind"])}"'
         out.append(f'<section class="slide {cls}" dir="{"rtl" if rtl else "ltr"}" lang="{lang}"{style}>'
-                   f'<div class="prog">{prog}</div>{pop.KEYLINE if theme == "sticker" else ""}{fn(s, i, len(slides), meta)}</section>')
+                   f'<div class="prog">{prog}</div>{fn(s, i, len(slides), meta)}</section>')
     return BASE_CSS + css, out
 
 
@@ -587,6 +587,7 @@ var dm=/d=(\\d+)/.exec(location.hash),DWELL=dm?+dm[1]:5000;
 function fit(){var k=Math.min(innerWidth/405,innerHeight/720);st.style.transform='scale('+k+')';}
 function show(n){if(n<0)n=0;if(n>=S.length){n=S.length-1;}S.forEach(function(s,j){s.classList.toggle('cur',j===n);s.classList.remove('play');});
  void S[n].offsetWidth;S[n].classList.add('play');i=n;clearTimeout(t);if(n<S.length-1&&!/auto=0/.test(location.hash))t=setTimeout(function(){show(i+1)},DWELL);}
+window.wrappedShow=show;window.wrappedCount=S.length;
 if(/all/.test(location.hash)){document.body.classList.add('all');return;}
 fit();addEventListener('resize',fit);
 st.addEventListener('click',function(e){var r=st.getBoundingClientRect(),left=e.clientX<r.left+r.width/3;show(i+((left!==rtl)?-1:1));});
