@@ -361,7 +361,8 @@ def analyze(path, year=None, name=None):
         if jm:
             for who in re.split(r",\s*|\s+and\s+", jm.group("added") or jm.group("joined") or ""):
                 who = _name(who)
-                if who and who != "you" and who not in people:
+                # Skip the exporter ("you") and WhatsApp's "and 4 others" summary.
+                if who and who.lower() != "you" and not re.fullmatch(r"\d+ others?", who) and who not in people:
                     lurkers.add(who)
         lm = LEFT_RE.match(line)
         if lm:
@@ -391,10 +392,12 @@ def analyze(path, year=None, name=None):
     active = [x for x in out_people if x["messages"] >= 1]
     speed_pool = [x for x in out_people if x["median_reply_seconds"] is not None]
     ghost = min(active, key=lambda x: (x["messages"], x["name"])) if len(active) > 1 else None
+    # A silent member saved only as a phone number would put that number on a slide.
+    named_lurkers = sorted(x for x in lurkers if not re.fullmatch(r"[+\d\s\u2010-\u2015()-]{7,}", x))
     awards = {
         "loudest": out_people[0]["name"],
-        "ghost": (sorted(lurkers)[0] if lurkers else (ghost["name"] if ghost else None)),
-        "ghost_is_silent": bool(lurkers),
+        "ghost": (named_lurkers[0] if named_lurkers else (ghost["name"] if ghost else None)),
+        "ghost_is_silent": bool(named_lurkers),
         "night_owl": (best("night", minimum=5) or {}).get("name"),
         "early_bird": (best("morning_starts") or {}).get("name"),
         "comedian": (best("laughs_received", minimum=5) or {}).get("name"),
