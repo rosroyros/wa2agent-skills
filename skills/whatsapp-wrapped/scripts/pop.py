@@ -283,9 +283,10 @@ def pop(s, i, n, m):
     if k == "ghost":
         return lab + _fig(s["figure"], ".1s", 190) + _who(s["winner"], ".4s") + _note(s, ".6s") + _eyes()
     if k == "emoji":
-        rest = "  ".join(f'{e} {c}' for e, c in s["rows"])
-        return (lab + _burst(s["figure"]) + f'<div class="line up" style="--d:.5s;font-size:40px;line-height:1">{_e(s["line"])}</div>'
-                + f'<div class="line up" style="--d:.7s;font-size:17px;opacity:.85">{_e(rest)}</div>' + _note(s))
+        # The runners-up get real room: big emoji, count underneath.
+        rest = "".join(f'<span class="er"><b>{_e(e)}</b>{_e(c)}</span>' for e, c in s["rows"])
+        return (lab + _burst(s["figure"]) + f'<div class="line up" style="--d:.4s;font-size:40px;line-height:1">{_e(s["line"])}</div>'
+                + f'<div class="erow up" style="--d:.55s">{rest}</div>' + _note(s))
     if k == "speed":
         return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", _size(s["figure"], FIG_STEPS)) + _note(s, ".6s") + _bolt()
     if k in ("night", "laugh", "voice", "media", "essay", "regret"):
@@ -335,6 +336,7 @@ STICKER_CSS = """
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
 .th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
 .th-pop.v-sticker .line{font-size:20px;opacity:.92}
+.th-pop .erow{display:flex;justify-content:center;gap:18px;margin-top:14px}.th-pop .erow .er{display:flex;flex-direction:column;align-items:center;font:600 16px/1 "Fredoka","Heebo",sans-serif;opacity:.9}.th-pop .erow .er b{font-size:44px;line-height:1.1;margin-bottom:4px}
 .th-pop.v-sticker .note{background:#fff;color:#111b21;font:600 23px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 16px 16px 16px;padding:12px 16px 13px;margin-block:6px 4px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
 .th-pop.v-sticker .note::before{content:"";position:absolute;top:0;inset-inline-start:-9px;border-top:12px solid #fff;border-inline-start:10px solid transparent}
 .th-pop.v-sticker[dir=rtl] .note{border-radius:14px 0 14px 14px}

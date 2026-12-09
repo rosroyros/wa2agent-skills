@@ -84,6 +84,9 @@ Rules for the jokes:
 - Leave an award out when its messages give you nothing true and funny. The
   slide still shows the fact, which is better than a guess.
 - No private details from messages (health, money, fights) in the slides.
+- Nothing tied to a bad memory: war, alarms, attacks, illness, accidents,
+  deaths, someone's sick leave. Skip those messages even if they are funny;
+  a Wrapped should feel good to look back on.
 - Write in the group's language, the way people in that group type: short,
   plain, a little loose. One idea per line. No slogans, no "Not X. Y.", no
   lists of three, no puns stacked on puns.
