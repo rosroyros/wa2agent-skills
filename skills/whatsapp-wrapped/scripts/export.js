@@ -79,6 +79,14 @@ async function frames(page, k, seconds, fps, sink) {
   for (let i = 0; i < pick.length; i++) await frames(page, pick[i], secs[i] || 1.5, 12, gif.ff.stdin);
   gif.ff.stdin.end();
   await gif.done;
+  // Same loop as a short silent MP4, rendered from full-size frames: Telegram and some phones
+  // show a .gif as a still photo, but play a short muted video as a looping animation.
+  const tmp4 = ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+    path.join(outDir, 'teaser.mp4')]);
+  for (let i = 0; i < pick.length; i++) await frames(page, pick[i], secs[i] || 1.5, FPS, tmp4.ff.stdin);
+  tmp4.ff.stdin.end();
+  await tmp4.done;
 
   // 3. Full video.
   const mp4 = ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
@@ -89,5 +97,5 @@ async function frames(page, k, seconds, fps, sink) {
   await mp4.done;
 
   await b.close();
-  console.log(`Wrote ${n} slides, teaser.gif and wrapped.mp4 to ${outDir}`);
+  console.log(`Wrote ${n} slides, teaser.gif, teaser.mp4 and wrapped.mp4 to ${outDir}`);
 })().catch((e) => { console.error(e.message); process.exit(1); });

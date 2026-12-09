@@ -87,6 +87,8 @@ It writes:
 
 - `teaser.gif`: a 6-second loop (cover, two awards, the last slide). GIFs play
   by themselves in a WhatsApp chat, so this is what gets people to look.
+- `teaser.mp4`: the same loop as a short silent video. Use it where a .gif
+  shows as a still photo (Telegram does this).
 - `summary.png`: every award on one image, ending with the prompt and QR.
 - `wrapped.mp4`: the whole story as a video, for WhatsApp Status.
 - `slide-01.png` ...: each slide alone, if someone wants one.

@@ -18,10 +18,10 @@ def _e(x):
     return html.escape(str(x))
 
 
-KIND_PAL = {"cover": "orange", "numbers": "black", "peak": "yellow", "loudest": "pink", "ghost": "paper",
+KIND_PAL = {"cover": "black", "numbers": "black", "peak": "yellow", "loudest": "pink", "ghost": "paper",
             "emoji": "lime", "night": "cobalt", "laugh": "yellow", "last": "black", "speed": "orange",
             "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "titles": "black",
-            "roast": "cobalt", "cta": "paper"}
+            "roast": "cobalt", "cta": "black"}
 
 POP_CSS = """
 .th-pop{background:var(--g);color:var(--i);font-family:"Archivo Black","Rubik","Heebo",sans-serif;font-weight:900;
@@ -416,7 +416,7 @@ CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂
 AV = ["#25D366", "#FF7A59", "#53BDEB", "#FFB020", "#C8326E", "#0FA3A3", "#E2341D", "#C8F031"]
 
 CARD_CSS = """
-.lp{width:405px;height:720px;position:relative;overflow:hidden;background:radial-gradient(120% 70% at 85% -5%,#145C4C 0%,#0B3D33 55%),#0B3D33;color:#fff;font-family:"Heebo",sans-serif;
+.lp{width:405px;height:720px;position:relative;overflow:hidden;background:radial-gradient(95% 62% at 88% -4%,#0FA36B66 0%,transparent 62%),radial-gradient(80% 52% at -6% 104%,#075E5499 0%,transparent 66%),#04332C;color:#fff;font-family:"Heebo",sans-serif;
  display:flex;flex-direction:column;padding:30px 24px 20px}
 .lp .yr{font:700 14px/1 "Heebo",sans-serif;color:#25D366;letter-spacing:.01em}
 .lp .gname{font:800 38px/1.02 "Heebo",sans-serif;letter-spacing:-.02em;margin:10px 0 6px;text-wrap:balance}.lp .gname .em{font-size:.6em}
