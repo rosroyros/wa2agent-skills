@@ -246,7 +246,7 @@ def analyze(path, year=None, name=None):
     people = collections.defaultdict(lambda: {
         "messages": 0, "words": 0, "media": 0, "voice": 0, "photo": 0, "video": 0, "sticker": 0,
         "deleted": 0, "edited": 0, "links": 0, "night": 0, "morning_starts": 0, "laughs_given": 0,
-        "laughs_received": 0, "killers": 0, "reply_gaps": [], "emoji": collections.Counter(),
+        "laughs_received": 0, "reply_gaps": [], "emoji": collections.Counter(),
         "longest": 0, "longest_text": "", "first_seen": None, "last_seen": None,
     })
     by_day = collections.Counter()
@@ -305,12 +305,6 @@ def analyze(path, year=None, name=None):
                 p["reply_gaps"].append(gap)
         prev = m
 
-    # Conversation killer: last message before a silence of 12+ hours
-    # (the 3 longest such silences of each person count).
-    for a, b in zip(msgs, msgs[1:]):
-        if (b["when"] - a["when"]).total_seconds() >= 12 * 3600:
-            people[a["sender"]]["killers"] += 1
-
     # Members seen only in system lines (added/joined) with zero messages.
     lurkers = set()
     for when, line in system:
@@ -357,7 +351,6 @@ def analyze(path, year=None, name=None):
         "night_owl": (best("night", minimum=5) or {}).get("name"),
         "early_bird": (best("morning_starts") or {}).get("name"),
         "comedian": (best("laughs_received", minimum=5) or {}).get("name"),
-        "conversation_killer": (best("killers", minimum=3) or {}).get("name"),
         "essayist": (best("longest") or {}).get("name"),
         "voice_note_villain": (best("voice", minimum=3) or {}).get("name"),
         "media_machine": (best("media") or {}).get("name"),
@@ -394,7 +387,6 @@ def analyze(path, year=None, name=None):
         "awards": awards,
         "busiest_day_sample": day_texts.get(busiest_day, [])[:60],
         "notes_needed": {
-            "roast": "One kind, funny sentence about this group's year (max 20 words).",
             "busiest_day_topic": "What the busiest day was about, from busiest_day_sample (max 8 words).",
             "award_lines": "Optional: {award_key: short funny line} for any award, max 12 words each.",
         },

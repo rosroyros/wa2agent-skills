@@ -19,9 +19,8 @@ def _e(x):
 
 
 KIND_PAL = {"cover": "black", "numbers": "black", "peak": "yellow", "loudest": "pink", "ghost": "paper",
-            "emoji": "lime", "night": "cobalt", "laugh": "yellow", "last": "black", "speed": "orange",
-            "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "titles": "black",
-            "roast": "cobalt", "cta": "black"}
+            "emoji": "lime", "night": "cobalt", "laugh": "yellow", "speed": "orange",
+            "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "titles": "black", "cta": "black"}
 
 POP_CSS = """
 .th-pop{background:var(--g);color:var(--i);font-family:"Archivo Black","Rubik","Heebo",sans-serif;font-weight:900;
@@ -85,7 +84,6 @@ bdi{unicode-bidi:isolate}
  border-inline-start:10px solid var(--c);border-bottom:2px solid color-mix(in srgb,var(--i) 25%,transparent)}
 .th-pop .aw .r bdi{font-size:30px;line-height:1.05}.th-pop .aw .r span{color:var(--i);opacity:.8}
 .th-pop .aw .r span{font:800 16px/1.2 "Archivo","Heebo",sans-serif;opacity:.85}
-.th-pop .punch{text-wrap:balance;max-width:100%;background:var(--a);color:var(--g);align-self:flex-start;padding:8px 14px 10px;border-radius:6px;line-height:1.05}
 .th-pop .send{background:#D9FDD3;color:#111b21;border-radius:16px 16px 16px 3px;padding:14px 16px;font:600 19px/1.35 "Heebo","Archivo",sans-serif;box-shadow:5px 5px 0 var(--i)}
 .th-pop[dir=rtl] .send{border-radius:16px 16px 3px 16px;box-shadow:-5px 5px 0 var(--i)}
 .th-pop .send .url{display:block;font-weight:800;color:#0b6b52;font-size:30px;margin-top:6px;letter-spacing:-.01em}
@@ -206,6 +204,10 @@ def _moon():
                 '<g class="in bob" style="--d:.1s"><circle class="acc" cx="180" cy="125" r="110" mask="url(#moonm)"/></g>', "0 0 360 250")
 
 
+DELETED = {"en": "This message was deleted", "he": "ההודעה הזו נמחקה"}
+LAUGH = {"en": "HAHAHA", "he": "חחחחחח"}
+
+
 def _marquee(word):
     row = (" " + word) * 8
     font = "400 104px/1 Anton,sans-serif" if word.isascii() else "900 120px/1 Rubik,Heebo,sans-serif"
@@ -213,12 +215,6 @@ def _marquee(word):
         f'<div style="white-space:nowrap;font:{font};opacity:{.95 if k == 0 else .3}" dir="ltr">'
         f'<div class="mq{" rev" if k else ""}" style="display:inline-block">{row}{row}</div></div>' for k in range(2))
     return f'<div class="pic" style="flex-direction:column;align-items:flex-start;margin-inline:-26px;overflow:hidden">{rows}</div>'
-
-
-def _dots():
-    return _pic('<g class="in" style="--d:.2s">'
-                f'<path class="acc" d="{_bubble(0, 0, 325, 160, 70, 70, 114, 14, 212)}"/>'
-                '<circle class="gnd in" style="--d:.7s" cx="162" cy="80" r="44"/></g>', "0 0 325 215")
 
 
 def _bolt():
@@ -261,28 +257,6 @@ def _deleted(text):
         for k in range(3)) + "</div>")
 
 
-def _quote():
-    return ('<svg class="in" viewBox="0 0 200 160" style="--d:.05s;width:110px;height:88px;flex:0 0 auto">'
-            '<path class="acc" d="M10 150 V90 Q10 20 80 10 V40 Q45 50 45 85 H80 V150Z M110 150 V90 Q110 20 180 10 V40 Q145 50 145 85 H180 V150Z"/></svg>')
-
-
-DELETED = {"en": "This message was deleted", "he": "ההודעה הזו נמחקה"}
-LAUGH = {"en": "HAHAHA", "he": "חחחחחח"}
-
-
-def _split_last(text):
-    """Split a joke at its last sentence break so the payoff gets its own block."""
-    parts = re.split(r"(?<=[.!?])\s+|\.\s*$", text.strip())
-    parts = [p for p in parts if p]
-    if len(parts) >= 2:
-        return " ".join(parts[:-1]), parts[-1]
-    # Hebrew notes often skip the full stop: split before a leading "ו" clause.
-    m = re.search(r"\.\s+|\s(?=ו\S)", text)
-    if m and m.start() > 10:
-        return text[:m.start()].strip(" ."), text[m.end():].strip()
-    return text, ""
-
-
 def pop(s, i, n, m):
     rtl = m["rtl"]
     lang = "he" if rtl else "en"
@@ -314,8 +288,8 @@ def pop(s, i, n, m):
                 + f'<div class="line up" style="--d:.7s;font-size:17px;opacity:.85">{_e(rest)}</div>' + _note(s))
     if k == "speed":
         return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", _size(s["figure"], FIG_STEPS)) + _bolt() + _note(s)
-    if k in ("night", "laugh", "last", "voice", "media", "essay", "regret"):
-        pic = {"night": _moon, "laugh": lambda: _marquee(LAUGH[lang]), "last": _dots, "voice": _waves,
+    if k in ("night", "laugh", "voice", "media", "essay", "regret"):
+        pic = {"night": _moon, "laugh": lambda: _marquee(LAUGH[lang]), "voice": _waves,
                "media": _polaroids, "essay": lambda: _essay(rtl), "regret": lambda: _deleted(DELETED[lang])}[k]()
         return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", 120) + _line(s, ".5s", s["figure"]) + pic + _note(s)
     if k == "titles":
@@ -324,13 +298,6 @@ def pop(s, i, n, m):
         rows = "".join(f'<div class="r up" style="--d:{.2 + j * .08:.2f}s;--c:{cols[j % 8]}">'
                        f'<bdi>{_e(a)}</bdi><span>{_e(b)}</span></div>' for j, (a, b) in enumerate(s["rows"][:8]))
         return lab + f'<div class="aw">{rows}</div>'
-    if k == "roast":
-        head, punch = _split_last(s["note"])
-        px = 36 if len(head) < 60 else 30 if len(head) < 100 else 24
-        out = lab + '<div style="flex:1"></div>' + _quote() + f'<div class="in" style="font-size:{px}px;line-height:1.12;--d:.3s">{_e(head)}</div>'
-        if punch:
-            out += f'<div class="punch in" style="font-size:{min(px + 10, 46)}px;--d:.9s">{_e(punch)}</div>'
-        return out + '<div style="flex:1.4"></div>'
     if k == "cta":
         big = s["figure"]
         if lang == "he":  # keep "ל-AI" together on the second line
@@ -379,7 +346,6 @@ STICKER_CSS = """
 .th-pop.v-sticker .board .r.top .bar{background:var(--a)}.th-pop.v-sticker .board .r.top{color:var(--g)}
 .th-pop.v-sticker .aw .r bdi{font-family:"Fredoka","Heebo",sans-serif}
 .th-pop.v-sticker .aw .r span{font-family:"Fredoka","Heebo",sans-serif;font-weight:600}
-.th-pop.v-sticker .punch{font-family:"Fredoka","Heebo",sans-serif;border:5px solid #fff;box-shadow:0 7px 0 rgba(0,0,0,.35);background:var(--a);color:var(--g);transform:rotate(-2deg)}
 .th-pop.v-sticker .send{font-family:"Fredoka","Heebo",sans-serif;font-weight:500;box-shadow:0 3px 3px #0004}
 
 .th-pop.v-sticker .ghostyear{font-family:"Fredoka",sans-serif;font-weight:700;opacity:.1;font-size:150px}
@@ -411,7 +377,7 @@ def sticker_style(kind):
 # One row per person: the emoji of their first award, their name, the awards they won.
 # It ends with the prompt and QR, so this is the image people forward to their own AI.
 
-CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂", "last": "🎤", "speed": "⚡",
+CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂", "speed": "⚡",
              "voice": "🎙️", "media": "📸", "essay": "📜", "regret": "🫣"}
 AV = ["#25D366", "#FF7A59", "#53BDEB", "#FFB020", "#C8326E", "#0FA3A3", "#E2341D", "#C8F031"]
 

@@ -1,6 +1,6 @@
 ---
 name: whatsapp-wrapped
-description: Make a "WhatsApp Wrapped" year-in-review for one WhatsApp group from its chat export, with kind, funny awards (Most Messages, The Silent Reader, Emoji of the Year, Night Shift, Made Us Laugh, The Last Word, Voice Notes) as story slides, an animated GIF, a video and a one-image summary. Use when the user asks for a WhatsApp Wrapped, group chat stats, who talks most in a group, most used emoji, or a recap or roast of a WhatsApp group.
+description: Make a "WhatsApp Wrapped" year-in-review for one WhatsApp group from its chat export, with kind, funny awards (Most Messages, The Silent Reader, Emoji of the Year, Night Shift, Made Us Laugh, Voice Notes) as story slides, an animated GIF, a video and a one-image summary. Use when the user asks for a WhatsApp Wrapped, group chat stats, who talks most in a group, most used emoji, or a recap or roast of a WhatsApp group.
 ---
 
 # WhatsApp Wrapped
@@ -44,7 +44,6 @@ Read `stats.json`. Write `notes.json`:
 
 ```json
 {
-  "roast": "One kind, funny sentence about the group's year (max 20 words)",
   "busiest_day_topic": "What the busiest day was about, from busiest_day_sample (max 8 words)",
   "award_lines": {"loudest": "max 12 words", "ghost": "max 12 words"}
 }

@@ -27,19 +27,17 @@ COPY = {
         "emoji_label": "Emoji of the Year", "emoji_line": "Sent {n} times.",
         "night_label": "Night Shift", "night_line": "{n} messages between midnight and 5 am.",
         "laugh_label": "Made Us Laugh", "laugh_line": "{n} times someone laughed right after their message.",
-        "last_label": "The Last Word", "last_line": "{n} times the last message before the chat went quiet.",
         "speed_label": "Fastest Reply", "speed_line": "Usually answers within {t}.",
         "voice_label": "Voice Notes", "voice_line": "{n} voice notes.",
         "media_label": "Photo Album", "media_line": "{n} photos, videos and stickers.",
         "essay_label": "Longest Message", "essay_line": "{n} words in one message.",
         "regret_label": "Second Thoughts", "regret_line": "{n} messages deleted.",
         "titles_label": "An award for everyone",
-        "roast_label": "The year in one line",
         "cta_label": "Want one for your group?", "cta_big": "Send this to your AI:",
         "cta_prompt": "Make a WhatsApp Wrapped for my group:", "card_forward": "Want one for your group?", "card_send": "Forward this image to your AI.", "cta_small": "Works with ChatGPT, Claude, Gemini and other agents.",
         "sec": "{n} seconds", "min": "{n} minutes", "min1": "a minute", "hour": "{n} hours",
         "t_messages": "Most Messages", "t_night": "Night Shift", "t_morning_starts": "Opens the Day",
-        "t_laughs_received": "Made Us Laugh", "t_killers": "The Last Word", "t_voice": "Voice Notes",
+        "t_laughs_received": "Made Us Laugh", "t_voice": "Voice Notes",
         "t_media": "Photo Album", "t_longest": "Longest Message", "t_deleted": "Second Thoughts", "t_links": "Link Sharer",
         "t_speed": "Fastest Reply", "t_quiet": "The Silent Reader", "t_rank": "#{n} in messages",
         "months": "January February March April May June July August September October November December".split(),
@@ -56,19 +54,17 @@ COPY = {
         "emoji_label": "האימוג'י של השנה", "emoji_line": "{n} פעמים.",
         "night_label": "משמרת לילה", "night_line": "{n} הודעות בין חצות לחמש בבוקר.",
         "laugh_label": "פרס הצחוק", "laugh_line": "{n} פעמים מישהו צחק מיד אחרי ההודעה.",
-        "last_label": "פרס המילה האחרונה", "last_line": "{n} פעמים ההודעה האחרונה לפני שהקבוצה שקטה.",
         "speed_label": "פרס התגובה המהירה", "speed_line": "תשובה בדרך כלל תוך {t}.",
         "voice_label": "פרס ההקלטות", "voice_line": "{n} הודעות קוליות.",
         "media_label": "פרס האלבום", "media_line": "{n} תמונות, סרטונים ומדבקות.",
         "essay_label": "פרס המגילה", "essay_line": "{n} מילים בהודעה אחת.",
         "regret_label": "פרס המחשבה השנייה", "regret_line": "{n} הודעות נמחקו.",
         "titles_label": "פרס לכל אחד",
-        "roast_label": "השנה במשפט אחד",
         "cta_label": "רוצים כזה לקבוצה שלכם?", "cta_big": "שלחו את זה ל-AI שלכם:",
         "cta_prompt": "תכין לי WhatsApp Wrapped לקבוצה:", "card_forward": "רוצים כזה לקבוצה שלכם?", "card_send": "שלחו את התמונה הזאת ל-AI שלכם.", "cta_small": "עובד עם ChatGPT, Claude, Gemini וסוכנים אחרים.",
         "sec": "{n} שניות", "min": "{n} דקות", "min1": "דקה", "hour": "{n} שעות",
         "t_messages": "שיא ההודעות", "t_night": "משמרת לילה", "t_morning_starts": "פתיחת הבוקר",
-        "t_laughs_received": "פרס הצחוק", "t_killers": "המילה האחרונה", "t_voice": "פרס ההקלטות",
+        "t_laughs_received": "פרס הצחוק", "t_voice": "פרס ההקלטות",
         "t_media": "פרס האלבום", "t_longest": "פרס המגילה", "t_deleted": "המחשבה השנייה", "t_links": "פרס הלינקים",
         "t_speed": "התגובה המהירה", "t_quiet": "קריאה שקטה", "t_rank": "מקום {n} בהודעות",
         "months": "ינואר פברואר מרץ אפריל מאי יוני יולי אוגוסט ספטמבר אוקטובר נובמבר דצמבר".split(),
@@ -79,13 +75,13 @@ COPY = {
 
 
 # A title needs real evidence: 2 night messages is not a "night shift".
-TITLE_MIN = {"night": 5, "laughs_received": 5, "killers": 3, "voice": 5, "deleted": 3, "links": 3, "media": 5}
-TITLE_STATS = ["messages", "laughs_received", "night", "voice", "media", "killers", "morning_starts", "longest", "deleted", "links"]
+TITLE_MIN = {"night": 5, "laughs_received": 5, "voice": 5, "deleted": 3, "links": 3, "media": 5}
+TITLE_STATS = ["messages", "laughs_received", "night", "voice", "media", "morning_starts", "longest", "deleted", "links"]
 
 
 AWARD_TITLE = [("loudest", "messages"), ("comedian", "laughs_received"), ("night_owl", "night"),
                ("speed_demon", "speed"), ("voice_note_villain", "voice"), ("media_machine", "media"),
-               ("conversation_killer", "killers"), ("essayist", "longest"), ("regret_award", "deleted")]
+               ("essayist", "longest"), ("regret_award", "deleted")]
 
 
 def titles(stats):
@@ -177,8 +173,7 @@ def build_slides(stats, notes):
         e0 = stats["group_top_emoji"][0]
         add("emoji", T["emoji_label"], None, e0[0], "", T["emoji_line"].format(n=n(e0[1])), lines.get("emoji"),
             rows=[(e, n(c)) for e, c in stats["group_top_emoji"][1:5]])
-    for key, kind, stat in [("night_owl", "night", "night"), ("comedian", "laugh", "laughs_received"),
-                            ("conversation_killer", "last", "killers")]:
+    for key, kind, stat in [("night_owl", "night", "night"), ("comedian", "laugh", "laughs_received")]:
         if a.get(key):
             v = P[a[key]][stat]
             add(kind, T[f"{kind}_label"], a[key], n(v), "", T[f"{kind}_line"].format(n=n(v)), lines.get(key))
@@ -201,8 +196,6 @@ def build_slides(stats, notes):
         add("regret", T["regret_label"], a["regret_award"], n(v), "", T["regret_line"].format(n=v), lines.get("regret_award"))
     add("titles", T["titles_label"],
         rows=[(name, T["t_" + k].format(n=r)) for name, k, r in titles(stats)[:8]])
-    if notes.get("roast"):
-        add("roast", T["roast_label"], note=notes["roast"])
     add("cta", T["cta_label"], figure=T["cta_big"], line=T["cta_small"], prompt=T["cta_prompt"], url=CTA_URL)
     return lang, T, S
 
