@@ -111,8 +111,8 @@ EMOJI_RE = re.compile(r"\s*[\U0001F000-\U0001FAFF☀-➿️‍]+\s*$")
 
 
 def _who(name, d=".15s", px=None):
-    px = px or _size(EMOJI_RE.sub("", name), NAME_STEPS)
     m = EMOJI_RE.search(name)
+    px = px or _size(EMOJI_RE.sub("", name) + ("xx" if m else ""), NAME_STEPS)  # the emoji takes ~2 letters
     txt = _e(name[:m.start()].rstrip()) + f'\u00a0<span class="em">{_e(m.group().strip())}</span>' if m else _e(name)
     return f'<div class="who in" style="font-size:{px}px;--d:{d}"><bdi>{txt}</bdi></div>'
 
@@ -141,11 +141,17 @@ def _pic(svg, vb, cls=""):
 
 # ---------------------------------------------------------------- pictures
 
+def _bubble(x, y, w, h, r, bx1, bx2, tx, ty):
+    """Rounded chat bubble and its tail as ONE path, so the sticker outline has no seam."""
+    return (f"M{x + r} {y} H{x + w - r} Q{x + w} {y} {x + w} {y + r} V{y + h - r} Q{x + w} {y + h} {x + w - r} {y + h} "
+            f"H{bx2} L{tx} {ty} L{bx1} {y + h} H{x + r} Q{x} {y + h} {x} {y + h - r} V{y + r} Q{x} {y} {x + r} {y}Z")
+
+
 def _bubbles():
-    return _pic('<g class="bob"><g class="in" style="--d:.2s"><rect class="fill" x="0" y="0" width="250" height="74" rx="30"/>'
-                '<path class="fill" d="M10 64 L-8 98 L48 72Z"/></g>'
-                '<g class="in" style="--d:.45s"><rect class="acc" x="110" y="100" width="240" height="74" rx="30"/>'
-                '<path class="acc" d="M335 164 L359 198 L297 172Z"/></g>'
+    return _pic('<g class="bob"><g class="in" style="--d:.2s">'
+                f'<path class="fill" d="{_bubble(0, 0, 250, 74, 30, 30, 64, 2, 102)}"/></g>'
+                '<g class="in" style="--d:.45s">'
+                f'<path class="acc" d="{_bubble(110, 100, 240, 74, 30, 284, 320, 356, 202)}"/></g>'
                 '<g class="in" style="--d:.7s"><rect class="fill" x="14" y="200" width="150" height="62" rx="28"/>'
                 '<circle class="gnd blink" cx="58" cy="231" r="8"/><circle class="gnd blink" style="--d:.2s" cx="89" cy="231" r="8"/>'
                 '<circle class="gnd blink" style="--d:.4s" cx="120" cy="231" r="8"/></g></g>', "-10 -10 370 280")
@@ -210,8 +216,8 @@ def _marquee(word):
 
 
 def _dots():
-    return _pic('<g class="in" style="--d:.2s"><rect class="acc" x="0" y="0" width="325" height="160" rx="70"/>'
-                '<path class="acc" d="M40 140 L10 210 L110 150Z"/>'
+    return _pic('<g class="in" style="--d:.2s">'
+                f'<path class="acc" d="{_bubble(0, 0, 325, 160, 70, 70, 114, 14, 212)}"/>'
                 '<circle class="gnd in" style="--d:.7s" cx="162" cy="80" r="44"/></g>', "0 0 325 215")
 
 
@@ -358,7 +364,7 @@ STICKER_CSS = """
 .th-pop.v-sticker .lab b{background:#ffffffe6;color:#3b4a54;font:600 15px/1 "Fredoka","Heebo",sans-serif;padding:7px 12px;border-radius:8px;box-shadow:0 1px 1px #0003}
 .th-pop.v-sticker[lang=he] .lab b{font-size:17px}
 .th-pop.v-sticker .who{font-family:"Fredoka","Heebo",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1}
-.th-pop.v-sticker .fig{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--a);-webkit-text-stroke:11px #fff;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.35);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
+.th-pop.v-sticker .fig{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--a);text-shadow:3.0px 0.0px 0 #fff,2.6px 1.5px 0 #fff,1.5px 2.6px 0 #fff,0.0px 3.0px 0 #fff,-1.5px 2.6px 0 #fff,-2.6px 1.5px 0 #fff,-3.0px 0.0px 0 #fff,-2.6px -1.5px 0 #fff,-1.5px -2.6px 0 #fff,-0.0px -3.0px 0 #fff,1.5px -2.6px 0 #fff,2.6px -1.5px 0 #fff,5.5px 0.0px 0 #fff,5.1px 2.1px 0 #fff,3.9px 3.9px 0 #fff,2.1px 5.1px 0 #fff,0.0px 5.5px 0 #fff,-2.1px 5.1px 0 #fff,-3.9px 3.9px 0 #fff,-5.1px 2.1px 0 #fff,-5.5px 0.0px 0 #fff,-5.1px -2.1px 0 #fff,-3.9px -3.9px 0 #fff,-2.1px -5.1px 0 #fff,-0.0px -5.5px 0 #fff,2.1px -5.1px 0 #fff,3.9px -3.9px 0 #fff,5.1px -2.1px 0 #fff,0 11px 0 rgba(0,0,0,.35);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
 .th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
 .th-pop.v-sticker .line{font-size:20px;opacity:.92}
@@ -408,10 +414,11 @@ CARD_CSS = """
 .th-pop.card{gap:8px;padding:30px 24px 26px}
 .th-pop.card .who{margin-bottom:2px}
 .th-pop.card .line{font-size:17px}
-.th-pop.card .list{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:0;margin:6px 0}
-.th-pop.card .list .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;
- border-bottom:1.5px solid color-mix(in srgb,var(--i) 22%,transparent);font:500 16px/1.2 "Fredoka","Heebo",sans-serif}
-.th-pop.card .list .r b{font:700 19px/1.15 "Fredoka","Heebo",sans-serif;color:var(--a);text-align:end}
+.th-pop.card .list{flex:none;display:flex;flex-direction:column;gap:0;margin:4px 0 0}
+.th-pop.card .fwd{font:700 18px/1.2 "Fredoka","Heebo",sans-serif;margin:auto 0 2px;padding-top:14px}
+.th-pop.card .list .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;
+ border-bottom:1.5px solid color-mix(in srgb,var(--i) 22%,transparent);font:500 15px/1.2 "Fredoka","Heebo",sans-serif}
+.th-pop.card .list .r b{font:700 17px/1.15 "Fredoka","Heebo",sans-serif;color:var(--a);text-align:end}
 .th-pop.card .send{padding:10px 14px;font-size:16px}
 .th-pop.card .send .url{font-size:22px}
 .th-pop.card .qrrow{margin-top:6px;gap:14px}
@@ -432,5 +439,6 @@ def card(slides, m):
     rows = "".join(f'<div class="r"><span>{_e(a)}</span><b><bdi>{_e(b)}</bdi></b></div>' for a, b in rows[:10])
     return (f'<div class="lab"><b>{_e(cover["label"])}</b></div>' + _who(cover["figure"], px=44)
             + f'<div class="line">{_e(cover["line"])}</div><div class="list">{rows}</div>'
+            + f'<div class="fwd">{_e(m["T"]["card_forward"])}</div>'
             + f'<div class="send">{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div>'
             + f'<div class="qrrow"><div class="qrbox">{m["qr"]}</div><div class="line">{_e(cta["line"])}</div></div>')
