@@ -37,11 +37,10 @@ If the user has not sent a file yet, tell them:
 
 "Without media" is enough. It is faster and keeps photos private.
 
-If WhatsApp says "Can't export chat" because Advanced chat privacy is on: that
-setting blocks export for everyone in the group. Any member can turn it off
-(tap the group name → Advanced chat privacy), unless an admin locked group
-settings; then only an admin can. The group may see that it was turned off,
-so the user may want to ask first. It can be turned back on after exporting.
+If WhatsApp says "Can't export chat" because Advanced chat privacy is on: the
+group chose to block exports, so this group can't get a Wrapped. Say so
+plainly and do not suggest turning the setting off. Offer to make one for
+another group.
 
 If the user already connected WhatsApp to you with wa2agent, you can also read
 the group through `get_messages`. wa2agent only has messages from the day it
