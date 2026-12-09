@@ -81,9 +81,9 @@ Contractor Office", "Dana mom of Noa"), or by their own WhatsApp name or
 phone number if not saved. Others in the group may not recognise these. Add
 `"names": {"name as in the chat": "short name"}` for everyone on a slide:
 first names by default, drop job titles and "mom of", keep a nickname the
-group uses. Two people must not get the same short name. Show the user the
-list ("I'll call them: Adam, Iyad, Yaakov. OK?") and apply their fixes
-before you render. The swap is exact: names inside quotes stay as written.
+group uses. Two people must not get the same short name. Don't ask the user
+to confirm the list; just use it. The swap is exact: names inside quotes
+stay as written.
 
 **Speed exchange** shows what the fastest replier answered. Pick one pair from
 `award_samples.speed_demon` ("asker (date time): message → winner (date
