@@ -52,16 +52,29 @@ Read `stats.json`. Write `notes.json`:
 
 Rules for the jokes:
 
-- Kind, not cruel. These are the user's family and friends.
+- Kind, not cruel. These are the user's family, friends and colleagues.
+  Tease the habit, never the person ("Dana says goodnight for all of us",
+  not "Dana kills every conversation").
 - Use only facts from `stats.json`. Do not invent events.
 - No private details from messages (health, money, fights) in the slides.
-- Write in the group's language. `award_lines` keys are the keys of `awards`.
+- Write in the group's language, the way people in that group type: short,
+  plain, a little loose. One idea per line. No slogans, no "Not X. Y.", no
+  lists of three, no puns stacked on puns.
+- Hebrew: never guess a person's gender from their name. Use forms that need
+  no gender ("כל ההודעות נקראו. אף מילה מאורי") or address the group.
+- `award_lines` keys are the keys of `awards`. Leave an award out of
+  `award_lines` if you have nothing good to say; the slide still shows the
+  fact.
 
 ## 4. Make the slides
 
 ```bash
-python3 scripts/wrapped.py render stats.json notes.json -o wrapped.html
+python3 scripts/wrapped.py render stats.json notes.json --theme chat -o wrapped.html
 ```
+
+Themes: `chat` (looks like WhatsApp), `receipt`, `cards` (player cards),
+`tabloid` (the group's newspaper). Ask the user which one, or use `chat`.
+Hebrew groups get right-to-left slides automatically.
 
 Open `wrapped.html` in a browser and screenshot each slide (9:16), or give
 the user the file. If you can't run code or open files, write the same slides
