@@ -20,7 +20,7 @@ def _e(x):
 
 KIND_PAL = {"cover": "black", "numbers": "black", "peak": "yellow", "loudest": "pink", "ghost": "paper",
             "emoji": "lime", "night": "cobalt", "laugh": "yellow", "speed": "orange",
-            "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "titles": "black", "moments": "cobalt", "cta": "black"}
+            "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "moments": "cobalt", "cta": "black"}
 
 POP_CSS = """
 .th-pop{background:var(--g);color:var(--i);font-family:"Archivo Black","Rubik","Heebo",sans-serif;font-weight:900;
@@ -302,12 +302,6 @@ def pop(s, i, n, m):
                     f'<div class="mqt"><b><bdi>{_e(x.get("who", ""))}</bdi></b>{_e(x["quote"])}</div>'
                     + (f'<div class="ml">{_e(x["line"])}</div>' if x.get("line") else "") + '</div>')
         return lab + f'<div class="mos">{out}</div>'
-    if k == "titles":
-        cols = ["#C8F031", "#FF3D8B", "#FFD400", "#FF4F1F", "#1E4DFF", "#00A884", "#F4EDE1", "#D9FDD3"]
-        ink = ["#0E1A05", "#1C0612", "#151100", "#170903", "#FFF6D6", "#03140E", "#171512", "#0E1A05"]
-        rows = "".join(f'<div class="r up" style="--d:{.2 + j * .08:.2f}s;--c:{cols[j % 8]}">'
-                       f'<bdi>{_e(a)}</bdi><span>{_e(b)}</span></div>' for j, (a, b) in enumerate(s["rows"][:8]))
-        return lab + f'<div class="aw">{rows}</div>'
     if k == "cta":
         big = s["figure"]
         if lang == "he":  # keep "ל-AI" together on the second line

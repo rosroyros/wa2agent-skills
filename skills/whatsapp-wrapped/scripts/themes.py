@@ -32,14 +32,10 @@ COPY = {
         "media_label": "Photo Album", "media_line": "{n} photos, videos and stickers.",
         "essay_label": "Longest Message", "essay_line": "{n} words in one message.",
         "regret_label": "Second Thoughts", "regret_line": "{n} messages deleted.",
-        "titles_label": "An award for everyone", "moments_label": "Moments of the year",
+        "moments_label": "Moments of the year",
         "cta_label": "Want one for your group?", "cta_big": "Send this to your AI:",
         "cta_prompt": "Make a WhatsApp Wrapped for my group:", "card_forward": "Want one for your group?", "card_send": "Forward this image to your AI.", "cta_small": "Works with ChatGPT, Claude, Gemini and other agents.",
         "sec": "{n} seconds", "min": "{n} minutes", "min1": "a minute", "hour": "{n} hours",
-        "t_messages": "Most Messages", "t_night": "Night Shift", "t_morning_starts": "Opens the Day",
-        "t_laughs_received": "Made Us Laugh", "t_voice": "Voice Notes",
-        "t_media": "Photo Album", "t_longest": "Longest Message", "t_deleted": "Second Thoughts", "t_links": "Link Sharer",
-        "t_speed": "Fastest Reply", "t_quiet": "The Silent Reader", "t_rank": "#{n} in messages",
         "months": "January February March April May June July August September October November December".split(),
         "m1": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
         "people": "people", "messages": "messages", "rank": "Rank",
@@ -59,14 +55,10 @@ COPY = {
         "media_label": "פרס האלבום", "media_line": "{n} תמונות, סרטונים ומדבקות.",
         "essay_label": "פרס המגילה", "essay_line": "{n} מילים בהודעה אחת.",
         "regret_label": "פרס המחשבה השנייה", "regret_line": "{n} הודעות נמחקו.",
-        "titles_label": "פרס לכל אחד", "moments_label": "רגעים מהשנה",
+        "moments_label": "רגעים מהשנה",
         "cta_label": "רוצים כזה לקבוצה שלכם?", "cta_big": "שלחו את זה ל-AI שלכם:",
         "cta_prompt": "תכין לי WhatsApp Wrapped לקבוצה:", "card_forward": "רוצים כזה לקבוצה שלכם?", "card_send": "שלחו את התמונה הזאת ל-AI שלכם.", "cta_small": "עובד עם ChatGPT, Claude, Gemini וסוכנים אחרים.",
         "sec": "{n} שניות", "min": "{n} דקות", "min1": "דקה", "hour": "{n} שעות",
-        "t_messages": "שיא ההודעות", "t_night": "משמרת לילה", "t_morning_starts": "פתיחת הבוקר",
-        "t_laughs_received": "פרס הצחוק", "t_voice": "פרס ההקלטות",
-        "t_media": "פרס האלבום", "t_longest": "פרס המגילה", "t_deleted": "המחשבה השנייה", "t_links": "פרס הלינקים",
-        "t_speed": "התגובה המהירה", "t_quiet": "קריאה שקטה", "t_rank": "מקום {n} בהודעות",
         "months": "ינואר פברואר מרץ אפריל מאי יוני יולי אוגוסט ספטמבר אוקטובר נובמבר דצמבר".split(),
         "m1": "ינו פבר מרץ אפר מאי יונ יול אוג ספט אוק נוב דצמ".split(),
         "people": "אנשים", "messages": "הודעות", "rank": "מקום",
@@ -75,55 +67,9 @@ COPY = {
 
 
 # A title needs real evidence: 2 night messages is not a "night shift".
-TITLE_MIN = {"night": 5, "laughs_received": 5, "voice": 5, "deleted": 3, "links": 3, "media": 5}
-TITLE_STATS = ["messages", "laughs_received", "night", "voice", "media", "morning_starts", "longest", "deleted", "links"]
 
 
-AWARD_TITLE = [("loudest", "messages"), ("comedian", "laughs_received"), ("night_owl", "night"),
-               ("speed_demon", "speed"), ("voice_note_villain", "voice"), ("media_machine", "media"),
-               ("essayist", "longest"), ("regret_award", "deleted")]
 
-
-def titles(stats):
-    """Give every member one true title. Award winners keep the award the deck gave them,
-    so a name never wins "Fastest Reply" on one slide and something else on another."""
-    people, aw = stats["people"], stats["awards"]
-    won = {}
-    for award, key in AWARD_TITLE:
-        who = aw.get(award)
-        if who and who not in won:
-            won[who] = key
-    taken = {key for award, key in AWARD_TITLE if aw.get(award)}
-    out = []
-    for p in people:
-        if p["name"] in won:
-            out.append((p["name"], won[p["name"]], None))
-            continue
-        best = None
-        for prio, key in enumerate(TITLE_STATS + ["speed"]):
-            if key in taken:
-                continue
-            if key == "speed":
-                if p["median_reply_seconds"] is None:
-                    continue
-                pool = sorted(x["median_reply_seconds"] for x in people if x["median_reply_seconds"] is not None)
-                rank = pool.index(p["median_reply_seconds"])
-            else:
-                if not p[key] or p[key] < TITLE_MIN.get(key, 1):
-                    continue
-                rank = sorted((x[key] for x in people), reverse=True).index(p[key])
-            cand = (rank, prio, key)
-            if best is None or cand < best:
-                best = cand
-        if best and best[0] < 2:
-            out.append((p["name"], best[2], None))
-        else:
-            rank = [x["name"] for x in people].index(p["name"])  # people are sorted by messages
-            # "Silent Reader" only for people who truly say little (under 2% of messages).
-            out.append((p["name"], "quiet" if p["share"] < 2 else "rank", rank + 1))
-    if aw.get("ghost") and aw["ghost"] not in [o[0] for o in out]:
-        out.append((aw["ghost"], "quiet", None))
-    return out
 
 
 def _secs(s, T):
@@ -194,8 +140,6 @@ def build_slides(stats, notes):
     if a["regret_award"] and P[a["regret_award"]]["deleted"] >= 3:
         v = P[a["regret_award"]]["deleted"]
         add("regret", T["regret_label"], a["regret_award"], n(v), "", T["regret_line"].format(n=v), lines.get("regret_award"))
-    add("titles", T["titles_label"],
-        rows=[(name, T["t_" + k].format(n=r)) for name, k, r in titles(stats)[:8]])
     moments = [x for x in (notes.get("moments") or []) if x.get("quote")][:3]
     if moments:
         add("moments", T["moments_label"], rows=moments)
