@@ -6,7 +6,7 @@
 //   out-dir/summary.png       the whole year on one image (1080x1920). Send this one to the group:
 //                             one message, and it ends with the prompt people forward to their AI.
 //   out-dir/slide-01.png ...  every slide as a still image (1080x1920)
-//   out-dir/teaser.gif        a 6-second loop: cover, two awards, the "make your own" slide.
+//   out-dir/teaser.gif        a 12-second loop: cover, two awards, the "make your own" slide.
 //                             GIFs play by themselves in a WhatsApp chat.
 //   out-dir/wrapped.mp4       the whole story as a video, for Status
 //
@@ -72,7 +72,7 @@ async function frames(page, k, seconds, fps, sink) {
     if (k > 0 && !pick.includes(k)) pick.push(k);
   }
   pick.push(n - 1);
-  const secs = [1.2, 1.5, 1.5, 1.8];
+  const secs = [2.5, 3, 3, 3.5];
   const gif = ffmpeg(['-f', 'image2pipe', '-framerate', '12', '-c:v', 'mjpeg', '-i', '-',
     '-vf', 'scale=405:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
     '-loop', '0', path.join(outDir, 'teaser.gif')]);
