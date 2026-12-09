@@ -361,8 +361,8 @@ STICKER_CSS = """
  background:radial-gradient(95% 62% at 88% -4%,var(--b1) 0%,transparent 62%),radial-gradient(80% 52% at -6% 104%,var(--b2) 0%,transparent 66%),var(--g)}
 .th-pop.v-sticker::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("GRAIN");opacity:.2}
 .th-pop.v-sticker .lab{align-self:center;text-transform:none;letter-spacing:0;margin-bottom:10px}
-.th-pop.v-sticker .lab b{background:#ffffffe6;color:#3b4a54;font:600 15px/1 "Fredoka","Heebo",sans-serif;padding:7px 12px;border-radius:8px;box-shadow:0 1px 1px #0003}
-.th-pop.v-sticker[lang=he] .lab b{font-size:17px}
+.th-pop.v-sticker .lab b{background:#fff;color:#1f2c34;font:700 21px/1.1 "Fredoka","Heebo",sans-serif;padding:9px 16px;border-radius:12px;box-shadow:0 2px 3px #0003}
+.th-pop.v-sticker[lang=he] .lab b{font-size:23px}
 .th-pop.v-sticker .who{font-family:"Fredoka","Heebo",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1}
 .th-pop.v-sticker .fig{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--a);text-shadow:3.0px 0.0px 0 #fff,2.6px 1.5px 0 #fff,1.5px 2.6px 0 #fff,0.0px 3.0px 0 #fff,-1.5px 2.6px 0 #fff,-2.6px 1.5px 0 #fff,-3.0px 0.0px 0 #fff,-2.6px -1.5px 0 #fff,-1.5px -2.6px 0 #fff,-0.0px -3.0px 0 #fff,1.5px -2.6px 0 #fff,2.6px -1.5px 0 #fff,5.5px 0.0px 0 #fff,5.1px 2.1px 0 #fff,3.9px 3.9px 0 #fff,2.1px 5.1px 0 #fff,0.0px 5.5px 0 #fff,-2.1px 5.1px 0 #fff,-3.9px 3.9px 0 #fff,-5.1px 2.1px 0 #fff,-5.5px 0.0px 0 #fff,-5.1px -2.1px 0 #fff,-3.9px -3.9px 0 #fff,-2.1px -5.1px 0 #fff,-0.0px -5.5px 0 #fff,2.1px -5.1px 0 #fff,3.9px -3.9px 0 #fff,5.1px -2.1px 0 #fff,0 11px 0 rgba(0,0,0,.35);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
