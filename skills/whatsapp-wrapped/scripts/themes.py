@@ -305,17 +305,18 @@ var m=/s=(\\d+)/.exec(location.hash);S[0].classList.add('cur');(document.fonts?d
 """
 
 
-def render_card(stats, notes=None):
+def render_card(stats, notes=None, layout="sheet"):
     """The whole year on one 9:16 image (shown with #card)."""
     lang, T, slides = build_slides(stats, notes)
     meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg())
-    return (f'<section class="card sheet" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}">'
-            f'{pop.card(slides, meta)}</section>')
+    cls, fn = pop.LAYOUTS[layout]
+    return (f'<section class="card {cls}" data-layout="{layout}" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}">'
+            f'{fn(slides, meta)}</section>')
 
 
 def render(stats, notes=None):
     css, secs = render_slides(stats, notes)
-    css += pop.CARD_CSS
+    css += pop.CARD_CSS + pop.LAYOUT_CSS
     lang = (notes or {}).get("lang") or stats.get("lang", "en")
     title = _e(f'{stats["group"]} Wrapped {stats["year"]}')
     return (f'<!doctype html><html lang="{lang}" dir="{"rtl" if lang == "he" else "ltr"}"><head><meta charset="utf-8">'
