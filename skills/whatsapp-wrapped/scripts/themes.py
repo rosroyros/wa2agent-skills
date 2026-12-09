@@ -4,6 +4,8 @@ import datetime as dt
 import html
 import zlib
 
+import pop
+
 CTA_URL = "wa2agent.link/wrapped"
 
 
@@ -86,13 +88,30 @@ TITLE_MIN = {"night": 5, "laughs_received": 5, "killers": 3, "voice": 5, "delete
 TITLE_STATS = ["messages", "laughs_received", "night", "voice", "media", "killers", "morning_starts", "longest", "deleted", "links"]
 
 
+AWARD_TITLE = [("loudest", "messages"), ("comedian", "laughs_received"), ("night_owl", "night"),
+               ("speed_demon", "speed"), ("voice_note_villain", "voice"), ("media_machine", "media"),
+               ("conversation_killer", "killers"), ("essayist", "longest"), ("regret_award", "deleted")]
+
+
 def titles(stats):
-    """Give every member one true title: the stat where they rank best."""
-    people = stats["people"]
+    """Give every member one true title. Award winners keep the award the deck gave them,
+    so a name never wins "Fastest Reply" on one slide and something else on another."""
+    people, aw = stats["people"], stats["awards"]
+    won = {}
+    for award, key in AWARD_TITLE:
+        who = aw.get(award)
+        if who and who not in won:
+            won[who] = key
+    taken = {key for award, key in AWARD_TITLE if aw.get(award)}
     out = []
     for p in people:
+        if p["name"] in won:
+            out.append((p["name"], won[p["name"]], None))
+            continue
         best = None
         for prio, key in enumerate(TITLE_STATS + ["speed"]):
+            if key in taken:
+                continue
             if key == "speed":
                 if p["median_reply_seconds"] is None:
                     continue
@@ -111,6 +130,8 @@ def titles(stats):
             rank = [x["name"] for x in people].index(p["name"])  # people are sorted by messages
             # "Silent Reader" only for people who truly say little (under 2% of messages).
             out.append((p["name"], "quiet" if p["share"] < 2 else "rank", rank + 1))
+    if aw.get("ghost") and aw["ghost"] not in [o[0] for o in out]:
+        out.append((aw["ghost"], "quiet", None))
     return out
 
 
@@ -507,9 +528,10 @@ THEMES = {
     "receipt": (RECEIPT_CSS, receipt, RECEIPT_COLORS),
     "cards": (CARDS_CSS, cards, CARD_COLORS),
     "tabloid": (TABLOID_CSS, tabloid, None),
+    "pop": (pop.POP_CSS, pop.pop, None),
 }
 FONTS = ("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Rubik:wght@600;700;900"
-         "&family=Frank+Ruhl+Libre:wght@700;900&family=IBM+Plex+Mono:wght@500;700&display=swap")
+         "&family=Frank+Ruhl+Libre:wght@700;900&family=IBM+Plex+Mono:wght@500;700&" + pop.FONTS + "&display=swap")
 BASE_CSS = """*{box-sizing:border-box;margin:0}
 .slide{width:405px;height:720px;position:relative;overflow:hidden;border-radius:16px;flex:0 0 auto}
 .slide .prog{position:absolute;z-index:5;top:6px;left:12px;right:12px;display:flex;gap:3px}
@@ -526,21 +548,52 @@ def render_slides(stats, notes=None, theme="chat"):
     css, fn, colors = THEMES[theme]
     rtl = lang == "he"
     meta = dict(T=T, group=stats["group"], year=stats["year"], people=stats["totals"]["members_active"],
-                messages=f'{stats["totals"]["messages"]:,}', rtl=rtl)
+                messages=f'{stats["totals"]["messages"]:,}', rtl=rtl, qr=qr_svg())
     out = []
     for i, s in enumerate(slides):
         prog = "".join(f'<i class="{"on" if j <= i else ""}"></i>' for j in range(len(slides)))
         style = f' style="--c:{colors[i % len(colors)]}"' if colors else ""
+        if theme == "pop":
+            g, ink, acc = pop.palette(s["kind"])
+            style = f' style="--g:{g};--i:{ink};--a:{acc}"'
         out.append(f'<section class="slide th-{theme}" dir="{"rtl" if rtl else "ltr"}" lang="{lang}"{style}>'
                    f'<div class="prog">{prog}</div>{fn(s, i, len(slides), meta)}</section>')
     return BASE_CSS + css, out
 
 
+STORY_CSS = """
+html,body{height:100%;background:#111;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+.story{position:relative;width:405px;height:720px;transform-origin:center;touch-action:manipulation;user-select:none;cursor:pointer}
+.story .slide{position:absolute;inset:0;visibility:hidden}.story .slide.cur{visibility:visible}
+body.all{overflow:auto;height:auto;display:block}
+body.all .story{transform:none!important;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+body.all .story .slide{position:relative;inset:auto;visibility:visible}
+"""
+
+# Tap right to go on, left to go back (mirrored for Hebrew), arrow keys too.
+# Slides auto-advance; #all shows every slide stacked (for screenshots); #s=N opens slide N.
+STORY_JS = """
+(function(){
+var st=document.querySelector('.story'),S=[].slice.call(st.querySelectorAll('.slide')),i=0,t=null,rtl=document.documentElement.dir==='rtl';
+var dm=/d=(\\d+)/.exec(location.hash),DWELL=dm?+dm[1]:5000;
+function fit(){var k=Math.min(innerWidth/405,innerHeight/720);st.style.transform='scale('+k+')';}
+function show(n){if(n<0)n=0;if(n>=S.length){n=S.length-1;}S.forEach(function(s,j){s.classList.toggle('cur',j===n);s.classList.remove('play');});
+ void S[n].offsetWidth;S[n].classList.add('play');i=n;clearTimeout(t);if(n<S.length-1&&!/auto=0/.test(location.hash))t=setTimeout(function(){show(i+1)},DWELL);}
+if(/all/.test(location.hash)){document.body.classList.add('all');return;}
+fit();addEventListener('resize',fit);
+st.addEventListener('click',function(e){var r=st.getBoundingClientRect(),left=e.clientX<r.left+r.width/3;show(i+((left!==rtl)?-1:1));});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+(rtl?-1:1));if(e.key==='ArrowLeft')show(i+(rtl?1:-1));if(e.key===' ')show(i+1);});
+var m=/s=(\\d+)/.exec(location.hash);S[0].classList.add('cur');(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){show(m?+m[1]-1:0)});
+})();
+"""
+
+
 def render(stats, notes=None, theme="chat"):
     css, secs = render_slides(stats, notes, theme)
+    lang = stats.get("lang", "en")
     title = _e(f'{stats["group"]} Wrapped {stats["year"]}')
-    return (f'<!doctype html><html lang="{stats.get("lang", "en")}"><head><meta charset="utf-8">'
+    return (f'<!doctype html><html lang="{lang}" dir="{"rtl" if lang == "he" else "ltr"}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>'
-            f'<link rel="stylesheet" href="{FONTS}"><style>{css}'
-            'body{background:#111;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}</style></head><body>'
-            + "\n".join(secs) + "</body></html>")
+            f'<link rel="stylesheet" href="{FONTS}"><style>{css}{STORY_CSS}</style></head><body>'
+            '<div class="story">' + "\n".join(secs) + f'</div><script>{STORY_JS}</script></body></html>')

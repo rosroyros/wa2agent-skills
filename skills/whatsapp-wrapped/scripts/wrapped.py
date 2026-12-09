@@ -426,7 +426,7 @@ def main():
     a2.add_argument("stats")
     a2.add_argument("notes", nargs="?")
     a2.add_argument("-o", "--out", default="wrapped.html")
-    a2.add_argument("--theme", default="chat", choices=["chat", "receipt", "cards", "tabloid"])
+    a2.add_argument("--theme", default="chat", choices=["chat", "receipt", "cards", "tabloid", "pop"])
     args = ap.parse_args()
     if args.cmd == "analyze":
         json.dump(analyze(args.export, args.year, args.name), sys.stdout, ensure_ascii=False, indent=1)
