@@ -47,13 +47,16 @@ MEDIA_PATTERNS = {
     "sticker": [r"^sticker omitted$", r"^<attached: .*STICKER.*>$", r"^STK-\d+-WA\d+\.webp"],
     "gif": [r"^GIF omitted$"],
     "document": [r"^document omitted$", r".* • \d+ pages? document omitted$"],
+    "contact": [r"^Contact card omitted$", r"\.vcf \(file attached\)$"],
+    "poll": [r"^POLL:"],
+    "call": [r"^(Voice|Video) call\b", r"^Missed (voice|video) call\b"],
     "media": [r"^<Media omitted>$", r"^<[^<>\n]{2,40}>$"],  # Android without media: type unknown
 }
 MEDIA_RES = {k: [re.compile(p, re.I) for p in v] for k, v in MEDIA_PATTERNS.items()}
 DELETED_RE = re.compile(r"^(This message was deleted|You deleted this message|הודעה זו נמחקה|מחקת את ההודעה הזו)\.?$", re.I)
 EDITED_RE = re.compile(r"\s*<(This message was edited|ההודעה נערכה)>\s*$", re.I)
-JOIN_RE = re.compile(r"^(?:(?P<by>.+?) added (?P<added>.+)|(?P<joined>.+?) joined using this group's invite link)$")
-LEFT_RE = re.compile(r"^(?P<who>.+?) left$")
+JOIN_RE = re.compile(r"^(?:(?P<by>.+?) added (?P<added>.+?)|(?P<joined>.+?) joined using (?:this group's invite link|a group link))\.?$")
+LEFT_RE = re.compile(r"^(?:(?P<who>.+?) left|.+? removed (?P<removed>.+?))\.?$")
 CREATED_RE = re.compile(r'created group [“"](?P<name>.+?)[”"]')
 
 # Emoji: pictographic base, optional variation selector / skin tone, ZWJ joins;
@@ -103,6 +106,11 @@ def read_export(path):
 
 def _clean(line):
     return line.translate(INVISIBLE).translate(SPACES)
+
+
+def _name(n):
+    # WhatsApp prefixes people who are not in your contacts with "~ ".
+    return re.sub(r"^~\s*", "", n.strip())
 
 
 def split_messages(text):
@@ -202,7 +210,7 @@ def parse(text):
         if not m:
             system.append((when, rest.strip()))
             continue
-        sender, body = m.group("sender").strip(), m.group("text")
+        sender, body = _name(m.group("sender")), m.group("text")
         edited = bool(EDITED_RE.search(body))
         body = EDITED_RE.sub("", body)
         if DELETED_RE.match(body.strip()):
@@ -264,6 +272,8 @@ def analyze(path, year=None, name=None):
             p["morning_starts"] += 1
         if m["kind"] == "deleted":
             p["deleted"] += 1
+        elif m["kind"] in ("poll", "call", "contact"):
+            pass
         elif m["kind"] != "text":
             p["media"] += 1
             if m["kind"] in ("voice", "photo", "video", "sticker"):
@@ -309,12 +319,12 @@ def analyze(path, year=None, name=None):
         jm = JOIN_RE.match(line)
         if jm:
             for who in re.split(r",\s*|\s+and\s+", jm.group("added") or jm.group("joined") or ""):
-                who = who.strip()
+                who = _name(who)
                 if who and who != "you" and who not in people:
                     lurkers.add(who)
         lm = LEFT_RE.match(line)
         if lm:
-            lurkers.discard(lm.group("who").strip())
+            lurkers.discard(_name(lm.group("who") or lm.group("removed") or ""))
 
     total = len(msgs)
     out_people = []
@@ -344,15 +354,15 @@ def analyze(path, year=None, name=None):
         "loudest": out_people[0]["name"],
         "ghost": (sorted(lurkers)[0] if lurkers else (ghost["name"] if ghost else None)),
         "ghost_is_silent": bool(lurkers),
-        "night_owl": (best("night") or {}).get("name"),
+        "night_owl": (best("night", minimum=5) or {}).get("name"),
         "early_bird": (best("morning_starts") or {}).get("name"),
-        "comedian": (best("laughs_received") or {}).get("name"),
-        "conversation_killer": (best("killers") or {}).get("name"),
+        "comedian": (best("laughs_received", minimum=5) or {}).get("name"),
+        "conversation_killer": (best("killers", minimum=3) or {}).get("name"),
         "essayist": (best("longest") or {}).get("name"),
-        "voice_note_villain": (best("voice") or {}).get("name"),
+        "voice_note_villain": (best("voice", minimum=3) or {}).get("name"),
         "media_machine": (best("media") or {}).get("name"),
         "speed_demon": (min(speed_pool, key=lambda x: x["median_reply_seconds"])["name"] if speed_pool else None),
-        "regret_award": (best("deleted") or {}).get("name"),
+        "regret_award": (best("deleted", minimum=2) or {}).get("name"),
     }
 
     dates = sorted(by_day)
@@ -436,7 +446,7 @@ L = {
         "t_messages": "Most messages", "t_night": "Night shift", "t_morning_starts": "Opens the day",
         "t_laughs_received": "Funniest", "t_killers": "Last word", "t_voice": "Voice notes",
         "t_media": "Photo dump", "t_longest": "Long reads", "t_deleted": "Delete button", "t_links": "Link sharer",
-        "t_speed": "Fastest reply", "t_quiet": "Mystery member",
+        "t_speed": "Fastest reply", "t_quiet": "Mystery member", "t_rank": "#{n} in messages",
     },
     "he": {
         "cover_k": "סיכום {year}", "cover_sub": "{messages} הודעות. {people} אנשים. קבוצה אחת.",
@@ -463,11 +473,13 @@ L = {
         "t_messages": "הכי הרבה הודעות", "t_night": "משמרת לילה", "t_morning_starts": "פותח/ת את היום",
         "t_laughs_received": "הכי מצחיק/ה", "t_killers": "המילה האחרונה", "t_voice": "הקלטות",
         "t_media": "מציף/ה בתמונות", "t_longest": "הודעות ארוכות", "t_deleted": "כפתור המחיקה", "t_links": "שולח/ת לינקים",
-        "t_speed": "תגובה הכי מהירה", "t_quiet": "דמות מסתורית",
+        "t_speed": "תגובה הכי מהירה", "t_quiet": "דמות מסתורית", "t_rank": "מקום {n} בהודעות",
     },
 }
 ICONS = {"cover": "🎉", "numbers": "📊", "peak": "🌋", "loudest": "📣", "ghost": "👻", "night": "🦉", "comedian": "🤡",
          "killer": "🔪", "speed": "⚡", "voice": "🎙️", "media": "📸", "essay": "📜", "regret": "🫣", "titles": "🏆", "roast": "🔥", "end": "✨"}
+# A title needs real evidence: 2 night messages is not a "night shift".
+TITLE_MIN = {"night": 5, "laughs_received": 5, "killers": 3, "voice": 5, "deleted": 2, "links": 3, "media": 5}
 TITLE_STATS = ["messages", "laughs_received", "night", "voice", "media", "killers", "morning_starts", "longest", "deleted", "links"]
 
 
@@ -494,13 +506,17 @@ def titles(stats):
                 pool = sorted(x["median_reply_seconds"] for x in people if x["median_reply_seconds"] is not None)
                 rank = pool.index(p["median_reply_seconds"])
             else:
-                if not p[key]:
+                if not p[key] or p[key] < TITLE_MIN.get(key, 1):
                     continue
                 rank = sorted((x[key] for x in people), reverse=True).index(p[key])
             cand = (rank, prio, key)
             if best is None or cand < best:
                 best = cand
-        out.append((p["name"], best[2] if best and best[0] < 2 else "quiet"))
+        if best and best[0] < 2:
+            out.append((p["name"], best[2], None))
+        else:
+            rank = [x["name"] for x in people].index(p["name"])  # people are sorted by messages
+            out.append((p["name"], "rank" if rank < len(people) / 2 else "quiet", rank + 1))
     return out
 
 
@@ -564,8 +580,8 @@ def render(stats, notes=None):
     if a["regret_award"]:
         slide("regret", T["regret_k"], _e(a["regret_award"]), T["regret_sub"].format(n=P[a["regret_award"]]["deleted"]),
               tag("regret_award", "regret_tag"))
-    trows = "".join(f'<div class="row"><span class="who">{_e(n)}</span><span class="v">{_e(T["t_" + k])}</span></div>'
-                    for n, k in titles(stats)[:8])
+    trows = "".join(f'<div class="row"><span class="who">{_e(n)}</span><span class="v">{_e(T["t_" + k].format(n=r))}</span></div>'
+                    for n, k, r in titles(stats)[:8])
     slide("titles", T["titles_k"], "", "", f'<div class="list">{trows}</div>')
     slide("roast", T["roast_k"].format(group=stats["group"]), "", "", f'<div class="quote">{_e(notes.get("roast") or T["roast"])}</div>')
     slide("end", T["end_k"], _e(T["end_big"]), T["end_sub"], f'<div class="tag">{T["end_tag"]}</div>')
