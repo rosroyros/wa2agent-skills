@@ -229,6 +229,53 @@ def emojis_in(text):
     return [SKIN.sub("", e) for e in EMOJI_RE.findall(text)]
 
 
+def _spread(items, k):
+    """k items spread evenly across the year, so one busy week doesn't fill the sample."""
+    if len(items) <= k:
+        return items
+    return [items[round(i * (len(items) - 1) / (k - 1))] for i in range(k)]
+
+
+def award_samples(msgs, awards, k=8):
+    """Real messages behind each award, so the jokes can come from what people actually wrote.
+
+    Only text messages, cut to 200 characters. Awards without text behind them
+    (voice notes, media, deleted messages) get no sample.
+    """
+    def line(m):
+        return f'{m["sender"]} ({m["when"]:%d %b %H:%M}): {m["text"].strip()[:200]}'
+
+    texts = [m for m in msgs if m["kind"] == "text" and m["text"].strip()]
+    by = collections.defaultdict(list)
+    for m in texts:
+        by[m["sender"]].append(m)
+    out = {}
+    for key in ("loudest", "ghost"):
+        who = awards.get(key)
+        if who and by.get(who):
+            out[key] = [line(m) for m in _spread([m for m in by[who] if len(m["text"].split()) >= 3] or by[who], k)]
+    if awards.get("night_owl"):
+        out["night_owl"] = [line(m) for m in _spread([m for m in by[awards["night_owl"]] if m["when"].hour < 5], k)]
+    if awards.get("comedian"):
+        who, pairs = awards["comedian"], []
+        for a, b in zip(msgs, msgs[1:]):
+            if a["sender"] == who and a["kind"] == "text" and b["kind"] == "text" and b["sender"] != who \
+                    and LAUGH_RE.search(b["text"]) and (b["when"] - a["when"]).total_seconds() <= 300:
+                pairs.append(f'{line(a)}  →  {b["sender"]}: {b["text"].strip()[:60]}')
+        out["comedian"] = _spread(pairs, k)
+    if awards.get("speed_demon"):
+        who, pairs = awards["speed_demon"], []
+        for a, b in zip(msgs, msgs[1:]):
+            if b["sender"] == who and a["sender"] != who and a["kind"] == b["kind"] == "text" \
+                    and (b["when"] - a["when"]).total_seconds() <= 60:
+                pairs.append(f'{line(a)}  →  {line(b)}')
+        out["speed_demon"] = _spread(pairs, k)
+    if awards.get("essayist") and by.get(awards["essayist"]):
+        m = max(by[awards["essayist"]], key=lambda m: len(WORD_RE.findall(m["text"])))
+        out["essayist"] = [f'{m["sender"]} ({m["when"]:%d %b}): {m["text"].strip()[:600]}']
+    return {key: v for key, v in out.items() if v}
+
+
 def analyze(path, year=None, name=None):
     text, guessed = read_export(path)
     messages, system, order = parse(text)
@@ -386,9 +433,11 @@ def analyze(path, year=None, name=None):
         "people": out_people,
         "awards": awards,
         "busiest_day_sample": day_texts.get(busiest_day, [])[:60],
+        "award_samples": award_samples(msgs, awards),
         "notes_needed": {
             "busiest_day_topic": "What the busiest day was about, from busiest_day_sample (max 8 words).",
-            "award_lines": "Optional: {award_key: short funny line} for any award, max 12 words each.",
+            "award_lines": "Optional: {award_key: short funny line} for any award, max 12 words each, "
+                           "built from award_samples. Leave an award out if its messages give you nothing true and funny.",
         },
     }
 

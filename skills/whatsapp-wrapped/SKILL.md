@@ -14,8 +14,11 @@ funny awards, and slides the user can post back into the group.
   export and counts who sent what, when, emoji, voice notes, replies and
   deletions. It runs on the user's side, in seconds, and gets the numbers
   exactly right.
-- **You write the words.** You read the counts (`stats.json`) and a sample of
-  about 60 messages from the busiest day, and write a few short, kind lines.
+- **You write the words.** You read the counts (`stats.json`) and the real
+  messages the script picked for you: up to 8 per award in `award_samples`
+  (the night owl's late messages, the replies that got laughs, the longest
+  message) and up to 60 from the busiest day. From those you write a few
+  short, kind lines.
 - **Why you don't read the whole chat.** A group has thousands of messages: too
   slow and costly to read, and counts done by reading are wrong on long chats.
   People check who won "Most Messages", so the numbers must be exact. Never
@@ -52,7 +55,8 @@ python3 scripts/wrapped.py analyze "<export file>" --year 2026 > stats.json
 
 ## 3. Write the funny parts
 
-Read `stats.json`. Write `notes.json`:
+Read `stats.json`, especially `award_samples`: real messages behind each
+award. Write `notes.json`:
 
 ```json
 {
@@ -66,16 +70,21 @@ Rules for the jokes:
 - Kind, not cruel. These are the user's family, friends and colleagues.
   Tease the habit, never the person ("Dana says goodnight for all of us",
   not "Dana kills every conversation").
-- Use only facts from `stats.json`. Do not invent events.
+- Build each award line from that award's messages in `award_samples`: a
+  habit they show, a phrase the person keeps using, the message that got the
+  laugh. Use only facts from `stats.json`. Do not invent events.
+- The line must make sense to someone in the group without explanation. If
+  you quote a message, make it clear it is a quote and who said it, and quote
+  it only if it is funny on its own.
+- Leave an award out when its messages give you nothing true and funny. The
+  slide still shows the fact, which is better than a guess.
 - No private details from messages (health, money, fights) in the slides.
 - Write in the group's language, the way people in that group type: short,
   plain, a little loose. One idea per line. No slogans, no "Not X. Y.", no
   lists of three, no puns stacked on puns.
 - Hebrew: never guess a person's gender from their name. Use forms that need
   no gender ("כל ההודעות נקראו. אף מילה מאורי") or address the group.
-- `award_lines` keys are the keys of `awards`. Leave an award out of
-  `award_lines` if you have nothing good to say; the slide still shows the
-  fact.
+- `award_lines` keys are the keys of `awards`.
 
 ## 4. Make the slides
 
