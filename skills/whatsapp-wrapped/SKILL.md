@@ -85,7 +85,7 @@ node scripts/export.js wrapped.html wrapped-out
 
 It writes:
 
-- `teaser.gif`: a 12-second loop (cover, two awards, the last slide). GIFs play
+- `teaser.gif`: a short loop (cover, two awards, the last slide; each stays up long enough to read). GIFs play
   by themselves in a WhatsApp chat, so this is what gets people to look.
 - `teaser.mp4`: the same loop as a short silent video. Use it where a .gif
   shows as a still photo (Telegram does this).

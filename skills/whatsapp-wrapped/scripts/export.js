@@ -6,7 +6,7 @@
 //   out-dir/summary.png       the whole year on one image (1080x1920). Send this one to the group:
 //                             one message, and it ends with the prompt people forward to their AI.
 //   out-dir/slide-01.png ...  every slide as a still image (1080x1920)
-//   out-dir/teaser.gif        a 12-second loop: cover, two awards, the "make your own" slide.
+//   out-dir/teaser.gif        a loop of cover, two awards, the "make your own" slide; each stays up long enough to read.
 //                             GIFs play by themselves in a WhatsApp chat.
 //   out-dir/wrapped.mp4       the whole story as a video, for Status
 //
@@ -18,7 +18,6 @@ const fs = require('fs');
 const path = require('path');
 
 const FPS = 30;
-const PER_SLIDE = 3.2; // seconds per slide in the video
 
 function ffmpeg(args) {
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -34,6 +33,24 @@ async function frames(page, k, seconds, fps, sink) {
     const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
     if (!sink.write(buf)) await new Promise((r) => sink.once('drain', r));
   }
+}
+
+// How long a slide stays up: its entrance motion, then reading time at about 4 words a
+// second, then one beat to take it in. Clamped to 3-7 s so short slides don't flash past
+// and long ones don't stall.
+async function dwell(page, k) {
+  const { motion, words } = await page.evaluate((k) => {
+    window.wrappedShow(k);
+    const slide = document.querySelectorAll('section.slide')[k];
+    let end = 0;
+    for (const a of document.getAnimations()) {
+      const t = a.effect && a.effect.getComputedTiming().endTime;
+      if (a.effect && slide.contains(a.effect.target) && Number.isFinite(t)) end = Math.max(end, t);
+    }
+    const text = (slide.innerText || '').replace(/\d[\d,.]*/g, ' 1 ');
+    return { motion: end / 1000, words: text.split(/\s+/).filter(Boolean).length };
+  }, k);
+  return Math.min(7, Math.max(3, motion + words / 4 + 1));
 }
 
 (async () => {
@@ -72,11 +89,13 @@ async function frames(page, k, seconds, fps, sink) {
     if (k > 0 && !pick.includes(k)) pick.push(k);
   }
   pick.push(n - 1);
-  const secs = [2.5, 3, 3, 3.5];
+  const secs = [];
+  for (const k of pick) secs.push(await dwell(page, k));
+  console.log('teaser seconds per slide:', secs.map((x) => x.toFixed(1)).join(' '));
   const gif = ffmpeg(['-f', 'image2pipe', '-framerate', '12', '-c:v', 'mjpeg', '-i', '-',
     '-vf', 'scale=405:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
     '-loop', '0', path.join(outDir, 'teaser.gif')]);
-  for (let i = 0; i < pick.length; i++) await frames(page, pick[i], secs[i] || 1.5, 12, gif.ff.stdin);
+  for (let i = 0; i < pick.length; i++) await frames(page, pick[i], secs[i], 12, gif.ff.stdin);
   gif.ff.stdin.end();
   await gif.done;
   // Same loop as a short silent MP4, rendered from full-size frames: Telegram and some phones
@@ -84,7 +103,7 @@ async function frames(page, k, seconds, fps, sink) {
   const tmp4 = ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     path.join(outDir, 'teaser.mp4')]);
-  for (let i = 0; i < pick.length; i++) await frames(page, pick[i], secs[i] || 1.5, FPS, tmp4.ff.stdin);
+  for (let i = 0; i < pick.length; i++) await frames(page, pick[i], secs[i], FPS, tmp4.ff.stdin);
   tmp4.ff.stdin.end();
   await tmp4.done;
 
@@ -92,7 +111,7 @@ async function frames(page, k, seconds, fps, sink) {
   const mp4 = ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     path.join(outDir, 'wrapped.mp4')]);
-  for (let k = 0; k < n; k++) await frames(page, k, PER_SLIDE, FPS, mp4.ff.stdin);
+  for (let k = 0; k < n; k++) await frames(page, k, await dwell(page, k), FPS, mp4.ff.stdin);
   mp4.ff.stdin.end();
   await mp4.done;
 
