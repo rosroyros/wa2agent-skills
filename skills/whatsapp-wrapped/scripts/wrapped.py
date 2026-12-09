@@ -276,6 +276,56 @@ def award_samples(msgs, awards, k=8):
     return {key: v for key, v in out.items() if v}
 
 
+def _laugh_only(t):
+    """True when a message is just a laugh (חחח, 😂...) with at most a couple of words."""
+    rest = re.sub(r"[\W\d_]+", " ", LAUGH_RE.sub("", t)).strip()
+    return len(rest.split()) <= 2
+
+
+def year_digest(msgs):
+    """A few hundred real messages where the year's memories are likely to be, for the AI to read.
+
+    1. Laugh moments: a laugh reply credits the last real message from someone else in the
+       10 minutes before it. Each moment comes with the 2 messages before it, for context.
+    2. The 5 busiest days, up to 30 messages each.
+    3. Up to 8 messages from each month, spread across the month.
+    Reactions (a 😂 tapped on a message) are not in exports, so laugh replies are all we see.
+    """
+    def line(m):
+        return f'{m["when"]:%d %b %H:%M} {m["sender"]}: {m["text"].strip()[:220]}'.replace("\n", " / ")
+
+    texts = [m for m in msgs if m["kind"] == "text" and m["text"].strip()]
+    pos = {id(m): i for i, m in enumerate(texts)}
+    laughs = collections.defaultdict(list)
+    last_real = None
+    for m in texts:
+        if LAUGH_RE.search(m["text"]) and last_real and last_real["sender"] != m["sender"] \
+                and (m["when"] - last_real["when"]).total_seconds() <= 600:
+            laughs[id(last_real)].append((m["sender"], m))
+        if not _laugh_only(m["text"]):
+            last_real = m
+    ranked = sorted(laughs.items(), key=lambda kv: (-len({s for s, _ in kv[1]}), -len(kv[1]), pos[kv[0]]))
+    moments = []
+    for k, who in ranked[:40]:
+        i = pos[k]
+        moments.append({
+            "before": [line(x) for x in texts[max(0, i - 2):i]],
+            "message": line(texts[i]),
+            "laughs": [line(x) for _, x in who[:3]],
+        })
+    by_day = collections.defaultdict(list)
+    for m in texts:
+        by_day[m["when"].date()].append(m)
+    busiest = sorted(by_day, key=lambda d: -len(by_day[d]))[:5]
+    days = {d.isoformat(): [line(m) for m in _spread(by_day[d], 30)] for d in sorted(busiest)}
+    by_month = collections.defaultdict(list)
+    for m in texts:
+        if len(m["text"].split()) >= 4:
+            by_month[m["when"].month].append(m)
+    months = {f"{mo:02d}": [line(m) for m in _spread(v, 8)] for mo, v in sorted(by_month.items())}
+    return {"laugh_moments": moments, "busy_days": days, "months": months}
+
+
 def analyze(path, year=None, name=None):
     text, guessed = read_export(path)
     messages, system, order = parse(text)
@@ -437,8 +487,10 @@ def analyze(path, year=None, name=None):
         "awards": awards,
         "busiest_day_sample": day_texts.get(busiest_day, [])[:60],
         "award_samples": award_samples(msgs, awards),
+        "digest": year_digest(msgs),
         "notes_needed": {
             "busiest_day_topic": "What the busiest day was about, from busiest_day_sample (max 8 words).",
+            "moments": "2-3 good memories of the year from digest: [{date, who, quote, line}].",
             "award_lines": "Optional: {award_key: short funny line} for any award, max 12 words each, "
                            "built from award_samples. Leave an award out if its messages give you nothing true and funny.",
         },

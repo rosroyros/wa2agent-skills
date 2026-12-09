@@ -20,7 +20,7 @@ def _e(x):
 
 KIND_PAL = {"cover": "black", "numbers": "black", "peak": "yellow", "loudest": "pink", "ghost": "paper",
             "emoji": "lime", "night": "cobalt", "laugh": "yellow", "speed": "orange",
-            "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "titles": "black", "cta": "black"}
+            "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "titles": "black", "moments": "cobalt", "cta": "black"}
 
 POP_CSS = """
 .th-pop{background:var(--g);color:var(--i);font-family:"Archivo Black","Rubik","Heebo",sans-serif;font-weight:900;
@@ -293,6 +293,15 @@ def pop(s, i, n, m):
         pic = {"night": _moon, "laugh": lambda: _marquee(LAUGH[lang]), "voice": _waves,
                "media": _polaroids, "essay": lambda: _essay(rtl), "regret": lambda: _deleted(DELETED[lang])}[k]()
         return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", 120) + _line(s, ".5s", s["figure"]) + _note(s, ".7s") + pic
+    if k == "moments":
+        # Each memory: when, the real message as a WhatsApp bubble (sender on top), one line under it.
+        out = ""
+        for j, x in enumerate(s["rows"]):
+            d = .25 + j * .45
+            out += (f'<div class="mo up" style="--d:{d:.2f}s"><div class="md">{_e(x.get("date", ""))}</div>'
+                    f'<div class="mqt"><b><bdi>{_e(x.get("who", ""))}</bdi></b>{_e(x["quote"])}</div>'
+                    + (f'<div class="ml">{_e(x["line"])}</div>' if x.get("line") else "") + '</div>')
+        return lab + f'<div class="mos">{out}</div>'
     if k == "titles":
         cols = ["#C8F031", "#FF3D8B", "#FFD400", "#FF4F1F", "#1E4DFF", "#00A884", "#F4EDE1", "#D9FDD3"]
         ink = ["#0E1A05", "#1C0612", "#151100", "#170903", "#FFF6D6", "#03140E", "#171512", "#0E1A05"]
@@ -336,6 +345,7 @@ STICKER_CSS = """
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
 .th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
 .th-pop.v-sticker .line{font-size:20px;opacity:.92}
+.th-pop .mos{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}.th-pop .mo .md{font:600 15px/1 "Fredoka","Heebo",sans-serif;opacity:.8;margin-bottom:6px}.th-pop .mo .mqt{background:#fff;color:#111b21;font:500 19px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 14px 14px 14px;padding:8px 13px 10px;box-shadow:0 2px 2px #0003;margin-inline-start:8px;position:relative}.th-pop[dir=rtl] .mo .mqt{border-radius:14px 0 14px 14px}.th-pop .mo .mqt::before{content:"";position:absolute;top:0;inset-inline-start:-8px;border-top:11px solid #fff;border-inline-start:9px solid transparent}.th-pop .mo .mqt b{display:block;font:700 14px/1.2 "Fredoka","Heebo",sans-serif;color:#C8326E;margin-bottom:2px}.th-pop .mo .ml{font:600 18px/1.25 "Fredoka","Heebo",sans-serif;margin:8px 4px 0}
 .th-pop .erow{display:flex;justify-content:center;gap:18px;margin-top:14px}.th-pop .erow .er{display:flex;flex-direction:column;align-items:center;font:600 16px/1 "Fredoka","Heebo",sans-serif;opacity:.9}.th-pop .erow .er b{font-size:44px;line-height:1.1;margin-bottom:4px}
 .th-pop.v-sticker .note{background:#fff;color:#111b21;font:600 23px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 16px 16px 16px;padding:12px 16px 13px;margin-block:6px 4px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
 .th-pop.v-sticker .note::before{content:"";position:absolute;top:0;inset-inline-start:-9px;border-top:12px solid #fff;border-inline-start:10px solid transparent}

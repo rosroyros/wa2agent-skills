@@ -40,6 +40,7 @@ async function frames(page, k, seconds, fps, sink) {
 // on the last slide so people can take in the prompt. Pace set by review: 2.5 / 3.5 / 4 s.
 const COVER = 2.5, SLIDE = 3.5, LAST = 4;
 const QUICK = 3; // the emoji slide is a glance, not a read
+const MOMENT = 3; // per memory on the moments slide, plus one beat
 const JOKE = 5.5; // a slide with a joke bubble needs time to read the fact, then the joke
 
 (async () => {
@@ -79,7 +80,8 @@ const JOKE = 5.5; // a slide with a joke bubble needs time to read the fact, the
   const jokes = await page.evaluate(() => [...document.querySelectorAll('section.slide')].map((s) => !!s.querySelector('.note')));
   const kinds2 = await page.evaluate(() => [...document.querySelectorAll('section.slide')].map((s) => s.dataset.kind));
   for (let k = 0; k < n; k++) {
-    const secs = k === 0 ? COVER : k === n - 1 ? LAST : jokes[k] ? JOKE : kinds2[k] === 'emoji' ? QUICK : SLIDE;
+    const nMom = kinds2[k] === 'moments' ? await page.evaluate((k) => document.querySelectorAll('section.slide')[k].querySelectorAll('.mo').length, k) : 0;
+    const secs = k === 0 ? COVER : k === n - 1 ? LAST : nMom ? 1 + MOMENT * nMom : jokes[k] ? JOKE : kinds2[k] === 'emoji' ? QUICK : SLIDE;
     await frames(page, k, secs, FPS, mp4.ff.stdin);
   }
   mp4.ff.stdin.end();

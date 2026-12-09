@@ -32,7 +32,7 @@ COPY = {
         "media_label": "Photo Album", "media_line": "{n} photos, videos and stickers.",
         "essay_label": "Longest Message", "essay_line": "{n} words in one message.",
         "regret_label": "Second Thoughts", "regret_line": "{n} messages deleted.",
-        "titles_label": "An award for everyone",
+        "titles_label": "An award for everyone", "moments_label": "Moments of the year",
         "cta_label": "Want one for your group?", "cta_big": "Send this to your AI:",
         "cta_prompt": "Make a WhatsApp Wrapped for my group:", "card_forward": "Want one for your group?", "card_send": "Forward this image to your AI.", "cta_small": "Works with ChatGPT, Claude, Gemini and other agents.",
         "sec": "{n} seconds", "min": "{n} minutes", "min1": "a minute", "hour": "{n} hours",
@@ -59,7 +59,7 @@ COPY = {
         "media_label": "פרס האלבום", "media_line": "{n} תמונות, סרטונים ומדבקות.",
         "essay_label": "פרס המגילה", "essay_line": "{n} מילים בהודעה אחת.",
         "regret_label": "פרס המחשבה השנייה", "regret_line": "{n} הודעות נמחקו.",
-        "titles_label": "פרס לכל אחד",
+        "titles_label": "פרס לכל אחד", "moments_label": "רגעים מהשנה",
         "cta_label": "רוצים כזה לקבוצה שלכם?", "cta_big": "שלחו את זה ל-AI שלכם:",
         "cta_prompt": "תכין לי WhatsApp Wrapped לקבוצה:", "card_forward": "רוצים כזה לקבוצה שלכם?", "card_send": "שלחו את התמונה הזאת ל-AI שלכם.", "cta_small": "עובד עם ChatGPT, Claude, Gemini וסוכנים אחרים.",
         "sec": "{n} שניות", "min": "{n} דקות", "min1": "דקה", "hour": "{n} שעות",
@@ -196,6 +196,9 @@ def build_slides(stats, notes):
         add("regret", T["regret_label"], a["regret_award"], n(v), "", T["regret_line"].format(n=v), lines.get("regret_award"))
     add("titles", T["titles_label"],
         rows=[(name, T["t_" + k].format(n=r)) for name, k, r in titles(stats)[:8]])
+    moments = [x for x in (notes.get("moments") or []) if x.get("quote")][:3]
+    if moments:
+        add("moments", T["moments_label"], rows=moments)
     add("cta", T["cta_label"], figure=T["cta_big"], line=T["cta_small"], prompt=T["cta_prompt"], url=CTA_URL)
     return lang, T, S
 

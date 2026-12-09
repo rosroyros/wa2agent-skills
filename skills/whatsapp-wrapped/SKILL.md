@@ -66,9 +66,22 @@ award. Write `notes.json`:
 ```json
 {
   "busiest_day_topic": "What the busiest day was about, from busiest_day_sample (max 8 words)",
-  "award_lines": {"loudest": "max 12 words", "ghost": "max 12 words"}
+  "award_lines": {"loudest": "max 12 words", "ghost": "max 12 words"},
+  "moments": [
+    {"date": "26 Mar", "who": "sender as in the chat", "quote": "their real message", "line": "max 8 words"}
+  ]
 }
 ```
+
+**Moments** are 2 or 3 memories of the year, shown together on one slide.
+Find them in `digest`: `laugh_moments` (messages people laughed at, with the
+messages before them), `busy_days` (the year's busiest days) and `months` (a
+few messages from each month). Pick what the group will smile at: a funny
+line, a shared event (a trip, a party, a holiday dinner), a running debate.
+The quote is the person's real message: you may trim it, never reword it.
+The line adds the context in a few words ("The great after-school food
+debate."). Fewer good moments beat three forced ones; with none, leave
+`moments` out.
 
 Rules for the jokes:
 
@@ -78,6 +91,8 @@ Rules for the jokes:
 - Build each award line from that award's messages in `award_samples`: a
   habit they show, a phrase the person keeps using, the message that got the
   laugh. Use only facts from `stats.json`. Do not invent events.
+- Every line points to one real message. No summaries of many messages, no
+  opinions ("every message counts").
 - The line must make sense to someone in the group without explanation. If
   you quote a message, make it clear it is a quote and who said it, and quote
   it only if it is funny on its own.
