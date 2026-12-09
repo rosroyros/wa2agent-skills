@@ -8,8 +8,20 @@ description: Make a "WhatsApp Wrapped" year-in-review for one WhatsApp group fro
 Turn one WhatsApp group's chat export into a year-in-review: real numbers,
 funny awards, and slides the user can post back into the group.
 
-The numbers come from `scripts/wrapped.py`. Never count messages yourself: on
-a long chat you will be wrong, and people check who won "Most Messages".
+## How it works
+
+- **The script counts.** `scripts/wrapped.py` reads every message in the
+  export and counts who sent what, when, emoji, voice notes, replies and
+  deletions. It runs on the user's side, in seconds, and gets the numbers
+  exactly right.
+- **You write the words.** You read the counts (`stats.json`) and a sample of
+  about 60 messages from the busiest day, and write a few short, kind lines.
+- **Why you don't read the whole chat.** A group has thousands of messages: too
+  slow and costly to read, and counts done by reading are wrong on long chats.
+  People check who won "Most Messages", so the numbers must be exact. Never
+  count messages yourself.
+
+If the user asks why you didn't read their whole chat, tell them this.
 
 ## 1. Get the export
 
