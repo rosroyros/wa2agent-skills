@@ -272,14 +272,23 @@ def pop(s, i, n, m):
         day, _, month = s["figure"].partition(" ")
         return lab + _line(s) + _note(s, ".5s") + _calendar(day, month)
     if k == "loudest":
-        rows = s["rows"][:5]
-        num = lambda v: int(str(v).replace(",", ""))
-        mx = max(num(v) for _, v in rows) or 1
-        board = "".join(
-            f'<div class="r{" top" if j == 0 else ""} up" style="--d:{.4 + j * .1:.1f}s">'
-            f'<i class="bar growx" style="width:{max(num(v) / mx * 100, 4):.0f}%;--d:{.5 + j * .1:.1f}s"></i>'
-            f'<bdi>{_e(a)}</bdi><span>{_e(v)}</span></div>' for j, (a, v) in enumerate(rows))
-        return lab + _who(s["winner"]) + f'<div class="board">{board}</div>' + _line(s, "1s") + _note(s, "1.2s")
+        # Podium reveal: 3rd place rises, then 2nd, then the winner in the middle.
+        top = s["rows"][:3]
+        if len(top) < 2:
+            return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", 120) + _line(s, ".5s", s["figure"]) + _note(s, ".7s")
+        when = {2: .3, 1: 1.3, 0: 2.3}            # rank -> seconds into the slide
+        height = {0: 60, 1: 44, 2: 30}            # rank -> % of the podium height
+        cols = ""
+        for r in ([1, 0, 2] if len(top) == 3 else [1, 0]):
+            name, v = top[r]
+            d = when[r]
+            crown = '<div class="cr in" style="--d:%.1fs">👑</div>' % (d + .5) if r == 0 else ""
+            cols += (f'<div class="pc{" p1" if r == 0 else ""}">{crown}'
+                     f'<div class="pn up" style="--d:{d + .25:.2f}s"><bdi>{_e(name)}</bdi></div>'
+                     f'<div class="pv up" style="--d:{d + .35:.2f}s">{_e(v)}</div>'
+                     f'<div class="pb grow" style="--d:{d:.1f}s;height:{height[r]}%">{r + 1}</div></div>')
+        return (lab + f'<div class="podium">{cols}</div>'
+                + _line(s, "3.1s") + _note(s, "3.4s"))
     if k == "ghost":
         return lab + _fig(s["figure"], ".1s", 190) + _who(s["winner"], ".4s") + _note(s, ".6s") + _eyes()
     if k == "emoji":
@@ -340,6 +349,7 @@ STICKER_CSS = """
 .th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
 .th-pop.v-sticker .line{font-size:20px;opacity:.92}
 .th-pop .mos{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}.th-pop .mo .md{font:600 15px/1 "Fredoka","Heebo",sans-serif;opacity:.8;margin-bottom:6px}.th-pop .mo .mqt{background:#fff;color:#111b21;font:500 19px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 14px 14px 14px;padding:8px 13px 10px;box-shadow:0 2px 2px #0003;margin-inline-start:8px;position:relative}.th-pop[dir=rtl] .mo .mqt{border-radius:14px 0 14px 14px}.th-pop .mo .mqt::before{content:"";position:absolute;top:0;inset-inline-start:-8px;border-top:11px solid #fff;border-inline-start:9px solid transparent}.th-pop .mo .mqt b{display:block;font:700 14px/1.2 "Fredoka","Heebo",sans-serif;color:#C8326E;margin-bottom:2px}.th-pop .mo .ml{font:600 18px/1.25 "Fredoka","Heebo",sans-serif;margin:8px 4px 0}
+.th-pop .podium{flex:1;display:flex;align-items:flex-end;gap:10px;margin:8px 0 14px;min-height:0}.th-pop .podium .pc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}.th-pop .podium .pn{font:600 16px/1.15 "Fredoka","Heebo",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:2px}.th-pop .podium .p1 .pn{font-size:21px;font-weight:700}.th-pop .podium .pv{font:700 19px/1.1 "Fredoka",sans-serif;margin-bottom:6px;opacity:.9}.th-pop .podium .p1 .pv{font-size:24px;color:var(--a);opacity:1}.th-pop .podium .cr{font-size:34px;line-height:1;margin-bottom:2px}.th-pop .podium .pb{width:100%;background:#ffffff2e;border:4px solid #fff;border-bottom:0;border-radius:14px 14px 0 0;font:700 40px/1.4 "Fredoka",sans-serif;color:#fff;transform-origin:50% 100%}.th-pop .podium .p1 .pb{background:var(--a);color:var(--g)}.th-pop.play .podium .pb.grow{transform-box:border-box}
 .th-pop .erow{display:flex;justify-content:center;gap:18px;margin-top:14px}.th-pop .erow .er{display:flex;flex-direction:column;align-items:center;font:600 16px/1 "Fredoka","Heebo",sans-serif;opacity:.9}.th-pop .erow .er b{font-size:44px;line-height:1.1;margin-bottom:4px}
 .th-pop.v-sticker .note{background:#fff;color:#111b21;font:600 23px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 16px 16px 16px;padding:12px 16px 13px;margin-block:6px 4px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
 .th-pop.v-sticker .note::before{content:"";position:absolute;top:0;inset-inline-start:-9px;border-top:12px solid #fff;border-inline-start:10px solid transparent}

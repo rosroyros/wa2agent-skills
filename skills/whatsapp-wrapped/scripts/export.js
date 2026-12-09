@@ -41,6 +41,7 @@ async function frames(page, k, seconds, fps, sink) {
 const COVER = 2.5, SLIDE = 3.5, LAST = 4;
 const QUICK = 3; // the emoji slide is a glance, not a read
 const MOMENT = 3; // per memory on the moments slide, plus one beat
+const PODIUM = 6.5; // Most Messages reveals 3rd, 2nd, 1st over about 3 s
 const JOKE = 5.5; // a slide with a joke bubble needs time to read the fact, then the joke
 
 (async () => {
@@ -81,7 +82,7 @@ const JOKE = 5.5; // a slide with a joke bubble needs time to read the fact, the
   const kinds2 = await page.evaluate(() => [...document.querySelectorAll('section.slide')].map((s) => s.dataset.kind));
   for (let k = 0; k < n; k++) {
     const nMom = kinds2[k] === 'moments' ? await page.evaluate((k) => document.querySelectorAll('section.slide')[k].querySelectorAll('.mo').length, k) : 0;
-    const secs = k === 0 ? COVER : k === n - 1 ? LAST : nMom ? 1 + MOMENT * nMom : jokes[k] ? JOKE : kinds2[k] === 'emoji' ? QUICK : SLIDE;
+    const secs = k === 0 ? COVER : k === n - 1 ? LAST : nMom ? 1 + MOMENT * nMom : kinds2[k] === 'loudest' ? PODIUM + (jokes[k] ? 1.5 : 0) : jokes[k] ? JOKE : kinds2[k] === 'emoji' ? QUICK : SLIDE;
     await frames(page, k, secs, FPS, mp4.ff.stdin);
   }
   mp4.ff.stdin.end();
