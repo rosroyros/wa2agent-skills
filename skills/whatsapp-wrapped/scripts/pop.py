@@ -416,14 +416,14 @@ CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂
 AV = ["#25D366", "#FF7A59", "#53BDEB", "#FFB020", "#C8326E", "#0FA3A3", "#E2341D", "#C8F031"]
 
 CARD_CSS = """
-.lp{width:405px;height:720px;position:relative;overflow:hidden;background:#0B3D33;color:#fff;font-family:"Heebo",sans-serif;
+.lp{width:405px;height:720px;position:relative;overflow:hidden;background:radial-gradient(120% 70% at 85% -5%,#145C4C 0%,#0B3D33 55%),#0B3D33;color:#fff;font-family:"Heebo",sans-serif;
  display:flex;flex-direction:column;padding:30px 24px 20px}
 .lp .yr{font:700 14px/1 "Heebo",sans-serif;color:#25D366;letter-spacing:.01em}
 .lp .gname{font:800 38px/1.02 "Heebo",sans-serif;letter-spacing:-.02em;margin:10px 0 6px;text-wrap:balance}.lp .gname .em{font-size:.6em}
 .lp .tot{font:400 15px/1.3 "Heebo",sans-serif;color:#ffffffb3;margin-bottom:14px}
 .lp .ppl{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
 .lp .who{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff1a}
-.lp .who .av{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;background:#ffffff26}
+.lp .who .av{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;background:radial-gradient(circle at 35% 28%,#2E7A66 0%,#175746 60%,#11483A 100%);box-shadow:0 6px 14px #00140f66,inset 0 1px 0 #ffffff2e}.lp .who .av>span{filter:drop-shadow(0 2px 2px #0006)}
 .lp .who .bd{min-width:0;flex:1}
 .lp .who .nm{font:700 19px/1.2 "Heebo",sans-serif;color:#fff}
 .lp .who .aw{font:500 15px/1.35 "Heebo",sans-serif;color:#D9FDD3;margin-top:2px}
@@ -453,7 +453,7 @@ def card(slides, m):
     def row(n, aw):
         # Name first, then every award in one style; the circle carries the top award's emoji.
         labs = "".join(f"<span>{_e(lab)}</span>" for _, lab in aw)
-        return (f'<div class="who"><div class="av">{_e(aw[0][0])}</div><div class="bd">'
+        return (f'<div class="who"><div class="av"><span>{_e(aw[0][0])}</span></div><div class="bd">'
                 f'<div class="nm"><bdi>{_e(n)}</bdi></div><div class="aw">{labs}</div></div></div>')
     rows = "".join(row(n, aw) for n, aw in people)
     return (f'<div class="yr">{_e(cover["label"])}</div><div class="gname"><bdi>{_name_html(cover["figure"])}</bdi></div>'
