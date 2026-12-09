@@ -408,7 +408,7 @@ def sticker_style(kind):
 
 # ------------------------------------------------ summary card: who won what, on one image
 # One message in the group instead of an album (an album counts as one message per photo).
-# One row per person: their own most-used emoji, their name, the awards they won.
+# One row per person: the emoji of their first award, their name, the awards they won.
 # It ends with the prompt and QR, so this is the image people forward to their own AI.
 
 CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂", "last": "🎤", "speed": "⚡",
@@ -423,10 +423,10 @@ CARD_CSS = """
 .lp .tot{font:500 16px/1.2 "Fredoka","Heebo",sans-serif;opacity:.85;margin-bottom:16px}
 .lp .ppl{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
 .lp .who{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff26}
-.lp .who .av{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;
+.lp .who .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1;
  background:color-mix(in srgb,var(--c) 30%,#0B3D33);box-shadow:inset 0 0 0 3px var(--c)}
-.lp .who .nm{font:700 25px/1.1 "Fredoka","Heebo",sans-serif}
-.lp .who .aw{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font:500 15.5px/1.3 "Fredoka","Heebo",sans-serif;color:#D9FDD3}
+.lp .who .nm{font:600 18px/1.15 "Fredoka","Heebo",sans-serif;opacity:.9}
+.lp .who .aw{display:flex;flex-direction:column;gap:1px;margin-top:2px;font:700 20px/1.2 "Fredoka","Heebo",sans-serif;color:#D9FDD3}
 .lp .cta{background:#D9FDD3;color:#0B1F1A;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
 .lp .cta .qr{flex:0 0 96px;height:96px;background:#fff;border-radius:8px;padding:4px}.lp .cta .qr svg{width:100%;height:100%;display:block}
 .lp .cta .t{font:500 14px/1.3 "Fredoka","Heebo",sans-serif}.lp .cta .t b{display:block;font-weight:700;font-size:15px;margin-bottom:3px}
@@ -448,10 +448,10 @@ def card(slides, m):
             won.setdefault(s["winner"], []).append((CARD_ICON.get(s["kind"], "🏆"), s["label"]))
     people = sorted(won.items(), key=lambda kv: -len(kv[1]))[:5]
     rows = "".join(
-        # The avatar is the person's own most-used emoji; the silent reader has none, so show the award's icon.
-        f'<div class="who"><div class="av" style="--c:{AV[j % len(AV)]}">{_e(m["emoji"].get(n) or aw[0][0])}</div>'
+        # The circle shows the emoji of the person's first award; the award names follow without emoji.
+        f'<div class="who"><div class="av" style="--c:{AV[j % len(AV)]}">{_e(aw[0][0])}</div>'
         f'<div><div class="nm"><bdi>{_e(n)}</bdi></div><div class="aw">'
-        + "".join(f"<span>{_e(ic)} {_e(lab)}</span>" for ic, lab in aw) + "</div></div></div>"
+        + "".join(f"<span>{_e(lab)}</span>" for ic, lab in aw) + "</div></div></div>"
         for j, (n, aw) in enumerate(people))
     return (f'<div class="yr">{_e(cover["label"])}</div><div class="gname"><bdi>{_name_html(cover["figure"])}</bdi></div>'
             f'<div class="tot">{_e(cover["line"])}</div><div class="ppl">{rows}</div>'

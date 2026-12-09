@@ -308,8 +308,7 @@ var m=/s=(\\d+)/.exec(location.hash);S[0].classList.add('cur');(document.fonts?d
 def render_card(stats, notes=None):
     """Who won what, on one 9:16 image (shown with #card)."""
     lang, T, slides = build_slides(stats, notes)
-    emoji = {p["name"]: p["top_emoji"][0][0] for p in stats["people"] if p.get("top_emoji")}
-    meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg(), emoji=emoji)
+    meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg())
     return (f'<section class="card lp" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}">'
             f'{pop.card(slides, meta)}</section>')
 
