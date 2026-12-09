@@ -406,77 +406,32 @@ def sticker_style(kind):
     return f"--g:{g};--i:{i};--a:{a};--b1:{b1};--b2:{b2}"
 
 
-# ------------------------------------------------ summary card: one image for the whole year
+# ------------------------------------------------ summary card: who won what, on one image
 # One message in the group instead of an album (an album counts as one message per photo).
+# One row per person: their own most-used emoji, their name, the awards they won.
 # It ends with the prompt and QR, so this is the image people forward to their own AI.
-
-CARD_CSS = """
-.sheet{--bg:#FF5A1F;--ink:#1A0A04;background:var(--bg);color:var(--ink);font-family:"Fredoka","Heebo",sans-serif;
- display:flex;flex-direction:column;padding:26px 22px 22px;gap:0;
- background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1.6px,transparent 1.8px);background-size:18px 18px}
-.sheet .pill{align-self:center;background:#fff;color:#3b4a54;font:600 15px/1 "Fredoka","Heebo",sans-serif;padding:7px 12px;border-radius:8px;box-shadow:0 2px 0 #0002}
-.sheet .name{font:700 44px/1 "Fredoka","Heebo",sans-serif;letter-spacing:-.01em;text-align:center;margin:12px 0 4px;text-wrap:balance}
-.sheet .name .em{font-size:.6em}
-.sheet .tot{font:600 17px/1.2 "Fredoka","Heebo",sans-serif;text-align:center;margin-bottom:14px}
-.sheet .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px}
-.sheet .bd{min-width:0;background:var(--c);color:#16120f;border:4px solid #fff;border-radius:16px;padding:6px 10px 7px;
- box-shadow:0 5px 0 rgba(0,0,0,.28);transform:rotate(var(--r))}
-.sheet .bd .k{display:flex;align-items:center;gap:5px;font:600 12.5px/1.15 "Fredoka","Heebo",sans-serif;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sheet .bd .k i{font-style:normal;font-size:17px;opacity:1}
-.sheet .bd b{display:block;font:700 21px/1.1 "Fredoka","Heebo",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.sheet .foot{margin-top:auto;display:flex;align-items:flex-end;gap:12px;padding-top:14px}
-.sheet .ask{flex:1;min-width:0}
-.sheet .fwd{font:700 16px/1.2 "Fredoka","Heebo",sans-serif;margin-bottom:6px}
-.sheet .bub{background:#D9FDD3;color:#111b21;border-radius:14px 14px 14px 3px;padding:9px 12px;font:500 15px/1.3 "Fredoka","Heebo",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.sheet[dir=rtl] .bub{border-radius:14px 14px 3px 14px}
-.sheet .bub .url{display:block;font:700 19px/1.2 "Fredoka",sans-serif;color:#0b6b52;margin-top:2px}
-.sheet .qr{flex:0 0 104px;height:104px;background:#fff;border:4px solid #fff;border-radius:12px;padding:4px;box-shadow:0 5px 0 rgba(0,0,0,.28);transform:rotate(3deg)}
-.sheet[dir=rtl] .qr{transform:rotate(-3deg)}
-.sheet .qr svg{width:100%;height:100%;display:block}
-.sheet .works{font:500 12.5px/1.2 "Fredoka","Heebo",sans-serif;margin-top:8px;opacity:.85}
-"""
 
 CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂", "last": "🎤", "speed": "⚡",
              "voice": "🎙️", "media": "📸", "essay": "📜", "regret": "🫣"}
-BADGE = ["#FFD23F", "#FFFFFF", "#C8F031", "#FF9EC0", "#8FD8FF", "#FFC9A8"]
-TILT = [-2.5, 2, 1.5, -2, -1, 2.5, 2, -1.5, -2, 1]
+AV = ["#25D366", "#FF7A59", "#53BDEB", "#FFB020", "#C8326E", "#0FA3A3", "#E2341D", "#C8F031"]
 
-
-def card(slides, m):
-    """A sticker sheet: the group name, then one sticker per award, then the prompt and QR."""
-    cover, cta = slides[0], slides[-1]
-    items = []
-    for s in slides:
-        if s.get("winner"):
-            items.append((CARD_ICON.get(s["kind"], "🏆"), s["label"], s["winner"]))
-        elif s["kind"] == "emoji":
-            count = re.search(r"[\d,]+", s["line"] or "")
-            items.append((s["figure"], s["label"], s["figure"] + (" × " + count.group() if count else "")))
-    badges = "".join(
-        f'<div class="bd" style="--c:{BADGE[j % len(BADGE)]};--r:{TILT[j % len(TILT)]}deg">'
-        f'<div class="k"><i>{_e(ic)}</i>{_e(lab)}</div><b><bdi>{_e(win)}</bdi></b></div>'
-        for j, (ic, lab, win) in enumerate(items[:10]))
-    name = cover["figure"]
-    em = EMOJI_RE.search(name)
-    name_html = (_e(name[:em.start()].rstrip()) + f' <span class="em">{_e(em.group().strip())}</span>') if em else _e(name)
-    return (f'<div class="pill">{_e(cover["label"])}</div><div class="name"><bdi>{name_html}</bdi></div>'
-            f'<div class="tot">{_e(cover["line"])}</div><div class="grid">{badges}</div>'
-            f'<div class="foot"><div class="ask"><div class="fwd">{_e(m["T"]["card_forward"])}</div>'
-            f'<div class="bub">{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div>'
-            f'<div class="works">{_e(cta["line"])}</div></div><div class="qr">{m["qr"]}</div></div>')
-
-
-# ------------------------------------------------ summary layouts to compare (no tilted boxes)
-
-def _items(slides):
-    out = []
-    for s in slides:
-        if s.get("winner"):
-            out.append((CARD_ICON.get(s["kind"], "🏆"), s["label"], s["winner"]))
-        elif s["kind"] == "emoji":
-            count = re.search(r"[\d,]+", s["line"] or "")
-            out.append((s["figure"], s["label"], s["figure"] + (" × " + count.group() if count else "")))
-    return out[:10]
+CARD_CSS = """
+.lp{width:405px;height:720px;position:relative;overflow:hidden;background:#0B3D33;color:#fff;font-family:"Fredoka","Heebo",sans-serif;
+ display:flex;flex-direction:column;padding:28px 22px 20px}
+.lp .yr{font:600 15px/1 "Fredoka","Heebo",sans-serif;color:#25D366}
+.lp .gname{font:700 40px/1.02 "Fredoka","Heebo",sans-serif;margin:8px 0 4px;text-wrap:balance}.lp .gname .em{font-size:.6em}
+.lp .tot{font:500 16px/1.2 "Fredoka","Heebo",sans-serif;opacity:.85;margin-bottom:16px}
+.lp .ppl{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
+.lp .who{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff26}
+.lp .who .av{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;
+ background:color-mix(in srgb,var(--c) 30%,#0B3D33);box-shadow:inset 0 0 0 3px var(--c)}
+.lp .who .nm{font:700 25px/1.1 "Fredoka","Heebo",sans-serif}
+.lp .who .aw{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font:500 15.5px/1.3 "Fredoka","Heebo",sans-serif;color:#D9FDD3}
+.lp .cta{background:#D9FDD3;color:#0B1F1A;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
+.lp .cta .qr{flex:0 0 96px;height:96px;background:#fff;border-radius:8px;padding:4px}.lp .cta .qr svg{width:100%;height:100%;display:block}
+.lp .cta .t{font:500 14px/1.3 "Fredoka","Heebo",sans-serif}.lp .cta .t b{display:block;font-weight:700;font-size:15px;margin-bottom:3px}
+.lp .cta .url{display:block;font:700 18px/1.2 "Fredoka",sans-serif;color:#0b6b52;margin-top:2px}
+"""
 
 
 def _name_html(name):
@@ -484,104 +439,21 @@ def _name_html(name):
     return (_e(name[:em.start()].rstrip()) + f' <span class="em">{_e(em.group().strip())}</span>') if em else _e(name)
 
 
-AV = ["#25D366", "#FF7A59", "#53BDEB", "#FFB020", "#C8326E", "#7A5CFA", "#0FA3A3", "#E2341D"]
-
-LAYOUT_CSS = """
-/* A. chat: the summary is a WhatsApp chat screen */
-.lc{background:#EFEAE2;color:#111b21;font-family:"Fredoka","Heebo",sans-serif;display:flex;flex-direction:column}
-.lc .bar{background:#008069;color:#fff;height:58px;display:flex;align-items:center;gap:10px;padding:0 14px;flex:none}
-.lc .bar .av{width:38px;height:38px;border-radius:50%;background:#DFE5E7;display:grid;place-items:center;font-size:20px}
-.lc .bar .gn{font:600 17px/1.1 "Fredoka","Heebo",sans-serif}.lc .bar .gs{font:400 12.5px/1.2 "Fredoka","Heebo",sans-serif;opacity:.85}
-.lc .body{flex:1;display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px;
- background-image:radial-gradient(#d6cfc3 1.4px,transparent 1.6px);background-size:22px 22px}
-.lc .pill{align-self:center;background:#fff;color:#54656f;font:600 13px/1 "Fredoka","Heebo",sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 1px .5px #0b141a21;margin-bottom:3px}
-.lc .m{align-self:flex-start;max-width:88%;background:#fff;border-radius:0 10px 10px 10px;padding:5px 10px 6px;box-shadow:0 1px .5px #0b141a21;font:400 15px/1.3 "Fredoka","Heebo",sans-serif}
-.lc[dir=rtl] .m{border-radius:10px 0 10px 10px}
-.lc .m .from{font:600 13px/1.2 "Fredoka","Heebo",sans-serif;color:#1f7aec}
-.lc .m b{font-weight:600}
-.lc .out{align-self:flex-end;background:#D9FDD3;border-radius:10px 0 10px 10px;margin-top:auto;display:flex;gap:10px;align-items:center;padding:8px;max-width:100%}
-.lc[dir=rtl] .out{border-radius:0 10px 10px 10px}
-.lc .out .qr{flex:0 0 92px;height:92px;background:#fff;border-radius:6px;padding:4px}
-.lc .out .qr svg{width:100%;height:100%;display:block}
-.lc .out .t{font:400 14px/1.3 "Fredoka","Heebo",sans-serif}.lc .out .t b{display:block;font-weight:600;margin-bottom:2px}
-.lc .out .url{display:block;font:600 17px/1.2 "Fredoka",sans-serif;color:#027eb5;text-decoration:underline;margin-top:2px}
-
-/* B. people: who won what, one row per person */
-.lp{background:#0B3D33;color:#fff;font-family:"Fredoka","Heebo",sans-serif;display:flex;flex-direction:column;padding:28px 22px 20px}
-.lp .yr{font:600 15px/1 "Fredoka","Heebo",sans-serif;color:#25D366}
-.lp .gname{font:700 40px/1.02 "Fredoka","Heebo",sans-serif;margin:8px 0 4px}.lp .gname .em{font-size:.6em}
-.lp .tot{font:500 16px/1.2 "Fredoka","Heebo",sans-serif;opacity:.85;margin-bottom:16px}
-.lp .ppl{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
-.lp .who{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #ffffff26}
-.lp .who .av{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 25px/1 "Fredoka","Heebo",sans-serif;color:#0B1F1A}
-.lp .who .nm{font:700 26px/1.1 "Fredoka","Heebo",sans-serif}
-.lp .who .aw{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font:500 15.5px/1.3 "Fredoka","Heebo",sans-serif;color:#D9FDD3}
-.lp .cta{margin-top:auto;background:#D9FDD3;color:#0B1F1A;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
-.lp .cta .qr{flex:0 0 88px;height:88px;background:#fff;border-radius:8px;padding:4px}.lp .cta .qr svg{width:100%;height:100%;display:block}
-.lp .cta .t{font:500 14px/1.3 "Fredoka","Heebo",sans-serif}.lp .cta .t b{display:block;font-weight:700;font-size:15px;margin-bottom:3px}
-.lp .cta .url{display:block;font:700 18px/1.2 "Fredoka",sans-serif;color:#0b6b52;margin-top:2px}
-
-/* C. poster: one giant number, a typographic list, a solid prompt band */
-.lo{background:#FFD23F;color:#141100;font-family:"Fredoka","Heebo",sans-serif;display:flex;flex-direction:column}
-.lo .top{padding:26px 24px 0}
-.lo .gname{font:700 30px/1.05 "Fredoka","Heebo",sans-serif}.lo .gname .em{font-size:.7em}
-.lo .big{font:700 112px/.9 "Fredoka",sans-serif;letter-spacing:-.03em;margin-top:6px}
-.lo .bigl{font:600 18px/1.2 "Fredoka","Heebo",sans-serif;margin-top:2px}
-.lo .list{flex:1;align-content:center;padding:14px 24px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:baseline}
-.lo .list .i{font-size:18px;line-height:1}
-.lo .list .r{display:flex;justify-content:space-between;gap:10px;font:500 15.5px/1.2 "Fredoka","Heebo",sans-serif;min-width:0}
-.lo .list .r b{font-weight:700;white-space:nowrap}
-.lo .band{background:#141100;color:#FFD23F;padding:16px 24px 18px;display:flex;gap:14px;align-items:center}
-.lo .band .qr{flex:0 0 96px;height:96px;background:#fff;border-radius:8px;padding:5px}.lo .band .qr svg{width:100%;height:100%;display:block}
-.lo .band .t{font:500 14px/1.3 "Fredoka","Heebo",sans-serif;color:#fff}.lo .band .t b{display:block;color:#FFD23F;font-weight:700;font-size:16px;margin-bottom:3px}
-.lo .band .url{display:block;font:700 19px/1.2 "Fredoka",sans-serif;color:#FFD23F;margin-top:3px}
-"""
-
-
-def card_chat(slides, m):
+def card(slides, m):
     cover, cta = slides[0], slides[-1]
     T = m["T"]
-    msgs = "".join(
-        f'<div class="m">{f"""<div class="from">Wrapped 🏆</div>""" if j == 0 else ""}{_e(ic)} {_e(lab)}: <b><bdi>{_e(w)}</bdi></b></div>'
-        for j, (ic, lab, w) in enumerate(_items(slides)))
-    return (f'<div class="bar"><div class="av">👥</div><div><div class="gn"><bdi>{_name_html(cover["figure"])}</bdi></div>'
-            f'<div class="gs">{_e(cover["line"])}</div></div></div>'
-            f'<div class="body"><div class="pill">{_e(cover["label"])}</div>{msgs}'
-            f'<div class="out"><div class="qr">{m["qr"]}</div><div class="t"><b>{_e(T["card_forward"])}</b>'
-            f'{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div></div></div>')
-
-
-def card_people(slides, m):
-    cover, cta = slides[0], slides[-1]
-    T = m["T"]
-    by = {}
-    for ic, lab, w in _items(slides):
-        if slides and any(s.get("winner") == w for s in slides):
-            by.setdefault(w, []).append(f"{ic} {lab}")
-    people = sorted(by.items(), key=lambda kv: -len(kv[1]))[:5]
+    won = {}
+    for s in slides:
+        if s.get("winner"):
+            won.setdefault(s["winner"], []).append((CARD_ICON.get(s["kind"], "🏆"), s["label"]))
+    people = sorted(won.items(), key=lambda kv: -len(kv[1]))[:5]
     rows = "".join(
-        f'<div class="who"><div class="av" style="background:{AV[j % len(AV)]}">{_e(EMOJI_RE.sub("", n).strip()[:1] or n[:1])}</div>'
-        f'<div><div class="nm"><bdi>{_e(n)}</bdi></div><div class="aw">' + "".join(f"<span>{_e(a)}</span>" for a in aw) + "</div></div></div>"
+        # The avatar is the person's own most-used emoji; the silent reader has none, so show the award's icon.
+        f'<div class="who"><div class="av" style="--c:{AV[j % len(AV)]}">{_e(m["emoji"].get(n) or aw[0][0])}</div>'
+        f'<div><div class="nm"><bdi>{_e(n)}</bdi></div><div class="aw">'
+        + "".join(f"<span>{_e(ic)} {_e(lab)}</span>" for ic, lab in aw) + "</div></div></div>"
         for j, (n, aw) in enumerate(people))
     return (f'<div class="yr">{_e(cover["label"])}</div><div class="gname"><bdi>{_name_html(cover["figure"])}</bdi></div>'
             f'<div class="tot">{_e(cover["line"])}</div><div class="ppl">{rows}</div>'
             f'<div class="cta"><div class="qr">{m["qr"]}</div><div class="t"><b>{_e(T["card_forward"])}</b>'
             f'{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div></div>')
-
-
-def card_poster(slides, m):
-    cover, cta = slides[0], slides[-1]
-    T = m["T"]
-    nums = next((s for s in slides if s["kind"] == "numbers"), None)
-    big = nums["figure"] if nums else ""
-    unit = nums["unit"] if nums else ""
-    rows = "".join(f'<span class="i">{_e(ic)}</span><div class="r"><span>{_e(lab)}</span><b><bdi>{_e(w)}</bdi></b></div>'
-                   for ic, lab, w in _items(slides))
-    return (f'<div class="top"><div class="gname"><bdi>{_name_html(cover["figure"])}</bdi></div>'
-            f'<div class="big">{_e(big)}</div><div class="bigl">{_e(unit)}, {m["year"]}</div></div>'
-            f'<div class="list">{rows}</div>'
-            f'<div class="band"><div class="qr">{m["qr"]}</div><div class="t"><b>{_e(T["card_forward"])}</b>'
-            f'{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div></div>')
-
-
-LAYOUTS = {"sheet": ("sheet", card), "chat": ("lc", card_chat), "people": ("lp", card_people), "poster": ("lo", card_poster)}

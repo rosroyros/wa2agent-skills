@@ -281,7 +281,7 @@ body{display:flex;align-items:center;justify-content:center}
 body.all{overflow:auto;height:auto;display:block}
 body.all .story{transform:none!important;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
 body.all .story .slide{position:relative;inset:auto;visibility:visible}
-.cardwrap{display:none}.card{width:405px;height:720px;position:relative;overflow:hidden}
+.cardwrap{display:none}
 body.cardmode .story{display:none}body.cardmode .cardwrap{display:block;transform-origin:center}
 """
 
@@ -305,18 +305,18 @@ var m=/s=(\\d+)/.exec(location.hash);S[0].classList.add('cur');(document.fonts?d
 """
 
 
-def render_card(stats, notes=None, layout="sheet"):
-    """The whole year on one 9:16 image (shown with #card)."""
+def render_card(stats, notes=None):
+    """Who won what, on one 9:16 image (shown with #card)."""
     lang, T, slides = build_slides(stats, notes)
-    meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg())
-    cls, fn = pop.LAYOUTS[layout]
-    return (f'<section class="card {cls}" data-layout="{layout}" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}">'
-            f'{fn(slides, meta)}</section>')
+    emoji = {p["name"]: p["top_emoji"][0][0] for p in stats["people"] if p.get("top_emoji")}
+    meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg(), emoji=emoji)
+    return (f'<section class="card lp" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}">'
+            f'{pop.card(slides, meta)}</section>')
 
 
 def render(stats, notes=None):
     css, secs = render_slides(stats, notes)
-    css += pop.CARD_CSS + pop.LAYOUT_CSS
+    css += pop.CARD_CSS
     lang = (notes or {}).get("lang") or stats.get("lang", "en")
     title = _e(f'{stats["group"]} Wrapped {stats["year"]}')
     return (f'<!doctype html><html lang="{lang}" dir="{"rtl" if lang == "he" else "ltr"}"><head><meta charset="utf-8">'
