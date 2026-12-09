@@ -37,8 +37,8 @@ async function frames(page, k, seconds, fps, sink) {
 }
 
 // Seconds each slide stays up: a beat for the cover, time to read an award, a little longer
-// on the last slide so people can take in the prompt. Roy judged 2.5/3/3.5 the right pace.
-const COVER = 2.5, SLIDE = 3, LAST = 3.5;
+// on the last slide so people can take in the prompt. Pace set by review: 2.5 / 3.5 / 4 s.
+const COVER = 2.5, SLIDE = 3.5, LAST = 4;
 
 (async () => {
   const [, , html, outDir] = process.argv;

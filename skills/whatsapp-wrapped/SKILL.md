@@ -85,7 +85,7 @@ node scripts/export.js wrapped.html wrapped-out
 
 It writes:
 
-- `wrapped.gif`: the whole story (about 3 seconds a slide). GIFs play by
+- `wrapped.gif`: the whole story (about 3.5 seconds a slide). GIFs play by
   themselves in a WhatsApp chat, so this is what gets people to watch.
 - `summary.png`: every award on one image, ending with the prompt and QR.
 - `wrapped.mp4`: the same story as a 720p video, for WhatsApp Status, or where
