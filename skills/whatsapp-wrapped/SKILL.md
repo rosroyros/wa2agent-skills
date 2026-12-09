@@ -69,9 +69,28 @@ award. Write `notes.json`:
   "award_lines": {"loudest": "max 12 words", "ghost": "max 12 words"},
   "moments": [
     {"date": "26 Mar", "who": "sender as in the chat", "quote": "their real message", "line": "max 8 words"}
-  ]
+  ],
+  "names": {"Adam Contractor Office": "Adam"},
+  "speed_exchange": {"who": "who asked", "ask": "their message", "ask_time": "10:34",
+                     "reply": "the winner's reply", "reply_time": "10:34"}
 }
 ```
+
+**Names.** The export shows each person as the user saved them ("Adam
+Contractor Office", "Dana mom of Noa"), or by their own WhatsApp name or
+phone number if not saved. Others in the group may not recognise these. Add
+`"names": {"name as in the chat": "short name"}` for everyone on a slide:
+first names by default, drop job titles and "mom of", keep a nickname the
+group uses. Two people must not get the same short name. Show the user the
+list ("I'll call them: Adam, Iyad, Yaakov. OK?") and apply their fixes
+before you render. The swap is exact: names inside quotes stay as written.
+
+**Speed exchange** shows what the fastest replier answered. Pick one pair from
+`award_samples.speed_demon` ("asker (date time): message → winner (date
+time): reply") where both messages make sense on their own: a question and
+its answer reads best. Trim long messages, never reword. Leave it out if no
+pair works; the slide then shows a lightning bolt. With an exchange, the
+`speed_demon` award line must add something new, not repeat the reply.
 
 **Moments** are 2 or 3 memories of the year, shown together on one slide.
 Find them in `digest`: `laugh_moments` (messages people laughed at, with the

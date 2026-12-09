@@ -297,7 +297,16 @@ def pop(s, i, n, m):
         return (lab + _burst(s["figure"]) + f'<div class="line up" style="--d:.4s;font-size:40px;line-height:1">{_e(s["line"])}</div>'
                 + f'<div class="erow up" style="--d:.55s">{rest}</div>' + _note(s))
     if k == "speed":
-        return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", _size(s["figure"], FIG_STEPS)) + _note(s, ".6s") + _bolt()
+        x = s.get("exchange") or {}
+        if not (x.get("ask") and x.get("reply")):
+            return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", _size(s["figure"], FIG_STEPS)) + _note(s, ".6s") + _bolt()
+        def bub(cls, who, text, t, d):
+            tm = f'<i dir="ltr">{_e(t)}</i>' if t else ""
+            return (f'<div class="xb {cls} up" style="--d:{d}"><b><bdi>{_e(who)}</bdi></b>{_e(text)}{tm}</div>')
+        chat = (bub("xin", x.get("who", ""), x["ask"], x.get("ask_time", ""), ".7s")
+                + bub("xout", s["winner"], x["reply"], x.get("reply_time", ""), "1.5s"))
+        return (lab + _who(s["winner"], px=min(64, _size(s["winner"], NAME_STEPS)))
+                + _fig(s["figure"], ".35s", 96) + f'<div class="xch">{chat}</div>' + _note(s, "2.2s"))
     if k in ("night", "laugh", "voice", "media", "essay", "regret"):
         pic = {"night": _moon, "laugh": lambda: _marquee(LAUGH[lang]), "voice": _waves,
                "media": _polaroids, "essay": lambda: _essay(rtl), "regret": lambda: _deleted(DELETED[lang])}[k]()
@@ -348,6 +357,7 @@ STICKER_CSS = """
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
 .th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
 .th-pop.v-sticker .line{font-size:20px;opacity:.92}
+.th-pop .xch{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}.th-pop .xb{max-width:86%;color:#111b21;font:500 19px/1.3 "Fredoka","Heebo",sans-serif;padding:8px 13px 18px;box-shadow:0 2px 2px #0003;position:relative;min-width:120px}.th-pop .xb b{display:block;font:700 14px/1.2 "Fredoka","Heebo",sans-serif;color:#C8326E;margin-bottom:2px}.th-pop .xb i{position:absolute;bottom:4px;inset-inline-end:10px;font:400 12px/1 "Heebo",sans-serif;font-style:normal;color:#667781}.th-pop .xin{background:#fff;align-self:flex-start;border-radius:0 14px 14px 14px}.th-pop .xout{background:#D9FDD3;align-self:flex-end;border-radius:14px 0 14px 14px}.th-pop .xout b{color:#1A7F64}.th-pop[dir=rtl] .xin{border-radius:14px 0 14px 14px}.th-pop[dir=rtl] .xout{border-radius:0 14px 14px 14px}
 .th-pop .mos{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}.th-pop .mo .md{font:600 15px/1 "Fredoka","Heebo",sans-serif;opacity:.8;margin-bottom:6px}.th-pop .mo .mqt{background:#fff;color:#111b21;font:500 19px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 14px 14px 14px;padding:8px 13px 10px;box-shadow:0 2px 2px #0003;margin-inline-start:8px;position:relative}.th-pop[dir=rtl] .mo .mqt{border-radius:14px 0 14px 14px}.th-pop .mo .mqt::before{content:"";position:absolute;top:0;inset-inline-start:-8px;border-top:11px solid #fff;border-inline-start:9px solid transparent}.th-pop .mo .mqt b{display:block;font:700 14px/1.2 "Fredoka","Heebo",sans-serif;color:#C8326E;margin-bottom:2px}.th-pop .mo .ml{font:600 18px/1.25 "Fredoka","Heebo",sans-serif;margin:8px 4px 0}
 .th-pop .podium{flex:1;display:flex;align-items:flex-end;gap:10px;margin:8px 0 14px;min-height:0}.th-pop .podium .pc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}.th-pop .podium .pn{font:600 16px/1.15 "Fredoka","Heebo",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:2px}.th-pop .podium .p1 .pn{font-size:21px;font-weight:700}.th-pop .podium .pv{font:700 19px/1.1 "Fredoka",sans-serif;margin-bottom:6px;opacity:.9}.th-pop .podium .p1 .pv{font-size:24px;color:var(--a);opacity:1}.th-pop .podium .cr{font-size:34px;line-height:1;margin-bottom:2px}.th-pop .podium .pb{width:100%;background:#ffffff2e;border:4px solid #fff;border-bottom:0;border-radius:14px 14px 0 0;font:700 40px/1.4 "Fredoka",sans-serif;color:#fff;transform-origin:50% 100%}.th-pop .podium .p1 .pb{background:var(--a);color:var(--g)}.th-pop.play .podium .pb.grow{transform-box:border-box}
 .th-pop .erow{display:flex;justify-content:center;gap:18px;margin-top:14px}.th-pop .erow .er{display:flex;flex-direction:column;align-items:center;font:600 16px/1 "Fredoka","Heebo",sans-serif;opacity:.9}.th-pop .erow .er b{font-size:44px;line-height:1.1;margin-bottom:4px}

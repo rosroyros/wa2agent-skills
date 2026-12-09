@@ -82,9 +82,21 @@ def _secs(s, T):
     return T["hour"].format(n=f"{s / 3600:.1f}")
 
 
+def _rename(x, names):
+    """Swap display names: exact matches only, so a name inside a quote stays as written."""
+    if isinstance(x, dict):
+        return {names.get(k, k): _rename(v, names) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_rename(v, names) for v in x]
+    return names.get(x, x) if isinstance(x, str) else x
+
+
 def build_slides(stats, notes):
     """Theme-free slide list. Every number comes from stats; jokes from notes."""
     notes = notes or {}
+    names = notes.get("names") or {}
+    if names:
+        stats, notes = _rename(stats, names), _rename(notes, names)
     lang = notes.get("lang") or stats.get("lang") or "en"
     T = COPY.get(lang, COPY["en"])
     lines = notes.get("award_lines", {}) or {}
@@ -126,7 +138,7 @@ def build_slides(stats, notes):
     if a["speed_demon"]:
         s = P[a["speed_demon"]]["median_reply_seconds"]
         add("speed", T["speed_label"], a["speed_demon"], _secs(s, T), "", T["speed_line"].format(t=_secs(s, T)),
-            lines.get("speed_demon"))
+            lines.get("speed_demon"), exchange=notes.get("speed_exchange"))
     if a["voice_note_villain"] and stats["voice_notes_known"]:
         v = P[a["voice_note_villain"]]["voice"]
         add("voice", T["voice_label"], a["voice_note_villain"], n(v), "", T["voice_line"].format(n=n(v)),
