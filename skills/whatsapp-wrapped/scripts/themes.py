@@ -251,7 +251,7 @@ def qr_svg(fg="#000", bg="#fff"):
             f'<rect x="-2" y="-2" width="{s}" height="{s}" fill="{bg}"/><path d="{QR_PATH}" fill="{fg}"/></svg>')
 
 
-FONTS = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Heebo:wght@500;700&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Heebo:wght@400;500;700;800&display=swap"
 BASE_CSS = """*{box-sizing:border-box;margin:0}
 .slide{width:405px;height:720px;position:relative;overflow:hidden;border-radius:16px;flex:0 0 auto}
 .slide .prog{position:absolute;z-index:5;top:6px;left:12px;right:12px;display:flex;gap:3px}

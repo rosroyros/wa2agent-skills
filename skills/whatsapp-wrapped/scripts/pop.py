@@ -416,21 +416,24 @@ CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂
 AV = ["#25D366", "#FF7A59", "#53BDEB", "#FFB020", "#C8326E", "#0FA3A3", "#E2341D", "#C8F031"]
 
 CARD_CSS = """
-.lp{width:405px;height:720px;position:relative;overflow:hidden;background:#0B3D33;color:#fff;font-family:"Fredoka","Heebo",sans-serif;
- display:flex;flex-direction:column;padding:28px 22px 20px}
-.lp .yr{font:600 15px/1 "Fredoka","Heebo",sans-serif;color:#25D366}
-.lp .gname{font:700 40px/1.02 "Fredoka","Heebo",sans-serif;margin:8px 0 4px;text-wrap:balance}.lp .gname .em{font-size:.6em}
-.lp .tot{font:500 16px/1.2 "Fredoka","Heebo",sans-serif;opacity:.85;margin-bottom:16px}
+.lp{width:405px;height:720px;position:relative;overflow:hidden;background:#0B3D33;color:#fff;font-family:"Heebo",sans-serif;
+ display:flex;flex-direction:column;padding:30px 24px 20px}
+.lp .yr{font:700 14px/1 "Heebo",sans-serif;color:#25D366;letter-spacing:.01em}
+.lp .gname{font:800 38px/1.02 "Heebo",sans-serif;letter-spacing:-.02em;margin:10px 0 6px;text-wrap:balance}.lp .gname .em{font-size:.6em}
+.lp .tot{font:400 15px/1.3 "Heebo",sans-serif;color:#ffffffb3;margin-bottom:14px}
 .lp .ppl{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
-.lp .who{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff26}
-.lp .who .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1;
- background:color-mix(in srgb,var(--c) 30%,#0B3D33);box-shadow:inset 0 0 0 3px var(--c)}
-.lp .who .nm{font:600 18px/1.15 "Fredoka","Heebo",sans-serif;opacity:.9}
-.lp .who .aw{display:flex;flex-direction:column;gap:1px;margin-top:2px;font:700 20px/1.2 "Fredoka","Heebo",sans-serif;color:#D9FDD3}
+.lp .who{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid #ffffff1a}
+.lp .who .av{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;line-height:1;background:#ffffff14}
+.lp .who .bd{min-width:0;flex:1}
+.lp .who .nm{font:500 15px/1.2 "Heebo",sans-serif;color:#ffffffa6}
+.lp .who .aw{font:700 19px/1.25 "Heebo",sans-serif;color:#fff;margin-top:2px}
+.lp .who .more{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.lp .who .more span{font:500 13px/1 "Heebo",sans-serif;color:#D9FDD3;background:#25D3661f;border-radius:999px;padding:5px 9px}
+.lp .who .n{flex:0 0 auto;font:800 13px/1 "Heebo",sans-serif;color:#0B3D33;background:#25D366;border-radius:999px;padding:5px 8px;margin-top:2px}
 .lp .cta{background:#D9FDD3;color:#0B1F1A;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
 .lp .cta .qr{flex:0 0 96px;height:96px;background:#fff;border-radius:8px;padding:4px}.lp .cta .qr svg{width:100%;height:100%;display:block}
-.lp .cta .t{font:500 14px/1.3 "Fredoka","Heebo",sans-serif}.lp .cta .t b{display:block;font-weight:700;font-size:15px;margin-bottom:3px}
-.lp .cta .url{display:block;font:700 18px/1.2 "Fredoka",sans-serif;color:#0b6b52;margin-top:2px}
+.lp .cta .t{font:400 14px/1.3 "Heebo",sans-serif}.lp .cta .t b{display:block;font-weight:700;font-size:15px;margin-bottom:3px}
+.lp .cta .url{display:block;font:800 17px/1.2 "Heebo",sans-serif;color:#0b6b52;margin-top:2px}
 """
 
 
@@ -447,12 +450,14 @@ def card(slides, m):
         if s.get("winner"):
             won.setdefault(s["winner"], []).append((CARD_ICON.get(s["kind"], "🏆"), s["label"]))
     people = sorted(won.items(), key=lambda kv: -len(kv[1]))[:5]
-    rows = "".join(
-        # The circle shows the emoji of the person's first award; the award names follow without emoji.
-        f'<div class="who"><div class="av" style="--c:{AV[j % len(AV)]}">{_e(aw[0][0])}</div>'
-        f'<div><div class="nm"><bdi>{_e(n)}</bdi></div><div class="aw">'
-        + "".join(f"<span>{_e(lab)}</span>" for ic, lab in aw) + "</div></div></div>"
-        for j, (n, aw) in enumerate(people))
+    def row(n, aw):
+        # Lead with the top award; extra awards become small tags with a count, not a stacked list.
+        extra = "".join(f"<span>{_e(lab)}</span>" for _, lab in aw[1:])
+        return (f'<div class="who"><div class="av">{_e(aw[0][0])}</div><div class="bd">'
+                f'<div class="aw">{_e(aw[0][1])}</div><div class="nm"><bdi>{_e(n)}</bdi></div>'
+                + (f'<div class="more">{extra}</div>' if extra else "") + "</div>"
+                + (f'<div class="n">×{len(aw)}</div>' if len(aw) > 1 else "") + "</div>")
+    rows = "".join(row(n, aw) for n, aw in people)
     return (f'<div class="yr">{_e(cover["label"])}</div><div class="gname"><bdi>{_name_html(cover["figure"])}</bdi></div>'
             f'<div class="tot">{_e(cover["line"])}</div><div class="ppl">{rows}</div>'
             f'<div class="cta"><div class="qr">{m["qr"]}</div><div class="t"><b>{_e(T["card_forward"])}</b>'
