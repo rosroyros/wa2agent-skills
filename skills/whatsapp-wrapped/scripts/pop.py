@@ -18,17 +18,6 @@ def _e(x):
     return html.escape(str(x))
 
 
-# (ground, ink, accent). Flat colours, no blue-purple gradients.
-PAL = {
-    "orange": ("#FF4F1F", "#170903", "#FFE3D3"),
-    "lime": ("#C8F031", "#0E1A05", "#1D6B35"),
-    "pink": ("#FF3D8B", "#1C0612", "#FFE0EC"),
-    "yellow": ("#FFD400", "#151100", "#FF4F1F"),
-    "black": ("#111111", "#F7F2E8", "#C8F031"),
-    "cobalt": ("#1E4DFF", "#FFF6D6", "#FFD400"),
-    "green": ("#00A884", "#03140E", "#D9FDD3"),
-    "paper": ("#F4EDE1", "#171512", "#FF4F1F"),
-}
 KIND_PAL = {"cover": "orange", "numbers": "black", "peak": "yellow", "loudest": "pink", "ghost": "paper",
             "emoji": "lime", "night": "cobalt", "laugh": "yellow", "last": "black", "speed": "orange",
             "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "titles": "black",
@@ -106,7 +95,6 @@ bdi{unicode-bidi:isolate}
 .th-pop .del{align-self:flex-start;min-width:265px;font-size:20px!important;background:#fff;color:#54656f;border-radius:12px;padding:12px 16px;font:italic 600 18px Heebo,Archivo,sans-serif;white-space:nowrap}
 """
 
-FONTS = "family=Anton&family=Archivo+Black&family=Archivo:wght@700;800&family=Rubik:wght@800;900"
 
 
 def _size(text, steps):
@@ -134,8 +122,13 @@ def _fig(fig, d=".35s", px=None):
     return f'<div class="fig in" style="font-size:{px}px;--d:{d}"><bdi dir="ltr">{_e(fig)}</bdi></div>'
 
 
-def _line(s, d=".6s"):
-    return f'<div class="line up" style="--d:{d}">{_e(s["line"])}</div>' if s.get("line") else ""
+def _line(s, d=".6s", shown=None):
+    """Fact line. When the big number is already on the slide, drop it from the line
+    ("176" then "messages between midnight and 5 am"), so it is not said twice."""
+    line = s.get("line") or ""
+    if shown and line.startswith(shown + " "):
+        line = line[len(shown) + 1:]
+    return f'<div class="line up" style="--d:{d}">{_e(line)}</div>' if line else ""
 
 
 def _note(s, d=".8s"):
@@ -318,7 +311,7 @@ def pop(s, i, n, m):
     if k in ("night", "laugh", "last", "voice", "media", "essay", "regret"):
         pic = {"night": _moon, "laugh": lambda: _marquee(LAUGH[lang]), "last": _dots, "voice": _waves,
                "media": _polaroids, "essay": lambda: _essay(rtl), "regret": lambda: _deleted(DELETED[lang])}[k]()
-        return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", 120) + _line(s, ".5s") + pic + _note(s)
+        return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", 120) + _line(s, ".5s", s["figure"]) + pic + _note(s)
     if k == "titles":
         cols = ["#C8F031", "#FF3D8B", "#FFD400", "#FF4F1F", "#1E4DFF", "#00A884", "#F4EDE1", "#D9FDD3"]
         ink = ["#0E1A05", "#1C0612", "#151100", "#170903", "#FFF6D6", "#03140E", "#171512", "#0E1A05"]
@@ -346,63 +339,12 @@ def pop(s, i, n, m):
     return lab + (_who(s["winner"]) if s.get("winner") else "") + _line(s) + _note(s)
 
 
-def palette(kind):
-    return PAL[KIND_PAL.get(kind, "orange")]
-
-
-# ------------------------------------------------ variants: same layout, glowing grounds
-# Generic "AI gradient" = soft blue-to-purple linear wash. These use warm or acid hue
-# pairs, hard light sources, a dark or saturated base, and film grain on top.
+# Film grain over the glow, so the gradient reads as print, not as a generic AI wash.
 
 GRAIN = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'>"
          "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/>"
          "<feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.25'/></filter>"
          "<rect width='100%' height='100%' filter='url(%23n)'/></svg>")
-
-VARIANT_CSS = """
-.th-pop.v-glow,.th-pop.v-mesh{isolation:isolate}
-.th-pop.v-glow::before,.th-pop.v-mesh::before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;
- background:radial-gradient(42% 30% at 78% 22%,var(--b1),transparent 70%),radial-gradient(48% 34% at 18% 82%,var(--b2),transparent 72%),
- radial-gradient(30% 22% at 30% 30%,var(--b3),transparent 70%)}
-.th-pop.v-glow::after,.th-pop.v-mesh::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
- background:url("GRAIN");opacity:.22;will-change:transform}
-.th-pop.v-glow::before,.th-pop.v-mesh::before{will-change:transform}
-.th-pop.v-glow.play::before,.th-pop.v-mesh.play::before{animation:pdrift 9s ease-in-out infinite alternate}
-@keyframes pdrift{from{transform:translate(-4%,3%) rotate(-4deg) scale(1)}to{transform:translate(5%,-4%) rotate(5deg) scale(1.12)}}
-.th-pop.v-glow .lab b{background:var(--a);color:#0b0806}
-.th-pop.v-glow .note{background:var(--i);color:#0b0806}
-.th-pop.v-glow .fig{text-shadow:0 0 40px color-mix(in srgb,var(--a) 60%,transparent)}
-""".replace("GRAIN", GRAIN.replace('"', "%22"))
-
-# glow: near-black base, two hot light sources; (base, ink, accent, b1, b2, b3)
-GLOW = {
-    "orange": ("#0E0806", "#FFF1E6", "#FF6A2B", "#FF4F1F", "#FF2E88", "#FFB800"),
-    "lime": ("#060C05", "#F2FFE0", "#C8F031", "#9BE51F", "#00C389", "#F6FF6B"),
-    "pink": ("#10060B", "#FFE8F1", "#FF4D94", "#FF2E88", "#FF7A1A", "#FF9AC6"),
-    "yellow": ("#0D0A02", "#FFF8DC", "#FFD400", "#FFC400", "#FF3B2F", "#FFF27A"),
-    "black": ("#080808", "#F7F2E8", "#C8F031", "#25D366", "#C8F031", "#0FA3A3"),
-    "cobalt": ("#04070F", "#EAF2FF", "#FFD400", "#1E6BFF", "#00C2B8", "#FFD400"),
-    "green": ("#030D09", "#E6FFF5", "#25D366", "#00A884", "#C8F031", "#25D366"),
-    "paper": ("#0E0A06", "#FFF4E8", "#FF8A3D", "#FF4F1F", "#FFC400", "#FF2E88"),
-}
-# mesh: saturated light base, three soft lights, black ink
-MESH = {
-    "orange": ("#FF6A2B", "#160903", "#FFF1E6", "#FFC400", "#FF2E88", "#FFE3D3"),
-    "lime": ("#C8F031", "#0E1A05", "#0E1A05", "#F6FF6B", "#25D366", "#FFFFFF"),
-    "pink": ("#FF4D94", "#1C0612", "#FFE0EC", "#FF8A3D", "#FFB3D1", "#FF2E2E"),
-    "yellow": ("#FFD400", "#151100", "#FF4F1F", "#FFF27A", "#FF8A3D", "#FFFFFF"),
-    "black": ("#FF8A3D", "#140802", "#140802", "#FFD400", "#FF2E88", "#FFE3D3"),
-    "cobalt": ("#00C2B8", "#03140E", "#03140E", "#C8F031", "#1E6BFF", "#E6FFF5"),
-    "green": ("#25D366", "#03140E", "#03140E", "#C8F031", "#00A884", "#F6FF6B"),
-    "paper": ("#FFE3D3", "#171512", "#FF4F1F", "#FFB38A", "#FFD400", "#FF9AC6"),
-}
-VARIANTS = {"glow": GLOW, "mesh": MESH}
-
-
-def variant_style(variant, kind):
-    g, i, a, b1, b2, b3 = VARIANTS[variant][KIND_PAL.get(kind, "orange")]
-    return f"--g:{g};--i:{i};--a:{a};--b1:{b1};--b2:{b2};--b3:{b3}"
-
 
 # ------------------------------------------------ sticker: the year as WhatsApp stickers
 # Grounded in the chat itself: date-pill labels, chat-bubble jokes, and every number
@@ -451,14 +393,44 @@ STICKER = {
     "green": ("#053D33", "#FFFFFF", "#53BDEB", "#00A884", "#0A6E86"),
     "paper": ("#2A0F3A", "#FFFFFF", "#FF8A3D", "#C8326E", "#7A1FA0"),
 }
-VARIANTS["sticker"] = STICKER
 
 
-def variant_style(variant, kind):
-    vals = VARIANTS[variant][KIND_PAL.get(kind, "orange")]
-    if variant == "sticker":
-        g, i, a, b1, b2 = vals
-        b3 = b1
-    else:
-        g, i, a, b1, b2, b3 = vals
-    return f"--g:{g};--i:{i};--a:{a};--b1:{b1};--b2:{b2};--b3:{b3}"
+def sticker_style(kind):
+    g, i, a, b1, b2 = STICKER[KIND_PAL.get(kind, "orange")]
+    return f"--g:{g};--i:{i};--a:{a};--b1:{b1};--b2:{b2}"
+
+
+# ------------------------------------------------ summary card: one image for the whole year
+# One message in the group instead of an album (an album counts as one message per photo).
+# It ends with the prompt and QR, so this is the image people forward to their own AI.
+
+CARD_CSS = """
+.th-pop.card{gap:8px;padding:30px 24px 26px}
+.th-pop.card .who{margin-bottom:2px}
+.th-pop.card .line{font-size:17px}
+.th-pop.card .list{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:0;margin:6px 0}
+.th-pop.card .list .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;
+ border-bottom:1.5px solid color-mix(in srgb,var(--i) 22%,transparent);font:500 16px/1.2 "Fredoka","Heebo",sans-serif}
+.th-pop.card .list .r b{font:700 19px/1.15 "Fredoka","Heebo",sans-serif;color:var(--a);text-align:end}
+.th-pop.card .send{padding:10px 14px;font-size:16px}
+.th-pop.card .send .url{font-size:22px}
+.th-pop.card .qrrow{margin-top:6px;gap:14px}
+.th-pop.card .qrbox{flex:0 0 96px;height:96px;padding:6px;border-width:4px}
+.th-pop.card .qrrow .line{font-size:14px}
+"""
+
+
+def card(slides, m):
+    cover = slides[0]
+    cta = slides[-1]
+    rows = []
+    for s in slides:
+        if s.get("winner"):
+            rows.append((s["label"], s["winner"]))
+        elif s["kind"] == "emoji":
+            rows.append((s["label"], s["figure"]))
+    rows = "".join(f'<div class="r"><span>{_e(a)}</span><b><bdi>{_e(b)}</bdi></b></div>' for a, b in rows[:10])
+    return (f'<div class="lab"><b>{_e(cover["label"])}</b></div>' + _who(cover["figure"], px=44)
+            + f'<div class="line">{_e(cover["line"])}</div><div class="list">{rows}</div>'
+            + f'<div class="send">{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div>'
+            + f'<div class="qrrow"><div class="qrbox">{m["qr"]}</div><div class="line">{_e(cta["line"])}</div></div>')

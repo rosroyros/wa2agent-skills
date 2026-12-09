@@ -1,8 +1,7 @@
-"""Slide copy (English, Hebrew) and four visual themes for WhatsApp Wrapped."""
+"""Slide copy (English, Hebrew) and the story page for WhatsApp Wrapped. Visuals live in pop.py."""
 
 import datetime as dt
 import html
-import zlib
 
 import pop
 
@@ -27,13 +26,13 @@ COPY = {
         "ghost_label": "The Silent Reader", "ghost_line0": "Read along all year. 0 messages.", "ghost_line": "{n} messages all year.",
         "emoji_label": "Emoji of the Year", "emoji_line": "Sent {n} times.",
         "night_label": "Night Shift", "night_line": "{n} messages between midnight and 5 am.",
-        "laugh_label": "Made Us Laugh", "laugh_line": "Someone laughed right after their message {n} times.",
-        "last_label": "The Last Word", "last_line": "Sent the last message before the chat went quiet, {n} times.",
+        "laugh_label": "Made Us Laugh", "laugh_line": "{n} times someone laughed right after their message.",
+        "last_label": "The Last Word", "last_line": "{n} times the last message before the chat went quiet.",
         "speed_label": "Fastest Reply", "speed_line": "Usually answers within {t}.",
         "voice_label": "Voice Notes", "voice_line": "{n} voice notes.",
         "media_label": "Photo Album", "media_line": "{n} photos, videos and stickers.",
         "essay_label": "Longest Message", "essay_line": "{n} words in one message.",
-        "regret_label": "Second Thoughts", "regret_line": "Deleted {n} messages.",
+        "regret_label": "Second Thoughts", "regret_line": "{n} messages deleted.",
         "titles_label": "An award for everyone",
         "roast_label": "The year in one line",
         "cta_label": "Want one for your group?", "cta_big": "Send this to your AI:",
@@ -57,7 +56,7 @@ COPY = {
         "emoji_label": "האימוג'י של השנה", "emoji_line": "{n} פעמים.",
         "night_label": "משמרת לילה", "night_line": "{n} הודעות בין חצות לחמש בבוקר.",
         "laugh_label": "פרס הצחוק", "laugh_line": "{n} פעמים מישהו צחק מיד אחרי ההודעה.",
-        "last_label": "פרס המילה האחרונה", "last_line": "ההודעה האחרונה לפני שהקבוצה שקטה: {n} פעמים.",
+        "last_label": "פרס המילה האחרונה", "last_line": "{n} פעמים ההודעה האחרונה לפני שהקבוצה שקטה.",
         "speed_label": "פרס התגובה המהירה", "speed_line": "תשובה בדרך כלל תוך {t}.",
         "voice_label": "פרס ההקלטות", "voice_line": "{n} הודעות קוליות.",
         "media_label": "פרס האלבום", "media_line": "{n} תמונות, סרטונים ומדבקות.",
@@ -78,10 +77,6 @@ COPY = {
     },
 }
 
-
-ICON = {"cover": "🎉", "numbers": "📊", "peak": "🌋", "loudest": "📣", "ghost": "👀", "emoji": "", "night": "🌙",
-        "laugh": "😂", "last": "🎤", "speed": "⚡", "voice": "🎙️", "media": "📸", "essay": "📜", "regret": "🫣",
-        "titles": "🏆", "roast": "🔥", "cta": "✨"}
 
 # A title needs real evidence: 2 night messages is not a "night shift".
 TITLE_MIN = {"night": 5, "laughs_received": 5, "killers": 3, "voice": 5, "deleted": 3, "links": 3, "media": 5}
@@ -157,7 +152,7 @@ def build_slides(stats, notes):
     S = []
 
     def add(kind, label, winner=None, figure="", unit="", line="", note="", **kw):
-        S.append(dict(kind=kind, icon=ICON.get(kind, ""), label=label, winner=winner, figure=figure, unit=unit,
+        S.append(dict(kind=kind, label=label, winner=winner, figure=figure, unit=unit,
                       line=line, note=note or "", **kw))
 
     add("cover", T["cover_label"].format(year=stats["year"]), figure=stats["group"],
@@ -212,14 +207,6 @@ def build_slides(stats, notes):
     return lang, T, S
 
 
-def initials(name):
-    bits = [b for b in name.replace("~", "").split() if b[:1].isalpha()]
-    return "".join(b[0] for b in bits[:2]).upper() or name[:1]
-
-
-def hue(name):
-    return zlib.crc32(name.encode("utf-8")) % 360
-
 QR_URL = "https://wa2agent.link/wrapped"
 QR_SIZE = 29
 QR_PATH = (
@@ -264,308 +251,26 @@ def qr_svg(fg="#000", bg="#fff"):
             f'<rect x="-2" y="-2" width="{s}" height="{s}" fill="{bg}"/><path d="{QR_PATH}" fill="{fg}"/></svg>')
 
 
-def _rows(rows, cls="rows"):
-    return f'<div class="{cls}">' + "".join(
-        f'<div class="r"><bdi class="who">{_e(a)}</bdi><span class="v">{_e(b)}</span></div>' for a, b in rows) + "</div>"
-
-
-def _prompt(s):
-    return (f'<div class="prompt"><span>{_e(s["prompt"])}</span> '
-            f'<bdi dir="ltr" class="url">{_e(s["url"])}</bdi></div>')
-
-
-# ------------------------------------------------ 1. chat: looks like WhatsApp
-
-CHAT_CSS = """
-.th-chat{background:#efeae2;color:#111b21;font-family:"Heebo","Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
-.th-chat .wall{position:absolute;inset:56px 0 0;opacity:.5;background-image:radial-gradient(circle at 20% 30%,#d9d2c6 2px,transparent 3px),radial-gradient(circle at 70% 70%,#d9d2c6 2px,transparent 3px),radial-gradient(circle at 45% 85%,#ddd5c8 1.5px,transparent 2.5px);background-size:46px 46px,62px 62px,38px 38px}
-.th-chat .bar{position:relative;z-index:1;height:56px;background:#008069;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px}
-.th-chat .av{width:36px;height:36px;border-radius:50%;background:#dfe5e7;display:grid;place-items:center;font-size:18px}
-.th-chat .gn{font-weight:700;font-size:16px;line-height:1.1}.th-chat .gs{font-size:12px;opacity:.85}
-.th-chat .body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 14px 40px}
-.th-chat .pill{align-self:center;background:#ffffffd9;color:#54656f;font-size:13px;font-weight:600;padding:5px 12px;border-radius:8px;box-shadow:0 1px .5px #0b141a21}
-.th-chat .b{position:relative;background:#fff;border-radius:0 10px 10px 10px;padding:8px 10px 18px;max-width:88%;align-self:flex-start;box-shadow:0 1px .5px #0b141a21;font-size:16px;line-height:1.35}
-.th-chat[dir=rtl] .b{border-radius:10px 0 10px 10px}
-.th-chat .b.out{align-self:flex-end;background:#d9fdd3;border-radius:10px 0 10px 10px}
-.th-chat[dir=rtl] .b.out{border-radius:0 10px 10px 10px}
-.th-chat .b .from{font-size:13px;font-weight:700;color:#1f7aec;margin-bottom:2px}
-.th-chat .b .tm{position:absolute;bottom:4px;inset-inline-end:8px;font-size:11px;color:#667781}
-.th-chat .win{font-size:30px;font-weight:800;line-height:1.1}
-.th-chat .fig{font-size:44px;font-weight:800;line-height:1;color:#008069}
-.th-chat .sticker{font-size:120px;line-height:1;align-self:flex-start;padding:4px}
-.th-chat .poll .q{font-weight:700;margin-bottom:6px}
-.th-chat .poll .r{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:15px;margin:6px 0}
-.th-chat .poll .r::after{content:"";grid-column:1/3;height:6px;border-radius:3px;background:linear-gradient(to var(--dir),#25d366 var(--w),#e9edef var(--w))}
-.th-chat .bars{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:8px}
-.th-chat .bars i{flex:1;background:#25d366;border-radius:3px 3px 0 0;position:relative}
-.th-chat .bars i b{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;font-weight:400;color:#667781;white-space:nowrap}
-.th-chat .qr{width:150px;height:150px;display:block;margin:6px 0}
-.th-chat .prompt{font-size:16px}.th-chat .url{color:#027eb5;text-decoration:underline}
-"""
-
-
-def chat(s, i, n, m):
-    T = m["T"]
-    top = (f'<div class="bar"><div class="av">👥</div><div><div class="gn">{_e(m["group"])}</div>'
-           f'<div class="gs">{m["people"]} {T["people"]}</div></div></div><div class="wall"></div>')
-    tm = '<span class="tm">23:59</span>'
-    note = f'<div class="b"><div class="from">Wrapped 🏆</div>{_e(s["note"])}{tm}</div>' if s["note"] else ""
-    k = s["kind"]
-    if k == "cover":
-        body = (f'<div class="pill">{_e(s["label"])}</div>'
-                f'<div class="b"><div class="from">Wrapped 🏆</div><div class="win">{_e(s["figure"])}</div>{_e(s["line"])}{tm}</div>')
-    elif k == "numbers":
-        mx = max(v for _, v in s["bars"]) or 1
-        bars = "".join(f'<i style="height:{v / mx * 100:.0f}%"><b>{_e(lab)}</b></i>' for lab, v in s["bars"])
-        body = (f'<div class="pill">{_e(s["label"])}</div><div class="b" style="width:88%"><div class="from">Wrapped 🏆</div>'
-                f'<div class="fig">{_e(s["figure"])}</div>{_e(s["unit"])}<div class="bars">{bars}</div><div style="height:14px"></div>'
-                f'{_e(s["line"])}{tm}</div>')
-    elif k == "emoji":
-        body = (f'<div class="pill">{_e(s["label"])}</div><div class="sticker">{_e(s["figure"])}</div>'
-                f'<div class="b">{_e(s["line"])} ' + " ".join(f'{_e(e)} {_e(c)}' for e, c in s["rows"]) + f'{tm}</div>' + note)
-    elif k in ("loudest", "titles"):
-        mx = max((float(str(v).replace(",", "")) for _, v in s["rows"] if str(v).replace(",", "").isdigit()), default=0)
-        rows = ""
-        for a, b in s["rows"]:
-            w = (float(b.replace(",", "")) / mx * 100) if mx and b.replace(",", "").isdigit() else 100
-            rows += f'<div class="r" style="--w:{w:.0f}%"><bdi>{_e(a)}</bdi><span>{_e(b)}</span></div>'
-        q = s["line"] if k == "loudest" else ""
-        body = (f'<div class="pill">{_e(s["label"])}</div><div class="b poll" style="width:88%;--dir:{"left" if m["rtl"] else "right"}">'
-                f'<div class="from">Wrapped 🏆</div><div class="q">{_e(q)}</div>{rows}{tm}</div>' + note)
-    elif k == "roast":
-        body = f'<div class="pill">{_e(s["label"])}</div><div class="b"><div class="from">Wrapped 🏆</div><div class="win" style="font-size:24px">{_e(s["note"])}</div>{tm}</div>'
-    elif k == "cta":
-        body = (f'<div class="pill">{_e(s["label"])}</div><div class="b"><div class="from">Wrapped 🏆</div>{_e(s["figure"])}{tm}</div>'
-                f'<div class="b out">{_prompt(s)}{tm}</div>'
-                f'<div class="b out">{qr_svg()}{_e(s["line"])}{tm}</div>')
-    else:
-        body = (f'<div class="pill">{_e(s["label"])}</div>'
-                f'<div class="b"><div class="from">Wrapped 🏆</div><div class="win">{_e(s["icon"])} <bdi>{_e(s["winner"] or s["figure"])}</bdi></div>'
-                f'{_e(s["line"])}{tm}</div>' + note)
-    return top + f'<div class="body">{body}</div>'
-
-
-# ------------------------------------------------ 2. receipt: a till slip
-
-RECEIPT_CSS = """
-.th-receipt{background:var(--c);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace}
-.th-receipt[dir=rtl]{font-family:"Heebo",sans-serif}
-.th-receipt .paper{width:300px;background:#fbfaf5;color:#1a1a1a;padding:22px 20px 26px;transform:rotate(-1.5deg);box-shadow:0 18px 40px #0005;
- -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;
- -webkit-mask-composite:source-in;mask-composite:intersect}
-.th-receipt .hd{text-align:center;border-bottom:2px dashed #1a1a1a;padding-bottom:10px;margin-bottom:12px}
-.th-receipt .store{font-weight:700;font-size:19px;line-height:1.2}.th-receipt .meta{font-size:12px;margin-top:4px}
-.th-receipt .item{font-size:13px;font-weight:700;margin-bottom:4px}
-.th-receipt .win{font-size:26px;font-weight:700;line-height:1.15;margin:2px 0 10px;overflow-wrap:anywhere}
-.th-receipt .ln{display:flex;gap:6px;font-size:14px;margin:5px 0}.th-receipt .ln .dots{flex:1;border-bottom:2px dotted #1a1a1a;transform:translateY(-4px)}
-.th-receipt .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed #1a1a1a;margin-top:12px;padding-top:10px;font-weight:700}
-.th-receipt .tot b{font-size:34px}
-.th-receipt .fact{font-size:14px;margin-top:10px;line-height:1.4}
-.th-receipt .note{font-size:14px;margin-top:10px;padding:8px;border:2px solid #1a1a1a;line-height:1.4}
-.th-receipt .bc{height:44px;margin-top:16px;background:repeating-linear-gradient(90deg,#1a1a1a 0 2px,#0000 2px 4px,#1a1a1a 4px 7px,#0000 7px 8px,#1a1a1a 8px 9px,#0000 9px 12px)}
-.th-receipt .thx{text-align:center;font-size:12px;margin-top:8px}
-.th-receipt .big{font-size:58px;line-height:1;text-align:center}
-.th-receipt .qr{width:150px;height:150px;display:block;margin:12px auto 4px}
-.th-receipt .prompt{font-size:15px;border:2px solid #1a1a1a;padding:8px;margin-top:8px;line-height:1.4}
-.th-receipt .bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin:8px 0 2px}.th-receipt .bars i{flex:1;background:#1a1a1a}
-"""
-RECEIPT_COLORS = ["#ff5a36", "#1fa463", "#2f6fed", "#f2b705", "#e8457a", "#14a3a8", "#7a4ce0", "#ff8a00"]
-
-
-def receipt(s, i, n, m):
-    T = m["T"]
-    hd = (f'<div class="hd"><div class="store">{_e(m["group"])}</div>'
-          f'<div class="meta">WRAPPED {m["year"]} · #{i + 1:03d}</div></div>')
-    k = s["kind"]
-    note = f'<div class="note">{_e(s["note"])}</div>' if s["note"] else ""
-    if k == "cover":
-        body = (f'<div class="big">🧾</div><div class="win" style="text-align:center">{_e(s["label"])}</div>'
-                f'<div class="ln"><span>{T["messages"]}</span><span class="dots"></span><b>{_e(m["messages"])}</b></div>'
-                f'<div class="ln"><span>{T["people"]}</span><span class="dots"></span><b>{m["people"]}</b></div>')
-    elif k == "numbers":
-        bars = "".join(f'<i style="height:{v / (max(x for _, x in s["bars"]) or 1) * 100:.0f}%"></i>' for _, v in s["bars"])
-        body = (f'<div class="item">{_e(s["label"])}</div><div class="bars">{bars}</div>'
-                f'<div class="fact">{_e(s["line"])}</div>'
-                f'<div class="tot"><span>{_e(s["unit"])}</span><b>{_e(s["figure"])}</b></div>')
-    elif k in ("loudest", "titles", "emoji"):
-        rows = s["rows"] if k != "emoji" else [(s["figure"], s["line"])] + s["rows"]
-        lns = "".join(f'<div class="ln"><bdi>{_e(a)}</bdi><span class="dots"></span><b>{_e(b)}</b></div>' for a, b in rows)
-        tot = f'<div class="tot"><span>{_e(s["unit"])}</span><b>{_e(s["figure"])}</b></div>' if k == "loudest" else ""
-        body = f'<div class="item">{_e(s["label"])}</div>{lns}{tot}{note}'
-    elif k == "roast":
-        body = f'<div class="item">{_e(s["label"])}</div><div class="win" style="font-size:22px">{_e(s["note"])}</div>'
-    elif k == "cta":
-        body = (f'<div class="item">{_e(s["label"])}</div><div class="win" style="font-size:20px">{_e(s["figure"])}</div>'
-                f'{_prompt(s)}{qr_svg("#1a1a1a", "#fbfaf5")}<div class="thx">{_e(s["line"])}</div>')
-        return f'<div class="paper">{hd}{body}</div>'
-    else:
-        body = (f'<div class="item">{_e(s["icon"])} {_e(s["label"])}</div><div class="win"><bdi>{_e(s["winner"] or "")}</bdi></div>'
-                f'<div class="fact">{_e(s["line"])}</div>{note}'
-                f'<div class="tot"><span>{_e(s["unit"]) or "TOTAL" if not m["rtl"] else _e(s["unit"]) or "סה״כ"}</span><b>{_e(s["figure"])}</b></div>')
-    return f'<div class="paper">{hd}{body}<div class="bc"></div><div class="thx">wa2agent.link</div></div>'
-
-
-# ------------------------------------------------ 3. cards: collectible player cards
-
-CARDS_CSS = """
-.th-cards{background:radial-gradient(circle,#ffffff22 1.2px,transparent 1.6px) 0 0/12px 12px,var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:"Rubik","Heebo",sans-serif;color:#fff}
-.th-cards .card{width:286px;border-radius:18px;padding:7px;background:linear-gradient(135deg,#f7d774,#b8860b 30%,#fff2b0 50%,#b8860b 70%,#f7d774);box-shadow:0 20px 40px #0006;transform:rotate(-2deg)}
-.th-cards .in{border-radius:12px;background:linear-gradient(160deg,hsl(var(--h) 70% 38%),#111 85%);padding:14px 16px 16px;position:relative;overflow:hidden}
-.th-cards .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#ffffff30 45%,#0000 60%);pointer-events:none}
-.th-cards .top{display:flex;justify-content:space-between;align-items:flex-start}
-.th-cards .rating{font-size:44px;font-weight:900;line-height:.9}.th-cards .rl{font-size:11px;font-weight:700;opacity:.85}
-.th-cards .ic{font-size:30px}
-.th-cards .face{width:120px;height:120px;border-radius:50%;margin:6px auto 10px;display:grid;place-items:center;font-size:48px;font-weight:900;background:hsl(var(--h) 75% 55%);border:4px solid #fff;color:#111}
-.th-cards .nm{text-align:center;font-size:24px;font-weight:900;line-height:1.1;overflow-wrap:anywhere}
-.th-cards .aw{text-align:center;font-size:14px;font-weight:700;color:#f7d774;margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
-.th-cards[dir=rtl] .aw{letter-spacing:0}
-.th-cards .ln{font-size:14px;text-align:center;margin-top:10px;line-height:1.35;opacity:.95}
-.th-cards .note{max-width:300px;text-align:center;font-size:17px;font-weight:700;line-height:1.3;background:#0006;padding:8px 12px;border-radius:12px}
-.th-cards .hl{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.9}
-.th-cards[dir=rtl] .hl{letter-spacing:0}
-.th-cards .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:330px}
-.th-cards .mini{border-radius:10px;padding:3px;background:linear-gradient(135deg,#f7d774,#b8860b)}
-.th-cards .mini div{border-radius:8px;background:hsl(var(--h) 60% 30%);padding:8px;text-align:center}
-.th-cards .mini b{display:block;font-size:15px;line-height:1.15;overflow-wrap:anywhere}.th-cards .mini span{font-size:11px;color:#f7d774;font-weight:700}
-.th-cards .big{font-size:96px;line-height:1}.th-cards .bt{font-size:40px;font-weight:900;text-align:center;line-height:1.05;max-width:330px;overflow-wrap:anywhere}
-.th-cards .rows{width:300px}.th-cards .rows .r{display:flex;justify-content:space-between;gap:8px;background:#0005;margin:5px 0;padding:8px 12px;border-radius:10px;font-weight:700}
-.th-cards .qr{width:150px;height:150px;border-radius:10px}
-.th-cards .prompt{background:#fff;color:#111;border-radius:12px;padding:10px 12px;font-size:16px;font-weight:600;max-width:320px;line-height:1.35}
-.th-cards .bars{display:flex;align-items:flex-end;gap:4px;height:120px;width:300px}.th-cards .bars i{flex:1;background:#f7d774;border-radius:3px 3px 0 0}
-"""
-CARD_COLORS = ["#1b3a8a", "#8a1b4a", "#0f6b4f", "#5b2a86", "#9a4a00", "#14506b", "#7a1f1f", "#2d5a1b"]
-
-
-def cards(s, i, n, m):
-    k = s["kind"]
-    note = f'<div class="note">{_e(s["note"])}</div>' if s["note"] else ""
-    if s["winner"]:
-        h = hue(s["winner"])
-        return (f'<div class="hl">{_e(m["group"])} · {m["year"]}</div>'
-                f'<div class="card" style="--h:{h}"><div class="in"><div class="top"><div><div class="rating">{_e(s["figure"])}</div>'
-                f'<div class="rl">{_e(s["unit"])}</div></div><div class="ic">{_e(s["icon"])}</div></div>'
-                f'<div class="face">{_e(initials(s["winner"]))}</div><div class="nm"><bdi>{_e(s["winner"])}</bdi></div>'
-                f'<div class="aw">{_e(s["label"])}</div><div class="ln">{_e(s["line"])}</div></div></div>{note}')
-    if k == "titles":
-        g = "".join(f'<div class="mini" style="--h:{hue(a)}"><div><b><bdi>{_e(a)}</bdi></b><span>{_e(b)}</span></div></div>' for a, b in s["rows"])
-        return f'<div class="hl">{_e(s["label"])}</div><div class="grid">{g}</div>'
-    if k == "cta":
-        return (f'<div class="hl">{_e(s["label"])}</div><div class="bt" style="font-size:28px">{_e(s["figure"])}</div>'
-                f'{_prompt(s)}{qr_svg()}<div class="ln" style="font-size:13px">{_e(s["line"])}</div>')
-    if k == "numbers":
-        mx = max(v for _, v in s["bars"]) or 1
-        bars = "".join(f'<i style="height:{v / mx * 100:.0f}%"></i>' for _, v in s["bars"])
-        return (f'<div class="hl">{_e(s["label"])}</div><div class="bt" style="font-size:64px">{_e(s["figure"])}</div>'
-                f'<div class="hl">{_e(s["unit"])}</div><div class="bars">{bars}</div><div class="ln" style="max-width:300px">{_e(s["line"])}</div>')
-    if k == "emoji":
-        return (f'<div class="hl">{_e(s["label"])}</div><div class="big" style="font-size:130px">{_e(s["figure"])}</div>'
-                f'<div class="bt" style="font-size:22px">{_e(s["line"])}</div>{_rows(s["rows"])}')
-    if k == "roast":
-        return f'<div class="hl">{_e(s["label"])}</div><div class="bt" style="font-size:30px">{_e(s["note"])}</div>'
-    big = "🎴" if k == "cover" else s["icon"]
-    return (f'<div class="hl">{_e(s["label"])}</div><div class="big">{_e(big)}</div>'
-            f'<div class="bt">{_e(s["figure"])}</div><div class="ln" style="font-size:17px">{_e(s["line"])}</div>{note}')
-
-
-# ------------------------------------------------ 4. tabloid: the group's own newspaper
-
-TABLOID_CSS = """
-.th-tabloid{background:#efede6;color:#111;font-family:"Frank Ruhl Libre",Georgia,serif;padding:18px 18px 34px;display:flex;flex-direction:column}
-.th-tabloid .mast{border-bottom:3px double #111;text-align:center;padding-bottom:6px}
-.th-tabloid .mn{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.01em}
-.th-tabloid .md{display:flex;justify-content:space-between;font-family:"Heebo",Arial,sans-serif;font-size:11px;font-weight:700;border-top:1px solid #111;margin-top:6px;padding-top:4px}
-.th-tabloid .kick{align-self:flex-start;margin-top:14px;background:#d71920;color:#fff;font-family:"Heebo",Arial,sans-serif;font-weight:800;font-size:14px;padding:3px 8px;text-transform:uppercase}
-.th-tabloid[dir=rtl] .kick{text-transform:none}
-.th-tabloid .hl{font-size:46px;font-weight:900;line-height:1.02;margin-top:8px;overflow-wrap:anywhere}
-.th-tabloid .deck{font-family:"Heebo",Arial,sans-serif;font-size:17px;font-weight:600;line-height:1.35;margin-top:10px;border-bottom:1px solid #111;padding-bottom:10px}
-.th-tabloid .photo{margin-top:12px;background:#111;color:#fff;display:grid;place-items:center;flex:1;min-height:150px;max-height:260px;font-size:88px;filter:grayscale(.2)}
-.th-tabloid .cap{font-family:"Heebo",Arial,sans-serif;font-size:12px;margin-top:4px;font-style:italic}
-.th-tabloid .col{font-size:17px;line-height:1.45;margin-top:10px}
-.th-tabloid .col{border-inline-start:4px solid #d71920;padding-inline-start:10px;font-weight:700}
-.th-tabloid .rows{margin-top:10px;font-family:"Heebo",Arial,sans-serif}.th-tabloid .rows .r{display:flex;justify-content:space-between;border-bottom:1px solid #111;padding:6px 0;font-weight:700;font-size:16px}
-.th-tabloid .bars{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:12px;border-bottom:2px solid #111}.th-tabloid .bars i{flex:1;background:#111}.th-tabloid .bars i.pk{background:#d71920}
-.th-tabloid .qr{width:140px;height:140px;margin-top:10px}
-.th-tabloid .prompt{font-family:"Heebo",Arial,sans-serif;font-size:17px;font-weight:700;border:2px solid #111;padding:10px;margin-top:10px;background:#fff}
-.th-tabloid .ad{display:flex;gap:12px;align-items:center;margin-top:6px}.th-tabloid .ad .cap{font-style:normal;font-size:13px}
-"""
-
-
-def tabloid(s, i, n, m):
-    T = m["T"]
-    name = "חדשות הקבוצה" if m["rtl"] else "The Group Chat Times"
-    mast = (f'<div class="mast"><div class="mn">{name}</div><div class="md"><bdi>{_e(m["group"])}</bdi>'
-            f'<span>{m["year"]} · {i + 1}/{n}</span></div></div>')
-    k = s["kind"]
-    col = f'<div class="col">{_e(s["note"])}</div>' if s["note"] else ""
-    if k == "numbers":
-        mx = max(v for _, v in s["bars"]) or 1
-        bars = "".join(f'<i class="{"pk" if v == mx else ""}" style="height:{v / mx * 100:.0f}%"></i>' for _, v in s["bars"])
-        body = (f'<div class="kick">{_e(s["label"])}</div><div class="hl">{_e(s["figure"])} {_e(s["unit"])}</div>'
-                f'<div class="bars">{bars}</div><div class="deck">{_e(s["line"])}</div>')
-    elif k in ("loudest", "titles"):
-        hl = f'<div class="hl"><bdi>{_e(s["winner"])}</bdi></div><div class="deck">{_e(s["line"])}</div>' if s["winner"] else ""
-        body = f'<div class="kick">{_e(s["label"])}</div>{hl}{_rows(s["rows"])}{col}'
-    elif k == "emoji":
-        body = (f'<div class="kick">{_e(s["label"])}</div><div class="photo" style="background:#fff;color:#111;height:190px;font-size:140px">{_e(s["figure"])}</div>'
-                f'<div class="deck">{_e(s["line"])}</div>{_rows(s["rows"])}')
-    elif k == "roast":
-        body = f'<div class="kick">{_e(s["label"])}</div><div class="hl" style="font-size:36px">“{_e(s["note"])}”</div>'
-    elif k == "cta":
-        body = (f'<div class="kick">{_e(s["label"])}</div><div class="hl" style="font-size:34px">{_e(s["figure"])}</div>{_prompt(s)}'
-                f'<div class="ad">{qr_svg("#111", "#efede6")}<div class="cap">{_e(s["line"])}</div></div>')
-    elif k == "cover":
-        body = (f'<div class="kick">{_e(s["label"])}</div><div class="hl" style="font-size:52px"><bdi>{_e(s["figure"])}</bdi></div>'
-                f'<div class="deck">{_e(s["line"])}</div><div class="photo">{_e(s["icon"])}</div>')
-    else:
-        who = s["winner"] or s["figure"]
-        body = (f'<div class="kick">{_e(s["label"])}</div><div class="hl"><bdi>{_e(who)}</bdi></div>'
-                f'<div class="deck">{_e(s["line"])}</div><div class="photo">{_e(s["icon"])}</div>{col}')
-    return mast + body
-
-
-THEMES = {
-    "chat": (CHAT_CSS, chat, None),
-    "receipt": (RECEIPT_CSS, receipt, RECEIPT_COLORS),
-    "cards": (CARDS_CSS, cards, CARD_COLORS),
-    "tabloid": (TABLOID_CSS, tabloid, None),
-    "pop": (pop.POP_CSS, pop.pop, None),
-    "glow": (pop.POP_CSS + pop.VARIANT_CSS, pop.pop, None),
-    "mesh": (pop.POP_CSS + pop.VARIANT_CSS, pop.pop, None),
-    "sticker": (pop.POP_CSS + pop.STICKER_CSS, pop.pop, None),
-}
-FONTS = ("https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Heebo:wght@400;600;700;800;900&family=Rubik:wght@600;700;900"
-         "&family=Frank+Ruhl+Libre:wght@700;900&family=IBM+Plex+Mono:wght@500;700&" + pop.FONTS + "&display=swap")
+FONTS = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Heebo:wght@500;700&display=swap"
 BASE_CSS = """*{box-sizing:border-box;margin:0}
 .slide{width:405px;height:720px;position:relative;overflow:hidden;border-radius:16px;flex:0 0 auto}
 .slide .prog{position:absolute;z-index:5;top:6px;left:12px;right:12px;display:flex;gap:3px}
 .slide .prog i{flex:1;height:3px;border-radius:2px;background:#0003}.slide .prog i.on{background:#0009}
-.th-cards .prog i,.th-receipt .prog i{background:#fff5}.th-cards .prog i.on,.th-receipt .prog i.on{background:#fff}
-.th-chat .prog i{background:#fff5}.th-chat .prog i.on{background:#fff}
 bdi{unicode-bidi:isolate}
 """
 
 
-def render_slides(stats, notes=None, theme="chat"):
-    """Return (css, [section html]) for one theme."""
+def render_slides(stats, notes=None):
+    """Return (css, [section html]) for the sticker deck."""
     lang, T, slides = build_slides(stats, notes)
-    css, fn, colors = THEMES[theme]
     rtl = lang == "he"
-    meta = dict(T=T, group=stats["group"], year=stats["year"], people=stats["totals"]["members_active"],
-                messages=f'{stats["totals"]["messages"]:,}', rtl=rtl, qr=qr_svg())
+    meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=rtl, qr=qr_svg())
     out = []
     for i, s in enumerate(slides):
         prog = "".join(f'<i class="{"on" if j <= i else ""}"></i>' for j in range(len(slides)))
-        style = f' style="--c:{colors[i % len(colors)]}"' if colors else ""
-        cls = f"th-{theme}"
-        if theme == "pop":
-            g, ink, acc = pop.palette(s["kind"])
-            style = f' style="--g:{g};--i:{ink};--a:{acc}"'
-        elif theme in pop.VARIANTS:
-            cls = f"th-pop v-{theme}"
-            style = f' style="{pop.variant_style(theme, s["kind"])}"'
-        out.append(f'<section class="slide {cls}" dir="{"rtl" if rtl else "ltr"}" lang="{lang}"{style}>'
-                   f'<div class="prog">{prog}</div>{fn(s, i, len(slides), meta)}</section>')
-    return BASE_CSS + css, out
+        out.append(f'<section class="slide th-pop v-sticker" data-kind="{s["kind"]}" dir="{"rtl" if rtl else "ltr"}" lang="{lang}" '
+                   f'style="{pop.sticker_style(s["kind"])}"><div class="prog">{prog}</div>{pop.pop(s, i, len(slides), meta)}</section>')
+    return BASE_CSS + pop.POP_CSS + pop.STICKER_CSS, out
 
 
 STORY_CSS = """
@@ -576,6 +281,8 @@ body{display:flex;align-items:center;justify-content:center}
 body.all{overflow:auto;height:auto;display:block}
 body.all .story{transform:none!important;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
 body.all .story .slide{position:relative;inset:auto;visibility:visible}
+.cardwrap{display:none}.card{width:405px;height:720px;position:relative;overflow:hidden}
+body.cardmode .story{display:none}body.cardmode .cardwrap{display:block;transform-origin:center}
 """
 
 # Tap right to go on, left to go back (mirrored for Hebrew), arrow keys too.
@@ -588,6 +295,7 @@ function fit(){var k=Math.min(innerWidth/405,innerHeight/720);st.style.transform
 function show(n){if(n<0)n=0;if(n>=S.length){n=S.length-1;}S.forEach(function(s,j){s.classList.toggle('cur',j===n);s.classList.remove('play');});
  void S[n].offsetWidth;S[n].classList.add('play');i=n;clearTimeout(t);if(n<S.length-1&&!/auto=0/.test(location.hash))t=setTimeout(function(){show(i+1)},DWELL);}
 window.wrappedShow=show;window.wrappedCount=S.length;
+if(/card/.test(location.hash)){document.body.classList.add('cardmode');return;}
 if(/all/.test(location.hash)){document.body.classList.add('all');return;}
 fit();addEventListener('resize',fit);
 st.addEventListener('click',function(e){var r=st.getBoundingClientRect(),left=e.clientX<r.left+r.width/3;show(i+((left!==rtl)?-1:1));});
@@ -597,11 +305,21 @@ var m=/s=(\\d+)/.exec(location.hash);S[0].classList.add('cur');(document.fonts?d
 """
 
 
-def render(stats, notes=None, theme="chat"):
-    css, secs = render_slides(stats, notes, theme)
-    lang = stats.get("lang", "en")
+def render_card(stats, notes=None):
+    """The whole year on one 9:16 image (shown with #card)."""
+    lang, T, slides = build_slides(stats, notes)
+    meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg())
+    return (f'<section class="card th-pop v-sticker" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}" '
+            f'style="{pop.sticker_style("cover")}">{pop.card(slides, meta)}</section>')
+
+
+def render(stats, notes=None):
+    css, secs = render_slides(stats, notes)
+    css += pop.CARD_CSS
+    lang = (notes or {}).get("lang") or stats.get("lang", "en")
     title = _e(f'{stats["group"]} Wrapped {stats["year"]}')
     return (f'<!doctype html><html lang="{lang}" dir="{"rtl" if lang == "he" else "ltr"}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>'
             f'<link rel="stylesheet" href="{FONTS}"><style>{css}{STORY_CSS}</style></head><body>'
-            '<div class="story">' + "\n".join(secs) + f'</div><script>{STORY_JS}</script></body></html>')
+            '<div class="story">' + "\n".join(secs) + '</div><div class="cardwrap">' + render_card(stats, notes)
+            + f'</div><script>{STORY_JS}</script></body></html>')

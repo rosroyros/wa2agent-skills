@@ -409,10 +409,10 @@ def _e(x):
 
 
 
-def render(stats, notes=None, theme="chat"):
+def render(stats, notes=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import themes
-    return themes.render(stats, notes, theme)
+    return themes.render(stats, notes)
 
 
 def main():
@@ -426,7 +426,6 @@ def main():
     a2.add_argument("stats")
     a2.add_argument("notes", nargs="?")
     a2.add_argument("-o", "--out", default="wrapped.html")
-    a2.add_argument("--theme", default="chat", choices=["chat", "receipt", "cards", "tabloid", "pop", "glow", "mesh", "sticker"])
     args = ap.parse_args()
     if args.cmd == "analyze":
         json.dump(analyze(args.export, args.year, args.name), sys.stdout, ensure_ascii=False, indent=1)
@@ -439,7 +438,7 @@ def main():
             with open(args.notes, encoding="utf-8") as f:
                 notes = json.load(f)
         with open(args.out, "w", encoding="utf-8") as f:
-            f.write(render(stats, notes, args.theme))
+            f.write(render(stats, notes))
         print(f"Wrote {args.out}")
 
 
