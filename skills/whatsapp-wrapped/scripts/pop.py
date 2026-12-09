@@ -422,18 +422,18 @@ CARD_CSS = """
 .lp .gname{font:800 38px/1.02 "Heebo",sans-serif;letter-spacing:-.02em;margin:10px 0 6px;text-wrap:balance}.lp .gname .em{font-size:.6em}
 .lp .tot{font:400 15px/1.3 "Heebo",sans-serif;color:#ffffffb3;margin-bottom:14px}
 .lp .ppl{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
-.lp .who{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid #ffffff1a}
-.lp .who .av{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;line-height:1;background:#ffffff14}
+.lp .who{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff1a}
+.lp .who .av{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;background:#ffffff26}
 .lp .who .bd{min-width:0;flex:1}
-.lp .who .nm{font:500 15px/1.2 "Heebo",sans-serif;color:#ffffffa6}
-.lp .who .aw{font:700 19px/1.25 "Heebo",sans-serif;color:#fff;margin-top:2px}
-.lp .who .more{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.lp .who .more span{font:500 13px/1 "Heebo",sans-serif;color:#D9FDD3;background:#25D3661f;border-radius:999px;padding:5px 9px}
-.lp .who .n{flex:0 0 auto;font:800 13px/1 "Heebo",sans-serif;color:#0B3D33;background:#25D366;border-radius:999px;padding:5px 8px;margin-top:2px}
-.lp .cta{background:#D9FDD3;color:#0B1F1A;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
-.lp .cta .qr{flex:0 0 96px;height:96px;background:#fff;border-radius:8px;padding:4px}.lp .cta .qr svg{width:100%;height:100%;display:block}
-.lp .cta .t{font:400 14px/1.3 "Heebo",sans-serif}.lp .cta .t b{display:block;font-weight:700;font-size:15px;margin-bottom:3px}
-.lp .cta .url{display:block;font:800 17px/1.2 "Heebo",sans-serif;color:#0b6b52;margin-top:2px}
+.lp .who .nm{font:700 19px/1.2 "Heebo",sans-serif;color:#fff}
+.lp .who .aw{font:500 15px/1.35 "Heebo",sans-serif;color:#D9FDD3;margin-top:2px}
+.lp .who .aw span+span::before{content:"•";margin-inline:6px;color:#25D366}
+.lp .cta{background:#D9FDD3;color:#0B1F1A;border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center}
+.lp .cta .qr{flex:0 0 88px;height:88px;background:#fff;border-radius:10px;padding:5px}.lp .cta .qr svg{width:100%;height:100%;display:block}
+.lp .cta .t{min-width:0;display:flex;flex-direction:column;gap:3px}
+.lp .cta .h{font:800 17px/1.2 "Heebo",sans-serif}
+.lp .cta .s{font:400 14px/1.3 "Heebo",sans-serif;color:#0B1F1Acc}
+.lp .cta .url{font:700 15px/1.2 "Heebo",sans-serif;color:#0b6b52;margin-top:4px}
 """
 
 
@@ -451,14 +451,12 @@ def card(slides, m):
             won.setdefault(s["winner"], []).append((CARD_ICON.get(s["kind"], "🏆"), s["label"]))
     people = sorted(won.items(), key=lambda kv: -len(kv[1]))[:5]
     def row(n, aw):
-        # Lead with the top award; extra awards become small tags with a count, not a stacked list.
-        extra = "".join(f"<span>{_e(lab)}</span>" for _, lab in aw[1:])
+        # Name first, then every award in one style; the circle carries the top award's emoji.
+        labs = "".join(f"<span>{_e(lab)}</span>" for _, lab in aw)
         return (f'<div class="who"><div class="av">{_e(aw[0][0])}</div><div class="bd">'
-                f'<div class="aw">{_e(aw[0][1])}</div><div class="nm"><bdi>{_e(n)}</bdi></div>'
-                + (f'<div class="more">{extra}</div>' if extra else "") + "</div>"
-                + (f'<div class="n">×{len(aw)}</div>' if len(aw) > 1 else "") + "</div>")
+                f'<div class="nm"><bdi>{_e(n)}</bdi></div><div class="aw">{labs}</div></div></div>')
     rows = "".join(row(n, aw) for n, aw in people)
     return (f'<div class="yr">{_e(cover["label"])}</div><div class="gname"><bdi>{_name_html(cover["figure"])}</bdi></div>'
             f'<div class="tot">{_e(cover["line"])}</div><div class="ppl">{rows}</div>'
-            f'<div class="cta"><div class="qr">{m["qr"]}</div><div class="t"><b>{_e(T["card_forward"])}</b>'
-            f'{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div></div>')
+            f'<div class="cta"><div class="qr">{m["qr"]}</div><div class="t"><div class="h">{_e(T["card_forward"])}</div>'
+            f'<div class="s">{_e(T["card_send"])}</div><bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div></div>')
