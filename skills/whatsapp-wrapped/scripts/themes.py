@@ -309,8 +309,8 @@ def render_card(stats, notes=None):
     """The whole year on one 9:16 image (shown with #card)."""
     lang, T, slides = build_slides(stats, notes)
     meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg())
-    return (f'<section class="card th-pop v-sticker" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}" '
-            f'style="{pop.sticker_style("cover")}">{pop.card(slides, meta)}</section>')
+    return (f'<section class="card sheet" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}">'
+            f'{pop.card(slides, meta)}</section>')
 
 
 def render(stats, notes=None):

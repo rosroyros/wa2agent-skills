@@ -411,34 +411,56 @@ def sticker_style(kind):
 # It ends with the prompt and QR, so this is the image people forward to their own AI.
 
 CARD_CSS = """
-.th-pop.card{gap:8px;padding:30px 24px 26px}
-.th-pop.card .who{margin-bottom:2px}
-.th-pop.card .line{font-size:17px}
-.th-pop.card .list{flex:none;display:flex;flex-direction:column;gap:0;margin:4px 0 0}
-.th-pop.card .fwd{font:700 18px/1.2 "Fredoka","Heebo",sans-serif;margin:auto 0 2px;padding-top:14px}
-.th-pop.card .list .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;
- border-bottom:1.5px solid color-mix(in srgb,var(--i) 22%,transparent);font:500 15px/1.2 "Fredoka","Heebo",sans-serif}
-.th-pop.card .list .r b{font:700 17px/1.15 "Fredoka","Heebo",sans-serif;color:var(--a);text-align:end}
-.th-pop.card .send{padding:10px 14px;font-size:16px}
-.th-pop.card .send .url{font-size:22px}
-.th-pop.card .qrrow{margin-top:6px;gap:14px}
-.th-pop.card .qrbox{flex:0 0 96px;height:96px;padding:6px;border-width:4px}
-.th-pop.card .qrrow .line{font-size:14px}
+.sheet{--bg:#FF5A1F;--ink:#1A0A04;background:var(--bg);color:var(--ink);font-family:"Fredoka","Heebo",sans-serif;
+ display:flex;flex-direction:column;padding:26px 22px 22px;gap:0;
+ background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1.6px,transparent 1.8px);background-size:18px 18px}
+.sheet .pill{align-self:center;background:#fff;color:#3b4a54;font:600 15px/1 "Fredoka","Heebo",sans-serif;padding:7px 12px;border-radius:8px;box-shadow:0 2px 0 #0002}
+.sheet .name{font:700 44px/1 "Fredoka","Heebo",sans-serif;letter-spacing:-.01em;text-align:center;margin:12px 0 4px;text-wrap:balance}
+.sheet .name .em{font-size:.6em}
+.sheet .tot{font:600 17px/1.2 "Fredoka","Heebo",sans-serif;text-align:center;margin-bottom:14px}
+.sheet .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px}
+.sheet .bd{min-width:0;background:var(--c);color:#16120f;border:4px solid #fff;border-radius:16px;padding:6px 10px 7px;
+ box-shadow:0 5px 0 rgba(0,0,0,.28);transform:rotate(var(--r))}
+.sheet .bd .k{display:flex;align-items:center;gap:5px;font:600 12.5px/1.15 "Fredoka","Heebo",sans-serif;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .bd .k i{font-style:normal;font-size:17px;opacity:1}
+.sheet .bd b{display:block;font:700 21px/1.1 "Fredoka","Heebo",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.sheet .foot{margin-top:auto;display:flex;align-items:flex-end;gap:12px;padding-top:14px}
+.sheet .ask{flex:1;min-width:0}
+.sheet .fwd{font:700 16px/1.2 "Fredoka","Heebo",sans-serif;margin-bottom:6px}
+.sheet .bub{background:#D9FDD3;color:#111b21;border-radius:14px 14px 14px 3px;padding:9px 12px;font:500 15px/1.3 "Fredoka","Heebo",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.sheet[dir=rtl] .bub{border-radius:14px 14px 3px 14px}
+.sheet .bub .url{display:block;font:700 19px/1.2 "Fredoka",sans-serif;color:#0b6b52;margin-top:2px}
+.sheet .qr{flex:0 0 104px;height:104px;background:#fff;border:4px solid #fff;border-radius:12px;padding:4px;box-shadow:0 5px 0 rgba(0,0,0,.28);transform:rotate(3deg)}
+.sheet[dir=rtl] .qr{transform:rotate(-3deg)}
+.sheet .qr svg{width:100%;height:100%;display:block}
+.sheet .works{font:500 12.5px/1.2 "Fredoka","Heebo",sans-serif;margin-top:8px;opacity:.85}
 """
+
+CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂", "last": "🎤", "speed": "⚡",
+             "voice": "🎙️", "media": "📸", "essay": "📜", "regret": "🫣"}
+BADGE = ["#FFD23F", "#FFFFFF", "#C8F031", "#FF9EC0", "#8FD8FF", "#FFC9A8"]
+TILT = [-2.5, 2, 1.5, -2, -1, 2.5, 2, -1.5, -2, 1]
 
 
 def card(slides, m):
-    cover = slides[0]
-    cta = slides[-1]
-    rows = []
+    """A sticker sheet: the group name, then one sticker per award, then the prompt and QR."""
+    cover, cta = slides[0], slides[-1]
+    items = []
     for s in slides:
         if s.get("winner"):
-            rows.append((s["label"], s["winner"]))
+            items.append((CARD_ICON.get(s["kind"], "🏆"), s["label"], s["winner"]))
         elif s["kind"] == "emoji":
-            rows.append((s["label"], s["figure"]))
-    rows = "".join(f'<div class="r"><span>{_e(a)}</span><b><bdi>{_e(b)}</bdi></b></div>' for a, b in rows[:10])
-    return (f'<div class="lab"><b>{_e(cover["label"])}</b></div>' + _who(cover["figure"], px=44)
-            + f'<div class="line">{_e(cover["line"])}</div><div class="list">{rows}</div>'
-            + f'<div class="fwd">{_e(m["T"]["card_forward"])}</div>'
-            + f'<div class="send">{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div>'
-            + f'<div class="qrrow"><div class="qrbox">{m["qr"]}</div><div class="line">{_e(cta["line"])}</div></div>')
+            count = re.search(r"[\d,]+", s["line"] or "")
+            items.append((s["figure"], s["label"], s["figure"] + (" × " + count.group() if count else "")))
+    badges = "".join(
+        f'<div class="bd" style="--c:{BADGE[j % len(BADGE)]};--r:{TILT[j % len(TILT)]}deg">'
+        f'<div class="k"><i>{_e(ic)}</i>{_e(lab)}</div><b><bdi>{_e(win)}</bdi></b></div>'
+        for j, (ic, lab, win) in enumerate(items[:10]))
+    name = cover["figure"]
+    em = EMOJI_RE.search(name)
+    name_html = (_e(name[:em.start()].rstrip()) + f' <span class="em">{_e(em.group().strip())}</span>') if em else _e(name)
+    return (f'<div class="pill">{_e(cover["label"])}</div><div class="name"><bdi>{name_html}</bdi></div>'
+            f'<div class="tot">{_e(cover["line"])}</div><div class="grid">{badges}</div>'
+            f'<div class="foot"><div class="ask"><div class="fwd">{_e(m["T"]["card_forward"])}</div>'
+            f'<div class="bub">{_e(cta["prompt"])}<bdi dir="ltr" class="url">{_e(cta["url"])}</bdi></div>'
+            f'<div class="works">{_e(cta["line"])}</div></div><div class="qr">{m["qr"]}</div></div>')
