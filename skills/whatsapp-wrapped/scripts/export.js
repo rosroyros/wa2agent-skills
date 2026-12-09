@@ -39,6 +39,7 @@ async function frames(page, k, seconds, fps, sink) {
 // Seconds each slide stays up: a beat for the cover, time to read an award, a little longer
 // on the last slide so people can take in the prompt. Pace set by review: 2.5 / 3.5 / 4 s.
 const COVER = 2.5, SLIDE = 3.5, LAST = 4;
+const JOKE = 5.5; // a slide with a joke bubble needs time to read the fact, then the joke
 
 (async () => {
   const [, , html, outDir] = process.argv;
@@ -74,7 +75,11 @@ const COVER = 2.5, SLIDE = 3.5, LAST = 4;
     // 720p with tune=animation: flat colours compress well, and WhatsApp shrinks larger video anyway.
     '-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-tune', 'animation',
     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4path]);
-  for (let k = 0; k < n; k++) await frames(page, k, k === 0 ? COVER : k === n - 1 ? LAST : SLIDE, FPS, mp4.ff.stdin);
+  const jokes = await page.evaluate(() => [...document.querySelectorAll('section.slide')].map((s) => !!s.querySelector('.note')));
+  for (let k = 0; k < n; k++) {
+    const secs = k === 0 ? COVER : k === n - 1 ? LAST : jokes[k] ? JOKE : SLIDE;
+    await frames(page, k, secs, FPS, mp4.ff.stdin);
+  }
   mp4.ff.stdin.end();
   await mp4.done;
   const gif = ffmpeg(['-nostdin', '-i', mp4path,

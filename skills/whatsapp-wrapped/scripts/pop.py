@@ -270,7 +270,7 @@ def pop(s, i, n, m):
                 + _line(s) + _month_bars(s["bars"], rtl))
     if k == "peak":
         day, _, month = s["figure"].partition(" ")
-        return lab + _calendar(day, month) + _line(s) + _note(s)
+        return lab + _line(s) + _note(s, ".5s") + _calendar(day, month)
     if k == "loudest":
         rows = s["rows"][:5]
         num = lambda v: int(str(v).replace(",", ""))
@@ -281,17 +281,17 @@ def pop(s, i, n, m):
             f'<bdi>{_e(a)}</bdi><span>{_e(v)}</span></div>' for j, (a, v) in enumerate(rows))
         return lab + _who(s["winner"]) + f'<div class="board">{board}</div>' + _line(s, "1s") + _note(s, "1.2s")
     if k == "ghost":
-        return lab + _fig(s["figure"], ".1s", 190) + _who(s["winner"], ".4s") + _eyes() + _note(s)
+        return lab + _fig(s["figure"], ".1s", 190) + _who(s["winner"], ".4s") + _note(s, ".6s") + _eyes()
     if k == "emoji":
         rest = "  ".join(f'{e} {c}' for e, c in s["rows"])
         return (lab + _burst(s["figure"]) + f'<div class="line up" style="--d:.5s;font-size:40px;line-height:1">{_e(s["line"])}</div>'
                 + f'<div class="line up" style="--d:.7s;font-size:17px;opacity:.85">{_e(rest)}</div>' + _note(s))
     if k == "speed":
-        return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", _size(s["figure"], FIG_STEPS)) + _bolt() + _note(s)
+        return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", _size(s["figure"], FIG_STEPS)) + _note(s, ".6s") + _bolt()
     if k in ("night", "laugh", "voice", "media", "essay", "regret"):
         pic = {"night": _moon, "laugh": lambda: _marquee(LAUGH[lang]), "voice": _waves,
                "media": _polaroids, "essay": lambda: _essay(rtl), "regret": lambda: _deleted(DELETED[lang])}[k]()
-        return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", 120) + _line(s, ".5s", s["figure"]) + pic + _note(s)
+        return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", 120) + _line(s, ".5s", s["figure"]) + _note(s, ".7s") + pic
     if k == "titles":
         cols = ["#C8F031", "#FF3D8B", "#FFD400", "#FF4F1F", "#1E4DFF", "#00A884", "#F4EDE1", "#D9FDD3"]
         ink = ["#0E1A05", "#1C0612", "#151100", "#170903", "#FFF6D6", "#03140E", "#171512", "#0E1A05"]
@@ -335,7 +335,7 @@ STICKER_CSS = """
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
 .th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
 .th-pop.v-sticker .line{font-size:20px;opacity:.92}
-.th-pop.v-sticker .note{background:#fff;color:#111b21;font:500 18px/1.35 "Fredoka","Heebo",sans-serif;border-radius:0 14px 14px 14px;padding:10px 14px 11px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
+.th-pop.v-sticker .note{background:#fff;color:#111b21;font:600 23px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 16px 16px 16px;padding:12px 16px 13px;margin-block:6px 4px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
 .th-pop.v-sticker .note::before{content:"";position:absolute;top:0;inset-inline-start:-9px;border-top:12px solid #fff;border-inline-start:10px solid transparent}
 .th-pop.v-sticker[dir=rtl] .note{border-radius:14px 0 14px 14px}
 /* outlines drawn as strokes, not an SVG filter: a filter over moving parts re-renders every frame and stutters */
