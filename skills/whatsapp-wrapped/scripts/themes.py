@@ -44,7 +44,7 @@ COPY = {
         "t_media": "Photo Album", "t_longest": "Longest Message", "t_deleted": "Second Thoughts", "t_links": "Link Sharer",
         "t_speed": "Fastest Reply", "t_quiet": "The Silent Reader", "t_rank": "#{n} in messages",
         "months": "January February March April May June July August September October November December".split(),
-        "m1": "J F M A M J J A S O N D".split(),
+        "m1": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
         "people": "people", "messages": "messages", "rank": "Rank",
     },
     "he": {
@@ -529,8 +529,11 @@ THEMES = {
     "cards": (CARDS_CSS, cards, CARD_COLORS),
     "tabloid": (TABLOID_CSS, tabloid, None),
     "pop": (pop.POP_CSS, pop.pop, None),
+    "glow": (pop.POP_CSS + pop.VARIANT_CSS, pop.pop, None),
+    "mesh": (pop.POP_CSS + pop.VARIANT_CSS, pop.pop, None),
+    "sticker": (pop.POP_CSS + pop.STICKER_CSS, pop.pop, None),
 }
-FONTS = ("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Rubik:wght@600;700;900"
+FONTS = ("https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Heebo:wght@400;600;700;800;900&family=Rubik:wght@600;700;900"
          "&family=Frank+Ruhl+Libre:wght@700;900&family=IBM+Plex+Mono:wght@500;700&" + pop.FONTS + "&display=swap")
 BASE_CSS = """*{box-sizing:border-box;margin:0}
 .slide{width:405px;height:720px;position:relative;overflow:hidden;border-radius:16px;flex:0 0 auto}
@@ -553,11 +556,15 @@ def render_slides(stats, notes=None, theme="chat"):
     for i, s in enumerate(slides):
         prog = "".join(f'<i class="{"on" if j <= i else ""}"></i>' for j in range(len(slides)))
         style = f' style="--c:{colors[i % len(colors)]}"' if colors else ""
+        cls = f"th-{theme}"
         if theme == "pop":
             g, ink, acc = pop.palette(s["kind"])
             style = f' style="--g:{g};--i:{ink};--a:{acc}"'
-        out.append(f'<section class="slide th-{theme}" dir="{"rtl" if rtl else "ltr"}" lang="{lang}"{style}>'
-                   f'<div class="prog">{prog}</div>{fn(s, i, len(slides), meta)}</section>')
+        elif theme in pop.VARIANTS:
+            cls = f"th-pop v-{theme}"
+            style = f' style="{pop.variant_style(theme, s["kind"])}"'
+        out.append(f'<section class="slide {cls}" dir="{"rtl" if rtl else "ltr"}" lang="{lang}"{style}>'
+                   f'<div class="prog">{prog}</div>{pop.KEYLINE if theme == "sticker" else ""}{fn(s, i, len(slides), meta)}</section>')
     return BASE_CSS + css, out
 
 

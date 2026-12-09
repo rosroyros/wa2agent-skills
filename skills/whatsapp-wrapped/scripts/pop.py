@@ -50,7 +50,7 @@ POP_CSS = """
 .th-pop .note{align-self:flex-start;background:var(--i);color:var(--g);font:800 18px/1.3 "Archivo","Heebo",sans-serif;padding:9px 13px;border-radius:6px}
 .th-pop .pic{flex:1 1 0;min-height:60px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
 .th-pop .pic>svg{width:100%;height:100%;overflow:visible}
-.th-pop .fill{fill:var(--i)}.th-pop .acc{fill:var(--a)}.th-pop .gnd{fill:var(--g)}
+.th-pop .fill{fill:var(--i)}.th-pop .pz{fill:#1a1a1a}.th-pop .acc{fill:var(--a)}.th-pop .gnd{fill:var(--g)}
 .th-pop .ghostyear{position:absolute;z-index:0;top:70px;inset-inline-start:18px;font:400 190px/1 Anton,sans-serif;opacity:.08}
 .th-pop .who .em{font-size:.5em;vertical-align:.25em}
 bdi{unicode-bidi:isolate}
@@ -94,7 +94,7 @@ bdi{unicode-bidi:isolate}
 .th-pop .aw{gap:0;border-top:2px solid color-mix(in srgb,var(--i) 25%,transparent)}
 .th-pop .aw .r{flex:1 1 0;max-height:100px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 16px;
  border-inline-start:10px solid var(--c);border-bottom:2px solid color-mix(in srgb,var(--i) 25%,transparent)}
-.th-pop .aw .r bdi{font-size:30px;line-height:1.05}.th-pop .aw .r span{color:var(--c);opacity:1}
+.th-pop .aw .r bdi{font-size:30px;line-height:1.05}.th-pop .aw .r span{color:var(--i);opacity:.8}
 .th-pop .aw .r span{font:800 16px/1.2 "Archivo","Heebo",sans-serif;opacity:.85}
 .th-pop .punch{text-wrap:balance;max-width:100%;background:var(--a);color:var(--g);align-self:flex-start;padding:8px 14px 10px;border-radius:6px;line-height:1.05}
 .th-pop .send{background:#D9FDD3;color:#111b21;border-radius:16px 16px 16px 3px;padding:14px 16px;font:600 19px/1.35 "Heebo","Archivo",sans-serif;box-shadow:5px 5px 0 var(--i)}
@@ -103,7 +103,7 @@ bdi{unicode-bidi:isolate}
 .th-pop .qrrow{display:flex;align-items:center;gap:18px;margin-top:12px}
 .th-pop .qrbox{flex:0 0 128px;height:128px;background:#fff;padding:10px;border-radius:12px;border:4px solid var(--i)}
 .th-pop .qrbox svg{width:100%;height:100%;display:block}
-.th-pop .del{align-self:flex-start;min-width:265px;font-size:20px!important;background:var(--a);color:#54656f;border-radius:12px;padding:12px 16px;font:italic 600 18px Heebo,Archivo,sans-serif;white-space:nowrap}
+.th-pop .del{align-self:flex-start;min-width:265px;font-size:20px!important;background:#fff;color:#54656f;border-radius:12px;padding:12px 16px;font:italic 600 18px Heebo,Archivo,sans-serif;white-space:nowrap}
 """
 
 FONTS = "family=Anton&family=Archivo+Black&family=Archivo:wght@700;800&family=Rubik:wght@800;900"
@@ -125,7 +125,7 @@ EMOJI_RE = re.compile(r"\s*[\U0001F000-\U0001FAFF☀-➿️‍]+\s*$")
 def _who(name, d=".15s", px=None):
     px = px or _size(EMOJI_RE.sub("", name), NAME_STEPS)
     m = EMOJI_RE.search(name)
-    txt = _e(name[:m.start()]) + f' <span class="em">{_e(m.group().strip())}</span>' if m else _e(name)
+    txt = _e(name[:m.start()].rstrip()) + f'\u00a0<span class="em">{_e(m.group().strip())}</span>' if m else _e(name)
     return f'<div class="who in" style="font-size:{px}px;--d:{d}"><bdi>{txt}</bdi></div>'
 
 
@@ -167,9 +167,9 @@ def _month_bars(bars, rtl):
         h = max(4, v / mx * 230)
         x = k * (w + gap)
         out.append(f'<rect class="{"acc" if v == mx else "fill"} grow" style="--d:{.3 + k * .05:.2f}s" x="{x}" y="{230 - h:.0f}" '
-                   f'width="{w}" height="{h:.0f}" rx="4"/><text x="{x + w / 2}" y="252" text-anchor="middle" class="fill" '
-                   f'style="font:700 12px Archivo,Heebo,sans-serif">{_e(lab[:3])}</text>')
-    return _pic("".join(out), "-2 0 360 258")
+                   f'width="{w}" height="{h:.0f}" rx="4"/><text x="{x + w / 2}" y="252" text-anchor="middle" class="fill ml" '
+                   f'style="font:700 11px Archivo,Heebo,sans-serif">{_e(lab[:3])}</text>')
+    return _pic("".join(out), "-2 0 360 258", "nokl")
 
 
 def _calendar(day, month):
@@ -177,7 +177,7 @@ def _calendar(day, month):
                 '<rect class="fill" x="6" y="14" width="288" height="300" rx="22"/>'
                 '<rect class="gnd" x="18" y="80" width="264" height="222" rx="12"/>'
                 '<circle class="gnd" cx="80" cy="34" r="10"/><circle class="gnd" cx="220" cy="34" r="10"/>'
-                f'<text x="150" y="66" text-anchor="middle" class="acc" style="font:900 30px Archivo Black,Rubik,sans-serif">{_e(month)}</text>'
+                f'<text x="150" y="66" text-anchor="middle" class="acc cm" style="font:900 30px Archivo Black,Rubik,sans-serif">{_e(month)}</text>'
                 f'<text x="150" y="268" text-anchor="middle" class="fill" style="font:400 190px Anton,sans-serif">{_e(day)}</text></g></g>',
                 "-6 0 312 330")
 
@@ -203,8 +203,8 @@ def _moon():
     stars = "".join(f'<path class="acc blink" style="--d:{d}s" transform="translate({x} {y}) scale({s})" '
                     'd="M0-12 L3-3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3-3Z"/>'
                     for x, y, s, d in [(20, 30, 1.4, 0), (320, 20, 1, .5), (340, 200, 1.6, .9), (40, 220, .9, 1.3)])
-    return _pic(stars + '<g class="in bob" style="--d:.1s"><circle class="acc" cx="180" cy="125" r="110"/>'
-                '<circle class="gnd" cx="234" cy="86" r="96"/></g>', "0 0 360 250")
+    return _pic(stars + '<mask id="moonm"><rect x="0" y="0" width="360" height="250" fill="#fff"/><circle cx="234" cy="86" r="96" fill="#000"/></mask>'
+                '<g class="in bob" style="--d:.1s"><circle class="acc" cx="180" cy="125" r="110" mask="url(#moonm)"/></g>', "0 0 360 250")
 
 
 def _marquee(word):
@@ -237,11 +237,11 @@ def _waves():
 def _polaroids():
     def p(x, y, r, d, cls):
         return (f'<g class="in" style="--d:{d}s"><g transform="rotate({r} {x + 80} {y + 95})">'
-                f'<rect x="{x}" y="{y}" width="160" height="190" rx="6" fill="#fff" stroke="var(--i)" stroke-width="4"/>'
+                f'<rect x="{x}" y="{y}" width="160" height="190" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>'
                 f'<rect class="{cls}" x="{x + 12}" y="{y + 12}" width="136" height="130"/></g></g>')
     scene = ('<g class="in" style="--d:.55s"><g transform="rotate(-2 170 135)"><circle class="acc" cx="190" cy="90" r="20"/>'
-             '<path class="gnd" d="M102 182 L150 120 L180 150 L215 105 L238 182Z"/></g></g>')
-    return _pic(p(10, 20, -12, .1, "fill") + p(170, 10, 10, .25, "acc") + p(90, 40, -2, .4, "fill") + scene, "0 0 345 250")
+             '<path fill="#fff" d="M102 182 L150 120 L180 150 L215 105 L238 182Z"/></g></g>')
+    return _pic(p(10, 20, -12, .1, "acc") + p(170, 10, 10, .25, "acc") + p(90, 40, -2, .4, "pz") + scene, "0 0 345 250")
 
 
 def _essay(rtl):
@@ -251,7 +251,7 @@ def _essay(rtl):
     body = "M22 0 H302 Q324 0 324 22 V218 Q324 240 302 240 H70 L4 272 L34 240 H22 Q0 240 0 218 V22 Q0 0 22 0Z"
     flip = ' transform="translate(324 0) scale(-1 1)"' if rtl else ""
     return _pic(f'<g class="in" style="--d:.2s"><path{flip} class="gnd" d="{body}" stroke="var(--i)" stroke-width="5" stroke-linejoin="round"/>'
-                '<clipPath id="ec"><rect x="0" y="26" width="324" height="190"/></clipPath>'
+                '<clipPath id="ec"><rect x="0" y="26" width="324" height="200"/></clipPath>'
                 f'<g clip-path="url(#ec)"><g class="scroll" style="transform:translateY(30px)">{lines}</g></g></g>',
                 "-6 -4 336 282")
 
@@ -348,3 +348,121 @@ def pop(s, i, n, m):
 
 def palette(kind):
     return PAL[KIND_PAL.get(kind, "orange")]
+
+
+# ------------------------------------------------ variants: same layout, glowing grounds
+# Generic "AI gradient" = soft blue-to-purple linear wash. These use warm or acid hue
+# pairs, hard light sources, a dark or saturated base, and film grain on top.
+
+GRAIN = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'>"
+         "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/>"
+         "<feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.25'/></filter>"
+         "<rect width='100%' height='100%' filter='url(%23n)'/></svg>")
+
+VARIANT_CSS = """
+.th-pop.v-glow,.th-pop.v-mesh{isolation:isolate}
+.th-pop.v-glow::before,.th-pop.v-mesh::before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;
+ background:radial-gradient(42% 30% at 78% 22%,var(--b1),transparent 70%),radial-gradient(48% 34% at 18% 82%,var(--b2),transparent 72%),
+ radial-gradient(30% 22% at 30% 30%,var(--b3),transparent 70%)}
+.th-pop.v-glow::after,.th-pop.v-mesh::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+ background:url("GRAIN");opacity:.55;mix-blend-mode:overlay}
+.th-pop.v-glow.play::before,.th-pop.v-mesh.play::before{animation:pdrift 9s ease-in-out infinite alternate}
+@keyframes pdrift{from{transform:translate(-4%,3%) rotate(-4deg) scale(1)}to{transform:translate(5%,-4%) rotate(5deg) scale(1.12)}}
+.th-pop.v-glow .lab b{background:var(--a);color:#0b0806}
+.th-pop.v-glow .note{background:var(--i);color:#0b0806}
+.th-pop.v-glow .fig{text-shadow:0 0 40px color-mix(in srgb,var(--a) 60%,transparent)}
+""".replace("GRAIN", GRAIN.replace('"', "%22"))
+
+# glow: near-black base, two hot light sources; (base, ink, accent, b1, b2, b3)
+GLOW = {
+    "orange": ("#0E0806", "#FFF1E6", "#FF6A2B", "#FF4F1F", "#FF2E88", "#FFB800"),
+    "lime": ("#060C05", "#F2FFE0", "#C8F031", "#9BE51F", "#00C389", "#F6FF6B"),
+    "pink": ("#10060B", "#FFE8F1", "#FF4D94", "#FF2E88", "#FF7A1A", "#FF9AC6"),
+    "yellow": ("#0D0A02", "#FFF8DC", "#FFD400", "#FFC400", "#FF3B2F", "#FFF27A"),
+    "black": ("#080808", "#F7F2E8", "#C8F031", "#25D366", "#C8F031", "#0FA3A3"),
+    "cobalt": ("#04070F", "#EAF2FF", "#FFD400", "#1E6BFF", "#00C2B8", "#FFD400"),
+    "green": ("#030D09", "#E6FFF5", "#25D366", "#00A884", "#C8F031", "#25D366"),
+    "paper": ("#0E0A06", "#FFF4E8", "#FF8A3D", "#FF4F1F", "#FFC400", "#FF2E88"),
+}
+# mesh: saturated light base, three soft lights, black ink
+MESH = {
+    "orange": ("#FF6A2B", "#160903", "#FFF1E6", "#FFC400", "#FF2E88", "#FFE3D3"),
+    "lime": ("#C8F031", "#0E1A05", "#0E1A05", "#F6FF6B", "#25D366", "#FFFFFF"),
+    "pink": ("#FF4D94", "#1C0612", "#FFE0EC", "#FF8A3D", "#FFB3D1", "#FF2E2E"),
+    "yellow": ("#FFD400", "#151100", "#FF4F1F", "#FFF27A", "#FF8A3D", "#FFFFFF"),
+    "black": ("#FF8A3D", "#140802", "#140802", "#FFD400", "#FF2E88", "#FFE3D3"),
+    "cobalt": ("#00C2B8", "#03140E", "#03140E", "#C8F031", "#1E6BFF", "#E6FFF5"),
+    "green": ("#25D366", "#03140E", "#03140E", "#C8F031", "#00A884", "#F6FF6B"),
+    "paper": ("#FFE3D3", "#171512", "#FF4F1F", "#FFB38A", "#FFD400", "#FF9AC6"),
+}
+VARIANTS = {"glow": GLOW, "mesh": MESH}
+
+
+def variant_style(variant, kind):
+    g, i, a, b1, b2, b3 = VARIANTS[variant][KIND_PAL.get(kind, "orange")]
+    return f"--g:{g};--i:{i};--a:{a};--b1:{b1};--b2:{b2};--b3:{b3}"
+
+
+# ------------------------------------------------ sticker: the year as WhatsApp stickers
+# Grounded in the chat itself: date-pill labels, chat-bubble jokes, and every number
+# and picture cut out as a sticker (white keyline + drop shadow) on a glowing ground.
+
+KEYLINE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kl" x="-25%" y="-25%" '
+           'width="150%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feComponentTransfer result="d"><feFuncA type="table" tableValues="0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>'
+           '<feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/>'
+           '<feOffset in="d" dy="7" result="s0"/><feFlood flood-color="#000" flood-opacity=".38"/>'
+           '<feComposite in2="s0" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="o"/>'
+           '<feMergeNode in="SourceGraphic"/></feMerge></filter></svg>')
+
+STICKER_CSS = """
+.th-pop.v-sticker{font-family:"Fredoka","Heebo",sans-serif;font-weight:700;isolation:isolate;
+ background:radial-gradient(95% 62% at 88% -4%,var(--b1) 0%,transparent 62%),radial-gradient(80% 52% at -6% 104%,var(--b2) 0%,transparent 66%),var(--g)}
+.th-pop.v-sticker::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:url("GRAIN");opacity:.5;mix-blend-mode:overlay}
+.th-pop.v-sticker .lab{align-self:center;text-transform:none;letter-spacing:0;margin-bottom:10px}
+.th-pop.v-sticker .lab b{background:#ffffffe6;color:#3b4a54;font:600 15px/1 "Fredoka","Heebo",sans-serif;padding:7px 12px;border-radius:8px;box-shadow:0 1px 1px #0003}
+.th-pop.v-sticker[lang=he] .lab b{font-size:17px}
+.th-pop.v-sticker .who{font-family:"Fredoka","Heebo",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1}
+.th-pop.v-sticker .fig{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--a);filter:url(#kl);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
+.th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
+.th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
+.th-pop.v-sticker .line{font-size:20px;opacity:.92}
+.th-pop.v-sticker .note{background:#fff;color:#111b21;font:500 18px/1.35 "Fredoka","Heebo",sans-serif;border-radius:0 14px 14px 14px;padding:10px 14px 11px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
+.th-pop.v-sticker .note::before{content:"";position:absolute;top:0;inset-inline-start:-9px;border-top:12px solid #fff;border-inline-start:10px solid transparent}
+.th-pop.v-sticker[dir=rtl] .note{border-radius:14px 0 14px 14px}
+.th-pop.v-sticker .pic:not(.nokl)>svg,.th-pop.v-sticker .del,.th-pop.v-sticker .qrbox{filter:url(#kl)}
+.th-pop.v-sticker .pic{padding:12px}
+.th-pop.v-sticker .board .r{font-family:"Fredoka","Heebo",sans-serif;font-weight:600}
+.th-pop.v-sticker .board .r.top .bar{background:var(--a)}.th-pop.v-sticker .board .r.top{color:var(--g)}
+.th-pop.v-sticker .aw .r bdi{font-family:"Fredoka","Heebo",sans-serif}
+.th-pop.v-sticker .aw .r span{font-family:"Fredoka","Heebo",sans-serif;font-weight:600}
+.th-pop.v-sticker .punch{font-family:"Fredoka","Heebo",sans-serif;filter:url(#kl);background:var(--a);color:var(--g);transform:rotate(-2deg)}
+.th-pop.v-sticker .send{font-family:"Fredoka","Heebo",sans-serif;font-weight:500;box-shadow:0 3px 3px #0004}
+.th-pop.v-sticker .qrbox{border:0}
+.th-pop.v-sticker .ghostyear{font-family:"Fredoka",sans-serif;font-weight:700;opacity:.1;font-size:150px}
+.th-pop.v-sticker .pic div[dir]{font-family:"Fredoka","Rubik",sans-serif!important;font-weight:700!important}
+.th-pop.v-sticker svg text.ml{fill:var(--i);opacity:.85}.th-pop.v-sticker svg text.cm{fill:var(--g)}
+.th-pop.v-sticker svg text{font-family:"Fredoka","Heebo",sans-serif!important;font-weight:700!important}
+""".replace("GRAIN", GRAIN.replace('"', "%22"))
+
+# deep saturated base, white ink, hot sticker colour, two light sources
+STICKER = {
+    "orange": ("#4A1207", "#FFFFFF", "#FFC15E", "#FF5A2C", "#C2271A"),
+    "lime": ("#0D2E0A", "#FFFFFF", "#C8F031", "#3FA80F", "#0E6B4F"),
+    "pink": ("#3D0718", "#FFFFFF", "#FF7AA8", "#E8245F", "#FF8A3D"),
+    "yellow": ("#3B1E02", "#FFFFFF", "#FFC21A", "#E27A10", "#FF4F1F"),
+    "black": ("#04332C", "#FFFFFF", "#25D366", "#0FA36B", "#075E54"),
+    "cobalt": ("#081E4A", "#FFFFFF", "#FFD23F", "#1A6BFF", "#0AA2B8"),
+    "green": ("#053D33", "#FFFFFF", "#53BDEB", "#00A884", "#0A6E86"),
+    "paper": ("#2A0F3A", "#FFFFFF", "#FF8A3D", "#C8326E", "#7A1FA0"),
+}
+VARIANTS["sticker"] = STICKER
+
+
+def variant_style(variant, kind):
+    vals = VARIANTS[variant][KIND_PAL.get(kind, "orange")]
+    if variant == "sticker":
+        g, i, a, b1, b2 = vals
+        b3 = b1
+    else:
+        g, i, a, b1, b2, b3 = vals
+    return f"--g:{g};--i:{i};--a:{a};--b1:{b1};--b2:{b2};--b3:{b3}"
