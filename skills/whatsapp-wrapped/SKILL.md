@@ -1,6 +1,6 @@
 ---
 name: whatsapp-wrapped
-description: Make a "WhatsApp Wrapped" year-in-review for one WhatsApp group from its chat export, with kind, funny awards (Most Messages, The Silent Reader, Emoji of the Year, Night Shift, Made Us Laugh, The Last Word, Voice Notes) as story slides, a GIF teaser and a video. Use when the user asks for a WhatsApp Wrapped, group chat stats, who talks most in a group, most used emoji, or a recap or roast of a WhatsApp group.
+description: Make a "WhatsApp Wrapped" year-in-review for one WhatsApp group from its chat export, with kind, funny awards (Most Messages, The Silent Reader, Emoji of the Year, Night Shift, Made Us Laugh, The Last Word, Voice Notes) as story slides, an animated GIF, a video and a one-image summary. Use when the user asks for a WhatsApp Wrapped, group chat stats, who talks most in a group, most used emoji, or a recap or roast of a WhatsApp group.
 ---
 
 # WhatsApp Wrapped
@@ -85,12 +85,11 @@ node scripts/export.js wrapped.html wrapped-out
 
 It writes:
 
-- `teaser.gif`: a short loop (cover, two awards, the last slide; each stays up long enough to read). GIFs play
-  by themselves in a WhatsApp chat, so this is what gets people to look.
-- `teaser.mp4`: the same loop as a short silent video. Use it where a .gif
-  shows as a still photo (Telegram does this).
+- `wrapped.gif`: the whole story (about 3 seconds a slide). GIFs play by
+  themselves in a WhatsApp chat, so this is what gets people to watch.
 - `summary.png`: every award on one image, ending with the prompt and QR.
-- `wrapped.mp4`: the whole story as a video, for WhatsApp Status.
+- `wrapped.mp4`: the same story as a 720p video, for WhatsApp Status, or where
+  a .gif shows as a still photo (Telegram does this).
 - `slide-01.png` ...: each slide alone, if someone wants one.
 
 Without Node, give the user `wrapped.html`. Opening `wrapped.html#card` shows
@@ -99,7 +98,7 @@ block per slide, award name, winner, number, your line.
 
 ## 6. Hand it over
 
-Tell the user to send two messages to the group: `teaser.gif` with a caption
+Tell the user to send two messages to the group: `wrapped.gif` with a caption
 like "Our 2026 Wrapped 🏆", then `summary.png`. Do not send all the slides as an
 album: every photo counts as a new message. Whoever wants one for their own
 group forwards `summary.png` to their AI.

@@ -6,9 +6,10 @@
 //   out-dir/summary.png       the whole year on one image (1080x1920). Send this one to the group:
 //                             one message, and it ends with the prompt people forward to their AI.
 //   out-dir/slide-01.png ...  every slide as a still image (1080x1920)
-//   out-dir/teaser.gif        a loop of cover, two awards, the "make your own" slide; each stays up long enough to read.
-//                             GIFs play by themselves in a WhatsApp chat.
-//   out-dir/wrapped.mp4       the whole story as a video, for Status
+//   out-dir/wrapped.gif       the whole story as a GIF (405 px, 12 fps). GIFs play by themselves
+//                             in a WhatsApp chat, so this is the one to send.
+//   out-dir/wrapped.mp4       the whole story as a 720p video, for Status, or where a .gif shows
+//                             as a still photo (Telegram does this)
 //
 // Needs Node with Playwright (and its Chromium) and ffmpeg. Motion is rendered frame by
 // frame (every animation paused and stepped), so the video is smooth on any machine.
@@ -35,23 +36,9 @@ async function frames(page, k, seconds, fps, sink) {
   }
 }
 
-// How long a slide stays up: its entrance motion, then reading time at about 4 words a
-// second, then one beat to take it in. Clamped to 3-7 s so short slides don't flash past
-// and long ones don't stall.
-async function dwell(page, k) {
-  const { motion, words } = await page.evaluate((k) => {
-    window.wrappedShow(k);
-    const slide = document.querySelectorAll('section.slide')[k];
-    let end = 0;
-    for (const a of document.getAnimations()) {
-      const t = a.effect && a.effect.getComputedTiming().endTime;
-      if (a.effect && slide.contains(a.effect.target) && Number.isFinite(t)) end = Math.max(end, t);
-    }
-    const text = (slide.innerText || '').replace(/\d[\d,.]*/g, ' 1 ');
-    return { motion: end / 1000, words: text.split(/\s+/).filter(Boolean).length };
-  }, k);
-  return Math.min(7, Math.max(3, motion + words / 4 + 1));
-}
+// Seconds each slide stays up: a beat for the cover, time to read an award, a little longer
+// on the last slide so people can take in the prompt. Roy judged 2.5/3/3.5 the right pace.
+const COVER = 2.5, SLIDE = 3, LAST = 3.5;
 
 (async () => {
   const [, , html, outDir] = process.argv;
@@ -81,40 +68,20 @@ async function dwell(page, k) {
   await (await cp.$('section.card')).screenshot({ path: path.join(outDir, 'summary.png') });
   await cp.close();
 
-  // 2. Teaser GIF: cover, the two awards after the leaderboard, the last slide. 12 fps, 405 px wide.
-  const kinds = await page.evaluate(() => [...document.querySelectorAll('section.slide')].map((s) => s.dataset.kind));
-  const pick = [0];
-  const firstAward = kinds.findIndex((k) => k === 'loudest');
-  for (const k of [firstAward, kinds.findIndex((k, i) => i > firstAward && ['laugh', 'ghost', 'night'].includes(k))]) {
-    if (k > 0 && !pick.includes(k)) pick.push(k);
-  }
-  pick.push(n - 1);
-  const secs = [];
-  for (const k of pick) secs.push(await dwell(page, k));
-  console.log('teaser seconds per slide:', secs.map((x) => x.toFixed(1)).join(' '));
-  const gif = ffmpeg(['-f', 'image2pipe', '-framerate', '12', '-c:v', 'mjpeg', '-i', '-',
-    '-vf', 'scale=405:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
-    '-loop', '0', path.join(outDir, 'teaser.gif')]);
-  for (let i = 0; i < pick.length; i++) await frames(page, pick[i], secs[i], 12, gif.ff.stdin);
-  gif.ff.stdin.end();
-  await gif.done;
-  // Same loop as a short silent MP4, rendered from full-size frames: Telegram and some phones
-  // show a .gif as a still photo, but play a short muted video as a looping animation.
-  const tmp4 = ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    path.join(outDir, 'teaser.mp4')]);
-  for (let i = 0; i < pick.length; i++) await frames(page, pick[i], secs[i], FPS, tmp4.ff.stdin);
-  tmp4.ff.stdin.end();
-  await tmp4.done;
-
-  // 3. Full video.
+  // 2. The whole story as a 720p video, then the same frames as a GIF.
+  const mp4path = path.join(outDir, 'wrapped.mp4');
   const mp4 = ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    path.join(outDir, 'wrapped.mp4')]);
-  for (let k = 0; k < n; k++) await frames(page, k, await dwell(page, k), FPS, mp4.ff.stdin);
+    // 720p with tune=animation: flat colours compress well, and WhatsApp shrinks larger video anyway.
+    '-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-tune', 'animation',
+    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4path]);
+  for (let k = 0; k < n; k++) await frames(page, k, k === 0 ? COVER : k === n - 1 ? LAST : SLIDE, FPS, mp4.ff.stdin);
   mp4.ff.stdin.end();
   await mp4.done;
+  const gif = ffmpeg(['-nostdin', '-i', mp4path,
+    '-vf', 'fps=12,scale=405:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
+    '-loop', '0', path.join(outDir, 'wrapped.gif')]);
+  await gif.done;
 
   await b.close();
-  console.log(`Wrote ${n} slides, teaser.gif, teaser.mp4 and wrapped.mp4 to ${outDir}`);
+  console.log(`Wrote ${n} slides, summary.png, wrapped.gif and wrapped.mp4 to ${outDir}`);
 })().catch((e) => { console.error(e.message); process.exit(1); });
