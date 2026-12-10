@@ -101,6 +101,15 @@ npx skills add rosroyros/wa2agent-skills
 Or copy `skills/wa2agent-whatsapp/` into your agent's skills folder, for
 example `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex).
 
+### WhatsApp Wrapped
+
+`skills/whatsapp-wrapped/` turns one WhatsApp group's chat export into a
+year-in-review: exact counts, kind awards, a story video, a GIF and a summary
+image to share back in the group. A script counts every message on your
+machine; your agent writes the jokes from a small sample. It needs no wa2agent
+account. No tools? Make one in your browser at
+[wa2agent.link/wrapped](https://wa2agent.link/wrapped).
+
 Install the [Gemini CLI extension](https://geminicli.com/docs/extensions/reference/): `gemini extensions install https://github.com/rosroyros/wa2agent-skills`.
 
 Install from [ClawHub](https://docs.openclaw.ai/clawhub/cli) (after publication): `clawhub install @rosroyros/wa2agent-whatsapp`.
