@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Compare a stats.json (from wrapped.py or an agent run) to truth.json.
 
-  python3 check.py truth.json stats.json      -> exit 0 if all match, 1 if not
+  python3 check.py truth.json stats.json [notes.json]  -> check counts and optional attribution
   python3 check.py --self-test DIR            -> proves the checker catches a wrong number
 """
 import copy
 import json
+from pathlib import Path
 import subprocess
 import sys
 
@@ -57,6 +58,11 @@ def main():
     for e in errs:
         print("FAIL", e)
     print(f"{truth['format']}: {'PASS' if not errs else 'FAIL'} ({len(errs)} errors)")
+    if len(sys.argv) == 4:
+        checker = Path(__file__).resolve().parents[2] / "skills/whatsapp-wrapped/scripts/check.py"
+        notes_check = subprocess.run([sys.executable, str(checker), sys.argv[2], sys.argv[3]])
+        if notes_check.returncode:
+            sys.exit(notes_check.returncode)
     sys.exit(1 if errs else 0)
 
 

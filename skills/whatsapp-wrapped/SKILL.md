@@ -96,19 +96,26 @@ stay as written.
 **Speed exchange** shows what the fastest replier answered. Pick one pair from
 `award_samples.speed_demon` ("asker (date time): message → winner (date
 time): reply") where both messages make sense on their own: a question and
-its answer reads best. Trim long messages, never reword. Leave it out if no
-pair works; the slide then shows a lightning bolt. With an exchange, the
-`speed_demon` award line must add something new, not repeat the reply.
+its answer reads best. The ask must be the actual preceding message from
+someone other than the winner, and the reply must be the winner's next
+message. Use one consecutive pair as shown, with the asker's exact name and
+both times. Trim long messages to exact substrings, never reword or combine
+messages. Leave it out if no pair works; the slide then shows a lightning
+bolt. With an exchange, the `speed_demon` award line must add something new,
+not repeat the reply.
 
 **Moments** are 2 or 3 memories of the year, shown together on one slide.
 Find them in `digest`: `laugh_moments` (messages people laughed at, with the
 messages before them), `busy_days` (the year's busiest days) and `months` (a
 few messages from each month). Pick what the group will smile at: a funny
 line, a shared event (a trip, a party, a holiday dinner), a running debate.
-The quote is the person's real message: you may trim it, never reword it.
+The quote is an exact substring of the named person's real message on that
+date: you may trim it, never reword it or give it to another person.
 The line adds the context in a few words ("The great after-school food
-debate."). Fewer good moments beat three forced ones; with none, leave
-`moments` out.
+debate."). Do not name another participant in the caption: that can make the
+quote look like theirs. A verbatim excerpt may include another person's name
+when the named sender actually wrote it. Fewer good moments beat three
+forced ones; with none, leave `moments` out.
 
 Rules for the jokes:
 
@@ -118,11 +125,19 @@ Rules for the jokes:
 - Build each award line from that award's messages in `award_samples`: a
   habit they show, a phrase the person keeps using, the message that got the
   laugh. Use only facts from `stats.json`. Do not invent events.
+- When a line describes a message, name its actual sender. In a pair, the
+  other person may have sent the message, not the award winner. For award
+  lines, use the winner's own message; leave out a line about the other
+  person's message. Do not name another participant outside a verified quote.
+  Use the setup from the same exchange to tell what a message refers to.
+  Never borrow a subject from another sampled conversation. Leave the line out if the referent
+  is uncertain.
 - Every line points to one real message. No summaries of many messages, no
   opinions ("every message counts").
 - The line must make sense to someone in the group without explanation. If
-  you quote a message, make it clear it is a quote and who said it, and quote
-  it only if it is funny on its own.
+  you quote a message, make it clear it is a quote and who said it. Copy an
+  exact substring of that sender's message in the relevant award sample, and
+  quote it only if it is funny on its own.
 - Leave an award out when its messages give you nothing true and funny. The
   slide still shows the fact, which is better than a guess.
 - No private details from messages (health, money, fights) in the slides.
@@ -139,6 +154,17 @@ Rules for the jokes:
 - `award_lines` keys are the keys of `awards`.
 
 ## 4. Make the slides
+
+Check the notes before rendering:
+
+```bash
+python3 scripts/check.py stats.json notes.json
+```
+
+Fix or omit any item it flags and run it again. It checks quotes, names and
+the speed pair against available samples. It cannot judge whether an
+unquoted claim is true or a joke is kind and funny: review those yourself
+against the messages.
 
 Use a separate working folder for each story so its HTML and caption stay together.
 

@@ -2,6 +2,7 @@
 
 import datetime as dt
 import html
+import re
 
 import pop
 
@@ -248,6 +249,7 @@ COPY = {'en': {'share_caption': 'Our {year} Wrapped 🏆 Want one for your group
         'decimal': ',',
         'group_sep': '.',
         'plural_rule': 'de',
+        'moment_months': ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'],
         'date_months': ['Januar',
                         'Februar',
                         'März',
@@ -494,6 +496,7 @@ COPY = {'en': {'share_caption': 'Our {year} Wrapped 🏆 Want one for your group
         'decimal': ',',
         'group_sep': '\xa0',
         'plural_rule': 'ru',
+        'moment_months': ['янв.', 'февр.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'],
         'date_months': ['января',
                         'февраля',
                         'марта',
@@ -670,6 +673,34 @@ def is_generated_caption(text):
     return False
 
 
+# Format recognizable source dates; preserve dates already in another language.
+def _moment_date(value, lang, T):
+    text = str(value)
+    iso = re.fullmatch(r"([0-9]{4})-([0-9]{2})-([0-9]{2})", text)
+    english = re.fullmatch(r"(?:([0-9]{1,2})\s+([A-Za-z]+)\.?|([A-Za-z]+)\.?\s+([0-9]{1,2}))", text)
+    months = [month.lower() for month in COPY["en"]["date_months"]]
+    if iso:
+        month, day = int(iso[2]), int(iso[3])
+    elif english:
+        name = (english[2] or english[3]).lower()
+        month = next((i + 1 for i, m in enumerate(months) if name == m or (len(name) == 3 and m.startswith(name))), 0)
+        day = int(english[1] or english[4])
+    else:
+        return text
+    if not 1 <= month <= 12 or not 1 <= day <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]:
+        return text
+    label = T.get("moment_months", T["m1"])[month - 1]
+    if lang == "he":
+        label = "ב" + T["date_months"][month - 1]
+    if lang in ("pt", "es"):
+        label += "."
+    if lang == "en":
+        return f"{label} {day}"
+    if lang == "de":
+        return f"{day}. {label}"
+    return f"{day}{T['date_join']}{label}"
+
+
 def build_slides(stats, notes):
     """Theme-free slide list. Every number comes from stats; jokes from notes."""
     notes = notes or {}
@@ -732,7 +763,8 @@ def build_slides(stats, notes):
     if a["regret_award"] and P[a["regret_award"]]["deleted"] >= 3:
         v = P[a["regret_award"]]["deleted"]
         add("regret", T["regret_label"], a["regret_award"], n(v), "", T["regret_line"].format(**_line_values(v, T)), lines.get("regret_award"))
-    moments = [x for x in (notes.get("moments") or []) if x.get("quote")][:3]
+    moments = [{**x, "date": _moment_date(x.get("date", ""), lang, T)}
+               for x in (notes.get("moments") or []) if x.get("quote")][:3]
     if moments:
         add("moments", T["moments_label"], rows=moments)
     add("cta", T["cta_label"], figure=T["cta_big"], line=T["cta_small"], prompt=T["cta_prompt"], url=CTA_URL)

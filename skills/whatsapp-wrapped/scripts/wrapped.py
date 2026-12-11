@@ -526,9 +526,15 @@ def analyze(path, year=None, name=None):
         "digest": year_digest(msgs),
         "notes_needed": {
             "busiest_day_topic": "What the busiest day was about, from busiest_day_sample (max 8 words).",
-            "moments": "2-3 good memories of the year from digest: [{date, who, quote, line}].",
+            "moments": "2-3 good memories of the year from digest: [{date, who, quote, line}]. "
+                       "The quote must be an exact substring of that person's message on that date.",
             "award_lines": "Optional: {award_key: short funny line} for any award, max 12 words each, "
-                           "built from award_samples. Leave an award out if its messages give you nothing true and funny.",
+                           "built from award_samples. Name the real sender of any message described; "
+                           "use the winner's own message, and quote exact substrings of that message. "
+                           "Do not guess uncertain referents. Leave an award out if its messages give you nothing true and funny.",
+            "speed_exchange": "Optional: {who, ask, ask_time, reply, reply_time} from one consecutive "
+                              "award_samples.speed_demon pair. The asker is someone other than the winner; "
+                              "the reply is the winner's next message. Use exact names, times and message substrings.",
         },
     }
 
