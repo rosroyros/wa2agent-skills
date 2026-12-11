@@ -28,10 +28,12 @@ POP_CSS = """
 .th-pop .prog i{background:color-mix(in srgb,var(--i) 25%,transparent)}.th-pop .prog i.on{background:var(--i)}
 .th-pop>*{position:relative;z-index:2;min-height:0}
 .th-pop .lab{font:800 17px/1.1 "Archivo","Heebo","Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.th-pop[lang=he] .lab{letter-spacing:0;font-size:20px}
+.th-pop[dir=rtl] .lab{letter-spacing:0;font-size:20px}
+.th-pop[lang=ar],.th-pop[lang=ar] *{font-family:"Baloo Bhaijaan 2","Heebo","Nunito",sans-serif!important}
+.th-pop[lang=ar] .lab{letter-spacing:0;font-size:19px}.th-pop[lang=ar] .who{letter-spacing:0;line-height:1.08}.th-pop[lang=ar] .fig{line-height:1}
 .th-pop .lab b{display:inline-block;background:var(--i);color:var(--g);padding:5px 9px 4px;border-radius:4px}
 .th-pop .who{line-height:.95;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}
-.th-pop[lang=he] .who{letter-spacing:-.01em;line-height:1.02}
+.th-pop[dir=rtl] .who{letter-spacing:-.01em;line-height:1.02}
 .th-pop .fig{font-family:"Anton","Archivo Black",sans-serif;font-weight:400;line-height:.9;letter-spacing:-.01em;margin-top:-4px}
 .th-pop .unit{font:800 22px/1.1 "Archivo","Heebo","Nunito",sans-serif;margin-top:10px}
 .th-pop .line{font:700 19px/1.3 "Archivo","Heebo","Nunito",sans-serif;text-wrap:balance}
@@ -352,7 +354,8 @@ STICKER_CSS = """
 .th-pop.v-sticker::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("GRAIN");opacity:.2}
 .th-pop.v-sticker .lab{align-self:center;text-transform:none;letter-spacing:0;margin-bottom:10px}
 .th-pop.v-sticker .lab b{background:#fff;color:#1f2c34;font:700 21px/1.1 "Fredoka","Nunito","Heebo",sans-serif;padding:9px 16px;border-radius:12px;box-shadow:0 2px 3px #0003}
-.th-pop.v-sticker[lang=he] .lab b{font-size:23px}
+.th-pop.v-sticker[dir=rtl] .lab b{font-size:23px}
+.th-pop.v-sticker[lang=ar] .lab b{font-size:21px}
 .th-pop.v-sticker .who{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1}
 .th-pop.v-sticker .fig{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:700;color:var(--a);text-shadow:3.0px 0.0px 0 #fff,2.6px 1.5px 0 #fff,1.5px 2.6px 0 #fff,0.0px 3.0px 0 #fff,-1.5px 2.6px 0 #fff,-2.6px 1.5px 0 #fff,-3.0px 0.0px 0 #fff,-2.6px -1.5px 0 #fff,-1.5px -2.6px 0 #fff,-0.0px -3.0px 0 #fff,1.5px -2.6px 0 #fff,2.6px -1.5px 0 #fff,5.5px 0.0px 0 #fff,5.1px 2.1px 0 #fff,3.9px 3.9px 0 #fff,2.1px 5.1px 0 #fff,0.0px 5.5px 0 #fff,-2.1px 5.1px 0 #fff,-3.9px 3.9px 0 #fff,-5.1px 2.1px 0 #fff,-5.5px 0.0px 0 #fff,-5.1px -2.1px 0 #fff,-3.9px -3.9px 0 #fff,-2.1px -5.1px 0 #fff,-0.0px -5.5px 0 #fff,2.1px -5.1px 0 #fff,3.9px -3.9px 0 #fff,5.1px -2.1px 0 #fff,0 11px 0 rgba(0,0,0,.35);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
@@ -379,6 +382,7 @@ STICKER_CSS = """
 .th-pop.v-sticker .pic div[dir]{font-family:"Fredoka","Nunito","Heebo",sans-serif!important;font-weight:700!important}
 .th-pop.v-sticker svg text.ml{fill:var(--i);opacity:.85}.th-pop.v-sticker svg text.cm{fill:var(--g)}
 .th-pop.v-sticker svg text{font-family:"Fredoka","Nunito","Heebo",sans-serif!important;font-weight:700!important}
+.th-pop.v-sticker[lang=ar] svg text,.th-pop.v-sticker[lang=ar] .pic div[dir]{font-family:"Baloo Bhaijaan 2","Heebo","Nunito",sans-serif!important}
 """.replace("GRAIN", GRAIN.replace('"', "%22"))
 
 # deep saturated base, white ink, hot sticker colour, two light sources
@@ -427,6 +431,7 @@ CARD_CSS = """
 .lp .cta .h{font:800 17px/1.2 "Heebo","Nunito",sans-serif}
 .lp .cta .s{font:400 14px/1.3 "Heebo","Nunito",sans-serif;color:#0B1F1Acc}
 .lp .cta .url{font:700 15px/1.2 "Heebo","Nunito",sans-serif;color:#0b6b52;margin-top:4px}
+.lp[lang=ar],.lp[lang=ar] *{font-family:"Baloo Bhaijaan 2","Heebo","Nunito",sans-serif!important}.lp[lang=ar] .yr,.lp[lang=ar] .gname{letter-spacing:0}
 """
 
 

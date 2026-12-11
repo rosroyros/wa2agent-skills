@@ -62,8 +62,9 @@ python3 scripts/wrapped.py analyze "<export file>" --year 2026 > stats.json
 
 Read `stats.json`, especially `award_samples`: real messages behind each
 award. Write the notes in the main language of the selected year. Use the
-`lang` code from `stats.json`: `en` (English), `he` (Hebrew), `de` (German),
-`pt` (Brazilian Portuguese), `fr` (French), `ru` (Russian), or `es` (Spanish).
+`lang` code from `stats.json`: `en` (English), `he` (Hebrew), `ar` (Arabic),
+`de` (German), `pt` (Brazilian Portuguese), `fr` (French), `ru` (Russian), or
+`es` (Spanish).
 To make the slides in a different supported language at the user's request,
 set `lang` in `notes.json` and write the notes in that language. Keep quoted
 messages in the original language.
@@ -147,8 +148,13 @@ Rules for the jokes:
 - Write in the group's language, the way people in that group type: short,
   plain, a little loose. One idea per line. No slogans, no "Not X. Y.", no
   lists of three, no puns stacked on puns.
-- Hebrew: never guess a person's gender from their name. Use forms that need
-  no gender ("כל ההודעות נקראו. אף מילה מאורי") or address the group.
+- Hebrew and Arabic: never guess a person's gender from their name. Use forms
+  that need no gender or address the group. In Hebrew, use forms that need no
+  gender ("כל ההודעות נקראו. אף מילה מאורי") or address the group. In Arabic,
+  prefer an impersonal line or address everyone together ("يا جماعة، كل شيء صار
+  واضحًا"). For an individual, use a nominal or impersonal phrase without a
+  gendered verb or pronoun suffix: "نديم: دقيقة واحدة بين السؤال والجواب.", not
+  "نديم يرد بعد دقيقة ومعه الأقلام الملونة".
   In other gendered languages, also use neutral wording or address the group
   where possible. Never infer gender from a name.
 - `award_lines` keys are the keys of `awards`.
@@ -173,8 +179,9 @@ python3 scripts/wrapped.py render stats.json notes.json -o wrapped.html
 ```
 
 `wrapped.html` is a story: tap the right side to go on, the left side to go
-back. Hebrew groups get right-to-left slides automatically. The command also
-writes `caption.txt` in the story's language and a `wrapped-fonts/` folder
+back. Hebrew and Arabic groups get right-to-left slides automatically: tap left
+to go on and right to go back. The command also writes `caption.txt` in the
+story's language and a `wrapped-fonts/` folder
 beside the HTML. Keep the fonts beside the HTML when sharing or moving it.
 Fonts and media exports work offline.
 

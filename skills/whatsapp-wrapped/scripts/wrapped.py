@@ -77,7 +77,7 @@ EMOJI_RE = re.compile(
     rf"|(?:[{_PICT}][{_MOD}]*(?:‍[{_PICT}][{_MOD}]*)*)"
 )
 SKIN = re.compile("[\U0001F3FB-\U0001F3FF]")
-LAUGH_RE = re.compile(r"(?:\b(?:ha){2,}h?\b|\b(?:he){2,}\b|\blo+l+\b|\blmao+\b|\brofl\b|ח{3,}|😂|🤣|😹|💀)", re.I)
+LAUGH_RE = re.compile(r"(?:\b(?:ha){2,}h?\b|\b(?:he){2,}\b|\blo+l+\b|\blmao+\b|\brofl\b|ח{3,}|ه{3,}|😂|🤣|😹|💀)", re.I)
 URL_RE = re.compile(r"https?://\S+")
 WORD_RE = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)?", re.U)
 
@@ -343,12 +343,18 @@ for _lang, _words in LANGUAGE_WORDS.items():
         LANGUAGE_BY_WORD[_word].append(_lang)
 LATIN_LETTER = r"(?=[^\W\d_])[A-Za-zÀ-ÖØ-öø-ÿĀ-ɏ]"
 CYRILLIC_LETTER = r"(?=[^\W\d_])[\u0400-\u052f]"
-DEFAULT_GROUP = {"en": "Our group", "de": "Unsere Gruppe", "fr": "Notre groupe", "es": "Nuestro grupo", "pt": "Nosso grupo", "he": "הקבוצה שלנו", "ru": "Наша группа"}
+ARABIC_LETTER = r"(?=[^\W\d_])[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]"
+DEFAULT_GROUP = {"en": "Our group", "de": "Unsere Gruppe", "fr": "Notre groupe", "es": "Nuestro grupo", "pt": "Nosso grupo", "he": "הקבוצה שלנו", "ar": "مجموعتنا", "ru": "Наша группа"}
 
 
-def detect_language(hebrew, cyrillic, latin, scores):
-    if hebrew > latin:
+def detect_language(hebrew, arabic, cyrillic, latin, scores):
+    # Ties intentionally prefer Hebrew, then Arabic, then Cyrillic. That keeps
+    # the existing Hebrew-over-Cyrillic behavior while mixed scripts choose the
+    # one with the most letters instead of whichever check runs first.
+    if hebrew > latin and hebrew >= arabic and hebrew >= cyrillic:
         return "he"
+    if arabic > latin and arabic >= cyrillic:
+        return "ar"
     if cyrillic > latin:
         return "ru"
     ranked = sorted(scores.items(), key=lambda item: -item[1])
@@ -381,7 +387,7 @@ def analyze(path, year=None, name=None):
     group_emoji = collections.Counter()
     day_texts = collections.defaultdict(list)
 
-    heb_chars = cyr_chars = lat_chars = 0
+    heb_chars = arabic_chars = cyr_chars = lat_chars = 0
     language_scores = dict.fromkeys(LANGUAGE_WORDS, 0)
     prev = None
     for i, m in enumerate(msgs):
@@ -409,6 +415,7 @@ def analyze(path, year=None, name=None):
             body = m["text"]
             language_body = unicodedata.normalize("NFC", URL_RE.sub("", body))
             heb_chars += len(re.findall(r"[\u05d0-\u05ea]", language_body))
+            arabic_chars += len(re.findall(ARABIC_LETTER, language_body))
             cyr_chars += len(re.findall(CYRILLIC_LETTER, language_body))
             lat_chars += len(re.findall(LATIN_LETTER, language_body))
             for word in re.findall(f"(?:{LATIN_LETTER})+", language_body):
@@ -495,7 +502,7 @@ def analyze(path, year=None, name=None):
 
     dates = sorted(by_day)
     longest_silence = max(((b["when"] - a["when"]) for a, b in zip(msgs, msgs[1:])), default=dt.timedelta(0))
-    lang = detect_language(heb_chars, cyr_chars, lat_chars, language_scores)
+    lang = detect_language(heb_chars, arabic_chars, cyr_chars, lat_chars, language_scores)
     return {
         "tool": "whatsapp-wrapped", "version": VERSION,
         "group": name or guessed or DEFAULT_GROUP[lang],

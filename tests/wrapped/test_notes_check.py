@@ -107,6 +107,17 @@ class NotesCheckerTest(unittest.TestCase):
         self.assertTrue(checker.valid_line("rock 'n' roll", 'Dana', {'Dana'}, []))
         self.assertFalse(checker.valid_line("Dana said '90'", 'Dana', {'Dana'}, ['91']))
 
+    def test_arabic_attribution_prefixes_and_quotes(self):
+        spec = importlib.util.spec_from_file_location('notes_checker', CHECKER)
+        checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(checker)
+        people = {'سارة', 'علي'}
+        for line in ('وعلي رد', 'بعلي رد', 'لعلي رد'):
+            with self.subTest(line=line):
+                self.assertFalse(checker.valid_line(line, 'سارة', people, []))
+        self.assertTrue(checker.valid_line('بسارة رد', 'سارة', people, []))
+        self.assertTrue(checker.valid_line('سارة قالت «وصلت الكعكة»', 'سارة', people, ['وصلت الكعكة']))
+
     def test_generated_export_through_writer_and_checker(self):
         root = CHECKER.parents[3]
         with tempfile.TemporaryDirectory() as directory:

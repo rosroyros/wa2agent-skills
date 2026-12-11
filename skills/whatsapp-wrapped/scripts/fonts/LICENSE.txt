@@ -1,7 +1,8 @@
 Self-hosted Google Fonts. Each family is distributed under the SIL Open Font
-License 1.1; the complete notices and terms are in fredoka-OFL.txt, heebo-OFL.txt
-and nunito-OFL.txt.
+License 1.1; the complete notices and terms are in baloo-bhaijaan2-OFL.txt,
+fredoka-OFL.txt, heebo-OFL.txt and nunito-OFL.txt.
 
+Baloo Bhaijaan 2: Arabic (weights 400–800).
 Fredoka: Hebrew and Latin (weights 500–700).
 Heebo: Hebrew and Latin (weights 400, 500, 700, 800).
 Nunito: Russian Cyrillic and Latin (weights 400–800).
@@ -9,6 +10,12 @@ Latin-ext subsets include letters used in French, German, Spanish and Portuguese
 
 New files fetched 2026-12-11 from Google Fonts CSS API:
 https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Heebo:wght@400;500;700;800&family=Nunito:wght@400..800&display=swap
+
+baloo-bhaijaan2-arabic-643bd8.woff2
+  https://fonts.gstatic.com/s/baloobhaijaan2/v21/zYX9KUwuEqdVGqM8tPDdAA_Y-_bMAIRsdO_q.woff2
+
+Fetched 2026-12-11 from:
+https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&display=swap
 
 fredoka-latin-ext-18a172.woff2
   https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XyHw.woff2
@@ -35,6 +42,8 @@ nunito-latin-ba3444.woff2
   https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2
 
 Source projects and licenses:
+https://github.com/google/fonts/tree/main/ofl/baloobhaijaan2
+https://github.com/EkType/Baloo2
 https://github.com/google/fonts/tree/main/ofl/fredoka
 https://github.com/google/fonts/tree/main/ofl/heebo
 https://github.com/google/fonts/tree/main/ofl/nunito

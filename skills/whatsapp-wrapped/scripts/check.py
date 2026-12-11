@@ -56,6 +56,12 @@ def hebrew(char):
     return bool(char) and 'א' <= char <= 'ת'
 
 
+def arabic(char):
+    return bool(char) and ('\u0600' <= char <= '\u06ff' or '\u0750' <= char <= '\u077f'
+                           or '\u08a0' <= char <= '\u08ff' or '\ufb50' <= char <= '\ufdff'
+                           or '\ufe70' <= char <= '\ufeff')
+
+
 def valid_line(line, who, people, bodies, aliases=None):
     # Check each quoted excerpt and hide verified excerpts from attribution
     # scanning: a person may name someone else in their own message.
@@ -109,8 +115,10 @@ def valid_line(line, who, people, bodies, aliases=None):
         while j >= 0 and word(named[j]):
             j -= 1
         prefix = named[j + 1:i]
-        prefix_ok = 0 < len(prefix) <= 3 and all(c in 'ושלמכבה' for c in prefix)
-        found = next((name for name in names if (left_ok or (prefix_ok and hebrew(name[0]))) and named.startswith(name, i)
+        hebrew_prefix = 0 < len(prefix) <= 3 and all(c in 'ושלמכבה' for c in prefix)
+        arabic_prefix = 0 < len(prefix) <= 2 and all(c in 'وفبكل' for c in prefix)
+        found = next((name for name in names if (left_ok or (hebrew_prefix and hebrew(name[0]))
+                                                 or (arabic_prefix and arabic(name[0]))) and named.startswith(name, i)
                       and (i + len(name) == len(named) or not word(named[i + len(name)]))), None)
         if found:
             if owners[found] != who:

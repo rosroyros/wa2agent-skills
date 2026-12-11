@@ -1,4 +1,4 @@
-"""Slide copy (English, Hebrew, German, Portuguese, French, Russian, Spanish) and the story page for WhatsApp Wrapped. Visuals live in pop.py."""
+"""Localized slide copy and the story page for WhatsApp Wrapped. Visuals live in pop.py."""
 
 import datetime as dt
 import html
@@ -594,6 +594,73 @@ COPY = {'en': {'share_caption': 'Our {year} Wrapped 🏆 Want one for your group
         'date_join': ' de ',
         'unit_forms': ['mensaje', 'mensajes']}}
 
+COPY["ar"] = {
+    "share_caption": "ملخص مجموعتنا لعام {year} 🏆 هل تريدون ملخصًا لمجموعتكم؟ أرسلوا هذه الصورة إلى مساعدكم الذكي. اعرفوا كيف: https://wa2agent.link/wrapped",
+    "cover_label": "ملخص {year}",
+    "cover_line": "{messages_count}. المشاركون: {people_count}.",
+    "numbers_label": "السنة بالأرقام",
+    "numbers_unit": "رسالة",
+    "numbers_line": "{words_count}. أيام النشاط: {days_count}. الشهر الأكثر نشاطًا: {month}.",
+    "peak_label": "اليوم الأكثر نشاطًا",
+    "peak_line": "{n_count} في يوم واحد.",
+    "loudest_label": "الأكثر كلامًا",
+    "loudest_line": "{n_count}، أي {share}% من المحادثة.",
+    "ghost_label": "حضور صامت",
+    "ghost_line0": "سنة كاملة بلا رسائل.",
+    "ghost_line": "{n_count} فقط طوال السنة.",
+    "emoji_label": "إيموجي السنة",
+    "emoji_line": "عدد مرات الاستخدام: {n}.",
+    "night_label": "المناوبة الليلية",
+    "night_line": "{n_count} بين منتصف الليل والخامسة فجرًا.",
+    "laugh_label": "مصدر الضحك",
+    "laugh_line": "سبب ضحك المجموعة {n_count}.",
+    "speed_label": "أسرع رد",
+    "speed_line": "وقت الرد المعتاد: {t}.",
+    "voice_label": "راديو المجموعة",
+    "voice_line": "{n_count}.",
+    "media_label": "ألبوم المجموعة",
+    "media_line": "{n_count}.",
+    "essay_label": "أطول رسالة",
+    "essay_line": "{n_count} في رسالة واحدة.",
+    "regret_label": "إعادة التفكير",
+    "regret_line": "حُذفت {n_count}.",
+    "moments_label": "لحظات السنة",
+    "cta_label": "هل تريدون ملخصًا لمجموعتكم؟",
+    "cta_big": "أرسلوا هذا إلى مساعدكم:",
+    "cta_prompt": "اصنع ملخص WhatsApp لمجموعتي:",
+    "card_forward": "هل تريدون ملخصًا لمجموعتكم؟",
+    "card_send": "أرسلوا هذه الصورة إلى مساعدكم.",
+    "cta_small": "يعمل مع ChatGPT وClaude وGemini ومساعدين آخرين.",
+    "min1": "نحو دقيقة",
+    "months": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+    "m1": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+    "people": "أشخاص",
+    "messages": "رسائل",
+    "rank": "المركز",
+    "forms": {
+        "messages": ["{n} رسالة", "رسالة واحدة", "رسالتان", "{n} رسائل", "{n} رسالة", "{n} رسالة"],
+        "people": ["{n} شخص", "شخص واحد", "شخصان", "{n} أشخاص", "{n} شخصًا", "{n} شخص"],
+        "words": ["{n} كلمة", "كلمة واحدة", "كلمتان", "{n} كلمات", "{n} كلمة", "{n} كلمة"],
+        "days": ["{n} يوم", "يوم واحد", "يومان", "{n} أيام", "{n} يومًا", "{n} يوم"],
+        "times": ["{n} مرة", "مرة واحدة", "مرتان", "{n} مرات", "{n} مرة", "{n} مرة"],
+        "times_acc": ["{n} مرة", "مرة واحدة", "مرتين", "{n} مرات", "{n} مرة", "{n} مرة"],
+        "voice": ["{n} رسالة صوتية", "رسالة صوتية واحدة", "رسالتان صوتيتان", "{n} رسائل صوتية", "{n} رسالة صوتية", "{n} رسالة صوتية"],
+        "sec": ["{n} ثانية", "ثانية واحدة", "ثانيتان", "{n} ثوانٍ", "{n} ثانية", "{n} ثانية"],
+        "min": ["{n} دقيقة", "دقيقة واحدة", "دقيقتان", "{n} دقائق", "{n} دقيقة", "{n} دقيقة"],
+        "hour": ["{n} ساعة", "ساعة واحدة", "ساعتان", "{n} ساعات", "{n} ساعة", "{n} ساعة"],
+        "media": ["{n} عنصر وسائط", "عنصر وسائط واحد", "عنصرا وسائط", "{n} عناصر وسائط", "{n} عنصر وسائط", "{n} عنصر وسائط"],
+    },
+    "decimal": ".",
+    "group_sep": ",",
+    "plural_rule": "ar",
+    "date_months": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+    "moment_months": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+    "date_join": " ",
+    "laugh": "هههههه",
+    "deleted": "تم حذف هذه الرسالة",
+    "unit_forms": ["رسالة", "رسالة", "رسالتان", "رسائل", "رسالة", "رسالة"],
+}
+
 
 # A title needs real evidence: 2 night messages is not a "night shift".
 
@@ -617,6 +684,22 @@ def _phrase(key, value, T, shown=None):
             index = 2
         else:
             index = 0 if value % 10 == 1 else 1 if value % 10 in (2, 3, 4) else 2
+    elif lang == "ar":
+        mod100 = value % 100
+        if value != int(value):
+            index = 5
+        elif value == 0:
+            index = 0
+        elif value == 1:
+            index = 1
+        elif value == 2:
+            index = 2
+        elif 3 <= mod100 <= 10:
+            index = 3
+        elif 11 <= mod100 <= 99:
+            index = 4
+        else:
+            index = 5
     elif lang == "he" and value == 2:
         index = 2
     else:
@@ -745,7 +828,8 @@ def build_slides(stats, notes):
     for key, kind, stat in [("night_owl", "night", "night"), ("comedian", "laugh", "laughs_received")]:
         if a.get(key):
             v = P[a[key]][stat]
-            add(kind, T[f"{kind}_label"], a[key], n(v), "", T[f"{kind}_line"].format(**_line_values(v, T, "messages" if kind == "night" else "times")), lines.get(key))
+            noun = "messages" if kind == "night" else "times_acc" if lang == "ar" else "times"
+            add(kind, T[f"{kind}_label"], a[key], n(v), "", T[f"{kind}_line"].format(**_line_values(v, T, noun)), lines.get(key))
     if a["speed_demon"]:
         s = P[a["speed_demon"]]["median_reply_seconds"]
         add("speed", T["speed_label"], a["speed_demon"], _secs(s, T), "", T["speed_line"].format(t=_secs(s, T)),
@@ -827,7 +911,7 @@ bdi{unicode-bidi:isolate}
 def render_slides(stats, notes=None):
     """Return (css, [section html]) for the sticker deck."""
     lang, T, slides = build_slides(stats, notes)
-    rtl = lang == "he"
+    rtl = lang in ("ar", "he")
     meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=rtl, qr=qr_svg())
     out = []
     for i, s in enumerate(slides):
@@ -872,8 +956,8 @@ var m=/s=(\\d+)/.exec(location.hash);S[0].classList.add('cur');(document.fonts?d
 def render_card(stats, notes=None):
     """Who won what, on one 9:16 image (shown with #card)."""
     lang, T, slides = build_slides(stats, notes)
-    meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg())
-    return (f'<section class="card lp" dir="{"rtl" if lang == "he" else "ltr"}" lang="{_e(lang)}">'
+    meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang in ("ar", "he"), qr=qr_svg())
+    return (f'<section class="card lp" dir="{"rtl" if lang in ("ar", "he") else "ltr"}" lang="{_e(lang)}">'
             f'{pop.card(slides, meta)}</section>')
 
 
@@ -882,7 +966,7 @@ def render(stats, notes=None):
     css += pop.CARD_CSS
     lang = (notes or {}).get("lang") or stats.get("lang") or "en"
     title = _e(f'{stats["group"]} Wrapped {stats["year"]}')
-    return (f'<!doctype html><html lang="{_e(lang)}" dir="{"rtl" if lang == "he" else "ltr"}"><head><meta charset="utf-8">'
+    return (f'<!doctype html><html lang="{_e(lang)}" dir="{"rtl" if lang in ("ar", "he") else "ltr"}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>'
             f'<link rel="stylesheet" href="{FONTS}"><style>{css}{STORY_CSS}</style></head><body>'
             '<div class="story">' + "\n".join(secs) + '</div><div class="cardwrap">' + render_card(stats, notes)
