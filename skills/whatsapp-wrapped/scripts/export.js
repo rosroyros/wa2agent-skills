@@ -11,17 +11,27 @@
 //   out-dir/wrapped.mp4       the whole story as a 720p video, for Status, or where a .gif shows
 //                             as a still photo (Telegram does this)
 //
-// Needs Node with Playwright (and its Chromium) and ffmpeg. Motion is rendered frame by
-// frame (every animation paused and stepped), so the video is smooth on any machine.
+// Needs Node with Playwright (and its Chromium). Video and GIF also need ffmpeg;
+// without it the still images are still produced. Motion is rendered frame by frame
+// (every animation paused and stepped), so the video is smooth on any machine.
 const { chromium } = require('playwright');
-const { spawn } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
 const FPS = 30;
 
-function ffmpeg(args) {
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: ['pipe', 'inherit', 'inherit'] });
+function findFfmpeg() {
+  const works = (exe) => exe && spawnSync(exe, ['-version'], { stdio: 'ignore' }).status === 0;
+  if (works(process.env.FFMPEG_PATH)) return process.env.FFMPEG_PATH;
+  if (works('ffmpeg')) return 'ffmpeg';
+  const python = spawnSync('python3', ['-c', 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())'], { encoding: 'utf8' });
+  const bundled = python.status === 0 && python.stdout.trim();
+  return works(bundled) ? bundled : null;
+}
+
+function ffmpeg(exe, args) {
+  const ff = spawn(exe, ['-v', 'error', '-y', ...args], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((ok, bad) => ff.on('close', (c) => (c === 0 ? ok() : bad(new Error('ffmpeg failed: ' + c)))));
   return { ff, done };
 }
@@ -51,6 +61,7 @@ const EXCHANGE = 7; // fastest reply: the fact, the two-message exchange, then t
     console.error('usage: node export.js wrapped.html out-dir');
     process.exit(2);
   }
+  const ffmpegPath = findFfmpeg();
   fs.mkdirSync(outDir, { recursive: true });
   const url = 'file://' + path.resolve(html);
   const b = await chromium.launch();
@@ -73,9 +84,15 @@ const EXCHANGE = 7; // fastest reply: the fact, the two-message exchange, then t
   await (await cp.$('section.card')).screenshot({ path: path.join(outDir, 'summary.png') });
   await cp.close();
 
+  if (!ffmpegPath) {
+    await b.close();
+    console.log('ffmpeg not found: made summary.png and slides, skipped wrapped.mp4 and wrapped.gif. Install ffmpeg (macOS: brew install ffmpeg; Debian/Ubuntu: sudo apt install ffmpeg; or pip install imageio-ffmpeg and set FFMPEG_PATH) and run again.');
+    return;
+  }
+
   // 2. The whole story as a 720p video, then the same frames as a GIF.
   const mp4path = path.join(outDir, 'wrapped.mp4');
-  const mp4 = ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+  const mp4 = ffmpeg(ffmpegPath, ['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     // 720p with tune=animation: flat colours compress well, and WhatsApp shrinks larger video anyway.
     '-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-tune', 'animation',
     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4path]);
@@ -89,7 +106,7 @@ const EXCHANGE = 7; // fastest reply: the fact, the two-message exchange, then t
   }
   mp4.ff.stdin.end();
   await mp4.done;
-  const gif = ffmpeg(['-nostdin', '-i', mp4path,
+  const gif = ffmpeg(ffmpegPath, ['-nostdin', '-i', mp4path,
     '-vf', 'fps=12,scale=405:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
     '-loop', '0', path.join(outDir, 'wrapped.gif')]);
   await gif.done;

@@ -16,7 +16,8 @@ def _e(x):
 # Award names are nouns ("Night Shift", "פרס הלילה") so Hebrew needs no
 # he/she form and nobody is called a name. Lines state a fact; jokes come
 # only from the agent's notes.json.
-COPY = {'en': {'cover_label': '{year} Wrapped',
+COPY = {'en': {'share_caption': 'Our {year} Wrapped 🏆 Want one for your group? Forward this to your AI. How it works: https://wa2agent.link/wrapped',
+        'cover_label': '{year} Wrapped',
         'cover_line': '{messages_count} from {people_count}.',
         'numbers_label': 'The year in numbers',
         'numbers_unit': 'messages',
@@ -97,7 +98,8 @@ COPY = {'en': {'cover_label': '{year} Wrapped',
         'laugh': 'HAHAHA',
         'deleted': 'This message was deleted',
         'unit_forms': ['message', 'messages']},
- 'he': {'cover_label': 'הסיכום של {year}',
+ 'he': {'share_caption': 'סיכום {year} שלנו 🏆 רוצים כזה לקבוצה שלכם? העבירו את זה ל-AI שלכם. איך זה עובד: https://wa2agent.link/wrapped',
+        'cover_label': 'הסיכום של {year}',
         'cover_line': '{messages_count}, {people_count}.',
         'numbers_label': 'השנה במספרים',
         'numbers_unit': 'הודעות',
@@ -178,7 +180,8 @@ COPY = {'en': {'cover_label': '{year} Wrapped',
         'laugh': 'חחחחחח',
         'deleted': 'ההודעה הזו נמחקה',
         'unit_forms': ['הודעה', 'הודעות', 'הודעות']},
- 'de': {'cover_label': 'Dein {year} im Chat',
+ 'de': {'share_caption': 'Unser {year} Wrapped 🏆 Wollt ihr auch eins für eure Gruppe? Leitet das an eure KI weiter. So funktioniert es: https://wa2agent.link/wrapped',
+        'cover_label': 'Dein {year} im Chat',
         'cover_line': '{messages_count} von {people_count}.',
         'numbers_label': 'Das Jahr in Zahlen',
         'numbers_unit': 'Nachrichten',
@@ -259,7 +262,8 @@ COPY = {'en': {'cover_label': '{year} Wrapped',
                         'Dezember'],
         'date_join': ' ',
         'unit_forms': ['Nachricht', 'Nachrichten']},
- 'pt': {'cover_label': 'Retrospectiva {year}',
+ 'pt': {'share_caption': 'Nossa retrospectiva de {year} 🏆 Quer uma para o seu grupo? Encaminhe isto para sua IA. Como funciona: https://wa2agent.link/wrapped',
+        'cover_label': 'Retrospectiva {year}',
         'cover_line': '{messages_count} de {people_count}.',
         'numbers_label': 'O ano em números',
         'numbers_unit': 'mensagens',
@@ -340,7 +344,8 @@ COPY = {'en': {'cover_label': '{year} Wrapped',
                         'dezembro'],
         'date_join': ' de ',
         'unit_forms': ['mensagem', 'mensagens']},
- 'fr': {'cover_label': 'Votre récap {year}',
+ 'fr': {'share_caption': 'Notre récap {year} 🏆 Vous en voulez un pour votre groupe ? Transférez ceci à votre IA. Comment ça marche : https://wa2agent.link/wrapped',
+        'cover_label': 'Votre récap {year}',
         'cover_line': '{messages_count}, {people_count}.',
         'numbers_label': 'L’année en chiffres',
         'numbers_unit': 'messages',
@@ -421,7 +426,8 @@ COPY = {'en': {'cover_label': '{year} Wrapped',
                         'décembre'],
         'date_join': ' ',
         'unit_forms': ['message', 'messages']},
- 'ru': {'cover_label': 'Итоги {year}',
+ 'ru': {'share_caption': 'Наши итоги {year} 🏆 Хотите такие же для своей группы? Перешлите это своему ИИ. Как это работает: https://wa2agent.link/wrapped',
+        'cover_label': 'Итоги {year}',
         'cover_line': '{messages_count}, {people_count}.',
         'numbers_label': 'Год в цифрах',
         'numbers_unit': 'Сообщения',
@@ -502,7 +508,8 @@ COPY = {'en': {'cover_label': '{year} Wrapped',
                         'декабря'],
         'date_join': ' ',
         'unit_forms': ['сообщение', 'сообщения', 'сообщений']},
- 'es': {'cover_label': 'Tu {year} en el chat',
+ 'es': {'share_caption': 'Nuestro resumen de {year} 🏆 ¿Quieren uno para su grupo? Reenvíen esto a su IA. Cómo funciona: https://wa2agent.link/wrapped',
+        'cover_label': 'Tu {year} en el chat',
         'cover_line': '{messages_count} de {people_count}.',
         'numbers_label': 'El año en cifras',
         'numbers_unit': 'mensajes',
@@ -644,14 +651,32 @@ def _rename(x, names):
     return names.get(x, x) if isinstance(x, str) else x
 
 
+def _story_language(stats, notes):
+    lang = (notes or {}).get("lang") or stats.get("lang") or "en"
+    return lang, COPY.get(lang, COPY["en"])
+
+
+def share_caption(stats, notes=None):
+    _, copy = _story_language(stats, notes)
+    return copy["share_caption"].format(year=stats["year"])
+
+
+def is_generated_caption(text):
+    """Recognize previous captions so a normal rerender can replace them."""
+    for copy in COPY.values():
+        before, after = copy["share_caption"].split("{year}")
+        if text.startswith(before) and text.endswith(after) and text[len(before):-len(after)].isdecimal():
+            return True
+    return False
+
+
 def build_slides(stats, notes):
     """Theme-free slide list. Every number comes from stats; jokes from notes."""
     notes = notes or {}
-    lang = notes.get("lang") or stats.get("lang") or "en"
+    lang, T = _story_language(stats, notes)
     names = notes.get("names") or {}
     if names:
         stats, notes = _rename(stats, names), _rename(notes, names)
-    T = COPY.get(lang, COPY["en"])
     lines = notes.get("award_lines", {}) or {}
     t, a = stats["totals"], stats["awards"]
     P = {p["name"]: p for p in stats["people"]}

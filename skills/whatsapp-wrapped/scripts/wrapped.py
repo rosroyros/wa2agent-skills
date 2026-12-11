@@ -569,6 +569,17 @@ def main():
         if args.notes:
             with open(args.notes, encoding="utf-8") as f:
                 notes = json.load(f)
+        import themes
+        output_path = Path(args.out)
+        caption_path = output_path.parent.resolve() / "caption.txt"
+        if output_path.resolve() == caption_path or (caption_path.exists() and output_path.exists()
+                and os.path.samefile(output_path, caption_path)):
+            raise ValueError("Story output cannot be caption.txt")
+        if caption_path.is_symlink():
+            raise ValueError(f"Caption path is a symlink: {caption_path}")
+        if caption_path.exists() and (not caption_path.is_file()
+                or not themes.is_generated_caption(caption_path.read_text(encoding="utf-8"))):
+            raise ValueError(f"Caption file already exists with unrelated content: {caption_path}")
         # Keep HTML and media export usable offline. Repeated renders may reuse
         # identical assets, but never overwrite an unrelated sidecar directory.
         source = Path(__file__).resolve().parent / "fonts"
@@ -582,7 +593,11 @@ def main():
             shutil.copytree(source, target)
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(render(stats, notes))
-        print(f"Wrote {args.out}")
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(caption_path, flags, 0o666)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(themes.share_caption(stats, notes))
+        print(f"Wrote {args.out} and {caption_path}")
 
 
 if __name__ == "__main__":
