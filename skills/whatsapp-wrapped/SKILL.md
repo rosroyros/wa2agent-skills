@@ -61,10 +61,18 @@ python3 scripts/wrapped.py analyze "<export file>" --year 2026 > stats.json
 ## 3. Write the funny parts
 
 Read `stats.json`, especially `award_samples`: real messages behind each
-award. Write `notes.json`:
+award. Write the notes in the main language of the selected year. Use the
+`lang` code from `stats.json`: `en` (English), `he` (Hebrew), `de` (German),
+`pt` (Brazilian Portuguese), `fr` (French), `ru` (Russian), or `es` (Spanish).
+To make the slides in a different supported language at the user's request,
+set `lang` in `notes.json` and write the notes in that language. Keep quoted
+messages in the original language.
+
+Write `notes.json`:
 
 ```json
 {
+  "lang": "en",
   "busiest_day_topic": "What the busiest day was about, from busiest_day_sample (max 8 words)",
   "award_lines": {"loudest": "max 12 words", "ghost": "max 12 words"},
   "moments": [
@@ -126,6 +134,8 @@ Rules for the jokes:
   lists of three, no puns stacked on puns.
 - Hebrew: never guess a person's gender from their name. Use forms that need
   no gender ("כל ההודעות נקראו. אף מילה מאורי") or address the group.
+  In other gendered languages, also use neutral wording or address the group
+  where possible. Never infer gender from a name.
 - `award_lines` keys are the keys of `awards`.
 
 ## 4. Make the slides
@@ -135,7 +145,9 @@ python3 scripts/wrapped.py render stats.json notes.json -o wrapped.html
 ```
 
 `wrapped.html` is a story: tap the right side to go on, the left side to go
-back. Hebrew groups get right-to-left slides automatically.
+back. Hebrew groups get right-to-left slides automatically. The command also
+writes `wrapped-fonts/` beside the HTML. Keep this folder beside the HTML when
+sharing or moving it. Fonts and media exports work offline.
 
 ## 5. Make files to send
 

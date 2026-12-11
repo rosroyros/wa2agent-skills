@@ -16,8 +16,11 @@ import io
 import json
 import os
 import re
+import shutil
+from pathlib import Path
 import statistics
 import sys
+import unicodedata
 import zipfile
 
 VERSION = "1.0"
@@ -326,6 +329,32 @@ def year_digest(msgs):
     return {"laugh_moments": moments, "busy_days": days, "months": months}
 
 
+# Keep this vocabulary and the confidence threshold in sync with count.js.
+LANGUAGE_WORDS = {
+    "en": "the and you that this with for are have was but not what your from",
+    "de": "der die das und ich ist nicht ein eine mit auf für wir haben auch",
+    "fr": "les des une est que pour dans avec pas vous nous mais sur comme",
+    "es": "los las una que para con por como pero estoy esta los del una",
+    "pt": "uma que para com por não você mais como estou dos das aqui",
+}
+LANGUAGE_BY_WORD = collections.defaultdict(list)
+for _lang, _words in LANGUAGE_WORDS.items():
+    for _word in set(_words.split()):
+        LANGUAGE_BY_WORD[_word].append(_lang)
+LATIN_LETTER = r"(?=[^\W\d_])[A-Za-zÀ-ÖØ-öø-ÿĀ-ɏ]"
+CYRILLIC_LETTER = r"(?=[^\W\d_])[\u0400-\u052f]"
+DEFAULT_GROUP = {"en": "Our group", "de": "Unsere Gruppe", "fr": "Notre groupe", "es": "Nuestro grupo", "pt": "Nosso grupo", "he": "הקבוצה שלנו", "ru": "Наша группа"}
+
+
+def detect_language(hebrew, cyrillic, latin, scores):
+    if hebrew > latin:
+        return "he"
+    if cyrillic > latin:
+        return "ru"
+    ranked = sorted(scores.items(), key=lambda item: -item[1])
+    return ranked[0][0] if ranked[0][1] >= 3 and ranked[0][1] - ranked[1][1] >= 2 else "en"
+
+
 def analyze(path, year=None, name=None):
     text, guessed = read_export(path)
     messages, system, order = parse(text)
@@ -352,7 +381,8 @@ def analyze(path, year=None, name=None):
     group_emoji = collections.Counter()
     day_texts = collections.defaultdict(list)
 
-    heb_chars = lat_chars = 0
+    heb_chars = cyr_chars = lat_chars = 0
+    language_scores = dict.fromkeys(LANGUAGE_WORDS, 0)
     prev = None
     for i, m in enumerate(msgs):
         p = people[m["sender"]]
@@ -377,8 +407,13 @@ def analyze(path, year=None, name=None):
                 p[m["kind"]] += 1
         else:
             body = m["text"]
-            heb_chars += len(re.findall(r"[\u0590-\u05FF]", body))
-            lat_chars += len(re.findall(r"[A-Za-z]", body))
+            language_body = unicodedata.normalize("NFC", URL_RE.sub("", body))
+            heb_chars += len(re.findall(r"[\u05d0-\u05ea]", language_body))
+            cyr_chars += len(re.findall(CYRILLIC_LETTER, language_body))
+            lat_chars += len(re.findall(LATIN_LETTER, language_body))
+            for word in re.findall(f"(?:{LATIN_LETTER})+", language_body):
+                for lang in LANGUAGE_BY_WORD.get(word.lower(), ()):
+                    language_scores[lang] += 1
             words = len(WORD_RE.findall(URL_RE.sub("", body)))
             p["words"] += words
             p["links"] += len(URL_RE.findall(body))
@@ -460,12 +495,13 @@ def analyze(path, year=None, name=None):
 
     dates = sorted(by_day)
     longest_silence = max(((b["when"] - a["when"]) for a, b in zip(msgs, msgs[1:])), default=dt.timedelta(0))
+    lang = detect_language(heb_chars, cyr_chars, lat_chars, language_scores)
     return {
         "tool": "whatsapp-wrapped", "version": VERSION,
-        "group": name or guessed or "Our group",
+        "group": name or guessed or DEFAULT_GROUP[lang],
         "year": year,
         "date_order": order,
-        "lang": "he" if heb_chars > lat_chars else "en",
+        "lang": lang,
         "voice_notes_known": any(m["kind"] == "voice" for m in msgs) or not any(m["kind"] == "media" for m in msgs),
         "totals": {
             "messages": total,
@@ -533,6 +569,17 @@ def main():
         if args.notes:
             with open(args.notes, encoding="utf-8") as f:
                 notes = json.load(f)
+        # Keep HTML and media export usable offline. Repeated renders may reuse
+        # identical assets, but never overwrite an unrelated sidecar directory.
+        source = Path(__file__).resolve().parent / "fonts"
+        target = Path(args.out).resolve().parent / "wrapped-fonts"
+        if target.exists():
+            expected = {p.name: p.read_bytes() for p in source.iterdir()}
+            if (not target.is_dir() or any(not p.is_file() for p in target.iterdir())
+                    or {p.name: p.read_bytes() for p in target.iterdir()} != expected):
+                raise ValueError(f"Font folder already exists with different files: {target}")
+        else:
+            shutil.copytree(source, target)
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(render(stats, notes))
         print(f"Wrote {args.out}")

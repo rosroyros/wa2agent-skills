@@ -1,0 +1,41 @@
+Self-hosted Google Fonts. Each family is distributed under the SIL Open Font
+License 1.1; the complete notices and terms are in fredoka-OFL.txt, heebo-OFL.txt
+and nunito-OFL.txt.
+
+Fredoka: Hebrew and Latin (weights 500–700).
+Heebo: Hebrew and Latin (weights 400, 500, 700, 800).
+Nunito: Russian Cyrillic and Latin (weights 400–800).
+Latin-ext subsets include letters used in French, German, Spanish and Portuguese.
+
+New files fetched 2026-12-11 from Google Fonts CSS API:
+https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Heebo:wght@400;500;700;800&family=Nunito:wght@400..800&display=swap
+
+fredoka-latin-ext-18a172.woff2
+  https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XyHw.woff2
+
+heebo-latin-ext-dd3af4.woff2
+  https://fonts.gstatic.com/s/heebo/v28/NGS6v5_NC0k9P9H4TbFzsQ.woff2
+
+heebo-latin-ext-dd3af4.woff2
+  https://fonts.gstatic.com/s/heebo/v28/NGS6v5_NC0k9P9H4TbFzsQ.woff2
+
+heebo-latin-ext-dd3af4.woff2
+  https://fonts.gstatic.com/s/heebo/v28/NGS6v5_NC0k9P9H4TbFzsQ.woff2
+
+heebo-latin-ext-dd3af4.woff2
+  https://fonts.gstatic.com/s/heebo/v28/NGS6v5_NC0k9P9H4TbFzsQ.woff2
+
+nunito-cyrillic-63b14e.woff2
+  https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIMeaBXso.woff2
+
+nunito-latin-ext-2c8d79.woff2
+  https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBXso.woff2
+
+nunito-latin-ba3444.woff2
+  https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2
+
+Source projects and licenses:
+https://github.com/google/fonts/tree/main/ofl/fredoka
+https://github.com/google/fonts/tree/main/ofl/heebo
+https://github.com/google/fonts/tree/main/ofl/nunito
+https://github.com/googlefonts/nunito

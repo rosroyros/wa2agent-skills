@@ -23,23 +23,23 @@ KIND_PAL = {"cover": "black", "numbers": "black", "peak": "yellow", "loudest": "
             "voice": "pink", "media": "pink", "essay": "paper", "regret": "green", "moments": "cobalt", "cta": "black"}
 
 POP_CSS = """
-.th-pop{background:var(--g);color:var(--i);font-family:"Archivo Black","Rubik","Heebo",sans-serif;font-weight:900;
+.th-pop{background:var(--g);color:var(--i);font-family:"Archivo Black","Rubik","Heebo","Nunito",sans-serif;font-weight:900;
  display:flex;flex-direction:column;gap:10px;padding:34px 26px 44px}
 .th-pop .prog i{background:color-mix(in srgb,var(--i) 25%,transparent)}.th-pop .prog i.on{background:var(--i)}
 .th-pop>*{position:relative;z-index:2;min-height:0}
-.th-pop .lab{font:800 17px/1.1 "Archivo","Heebo",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.th-pop .lab{font:800 17px/1.1 "Archivo","Heebo","Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .th-pop[lang=he] .lab{letter-spacing:0;font-size:20px}
 .th-pop .lab b{display:inline-block;background:var(--i);color:var(--g);padding:5px 9px 4px;border-radius:4px}
 .th-pop .who{line-height:.95;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}
 .th-pop[lang=he] .who{letter-spacing:-.01em;line-height:1.02}
 .th-pop .fig{font-family:"Anton","Archivo Black",sans-serif;font-weight:400;line-height:.9;letter-spacing:-.01em;margin-top:-4px}
-.th-pop .unit{font:800 22px/1.1 "Archivo","Heebo",sans-serif;margin-top:10px}
-.th-pop .line{font:700 19px/1.3 "Archivo","Heebo",sans-serif;text-wrap:balance}
-.th-pop .note{align-self:flex-start;background:var(--i);color:var(--g);font:800 18px/1.3 "Archivo","Heebo",sans-serif;padding:9px 13px;border-radius:6px}
+.th-pop .unit{font:800 22px/1.1 "Archivo","Heebo","Nunito",sans-serif;margin-top:10px}
+.th-pop .line{font:700 19px/1.3 "Archivo","Heebo","Nunito",sans-serif;text-wrap:balance}
+.th-pop .note{align-self:flex-start;background:var(--i);color:var(--g);font:800 18px/1.3 "Archivo","Heebo","Nunito",sans-serif;padding:9px 13px;border-radius:6px}
 .th-pop .pic{flex:1 1 0;min-height:60px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
 .th-pop .pic>svg{width:100%;height:100%;overflow:visible}
 .th-pop .fill{fill:var(--i)}.th-pop .pz{fill:#1a1a1a}.th-pop .acc{fill:var(--a)}.th-pop .gnd{fill:var(--g)}
-.th-pop .ghostyear{position:absolute;z-index:0;top:70px;inset-inline-start:18px;font:400 190px/1 Anton,sans-serif;opacity:.08}
+.th-pop .ghostyear{position:absolute;z-index:0;top:70px;inset-inline-start:18px;font:400 190px/1 Anton,Fredoka,Nunito,sans-serif;opacity:.08}
 .th-pop .who .em{font-size:.5em;vertical-align:.25em}
 bdi{unicode-bidi:isolate}
 
@@ -72,7 +72,7 @@ bdi{unicode-bidi:isolate}
 @keyframes pscroll{to{transform:translateY(-50%)}}
 
 .th-pop .board{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:9px}
-.th-pop .board .r{position:relative;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font:800 19px/1 "Archivo","Heebo",sans-serif}
+.th-pop .board .r{position:relative;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font:800 19px/1 "Archivo","Heebo","Nunito",sans-serif}
 .th-pop .board .r .bar{position:absolute;inset-block:0;inset-inline-start:0;background:color-mix(in srgb,var(--i) 16%,transparent);border-radius:6px}
 .th-pop .board .r:not(.top) .bar{inset-block:auto 0;height:9px;background:var(--i);opacity:.85}
 .th-pop .board .r:not(.top){padding:0 2px 12px;align-items:flex-end}
@@ -83,14 +83,14 @@ bdi{unicode-bidi:isolate}
 .th-pop .aw .r{flex:1 1 0;max-height:100px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 16px;
  border-inline-start:10px solid var(--c);border-bottom:2px solid color-mix(in srgb,var(--i) 25%,transparent)}
 .th-pop .aw .r bdi{font-size:30px;line-height:1.05}.th-pop .aw .r span{color:var(--i);opacity:.8}
-.th-pop .aw .r span{font:800 16px/1.2 "Archivo","Heebo",sans-serif;opacity:.85}
-.th-pop .send{background:#D9FDD3;color:#111b21;border-radius:16px 16px 16px 3px;padding:14px 16px;font:600 19px/1.35 "Heebo","Archivo",sans-serif;box-shadow:5px 5px 0 var(--i)}
+.th-pop .aw .r span{font:800 16px/1.2 "Archivo","Heebo","Nunito",sans-serif;opacity:.85}
+.th-pop .send{background:#D9FDD3;color:#111b21;border-radius:16px 16px 16px 3px;padding:14px 16px;font:600 19px/1.35 "Heebo","Nunito","Archivo",sans-serif;box-shadow:5px 5px 0 var(--i)}
 .th-pop[dir=rtl] .send{border-radius:16px 16px 3px 16px;box-shadow:-5px 5px 0 var(--i)}
 .th-pop .send .url{display:block;font-weight:800;color:#0b6b52;font-size:30px;margin-top:6px;letter-spacing:-.01em}
 .th-pop .qrrow{display:flex;align-items:center;gap:18px;margin-top:12px}
 .th-pop .qrbox{flex:0 0 128px;height:128px;background:#fff;padding:10px;border-radius:12px;border:4px solid var(--i)}
 .th-pop .qrbox svg{width:100%;height:100%;display:block}
-.th-pop .del{align-self:flex-start;min-width:265px;font-size:20px!important;background:#fff;color:#54656f;border-radius:12px;padding:12px 16px;font:italic 600 18px Heebo,Archivo,sans-serif;white-space:nowrap}
+.th-pop .del{align-self:flex-start;min-width:265px;font-size:20px!important;background:#fff;color:#54656f;border-radius:12px;padding:12px 16px;font:italic 600 18px Heebo,Nunito,Archivo,sans-serif;white-space:nowrap}
 """
 
 
@@ -175,7 +175,7 @@ def _calendar(day, month):
                 '<rect class="gnd" x="18" y="80" width="264" height="222" rx="12"/>'
                 '<circle class="gnd" cx="80" cy="34" r="10"/><circle class="gnd" cx="220" cy="34" r="10"/>'
                 f'<text x="150" y="66" text-anchor="middle" class="acc cm" style="font:900 30px Archivo Black,Rubik,sans-serif">{_e(month)}</text>'
-                f'<text x="150" y="268" text-anchor="middle" class="fill" style="font:400 190px Anton,sans-serif">{_e(day)}</text></g></g>',
+                f'<text x="150" y="268" text-anchor="middle" class="fill" style="font:400 190px Anton,Fredoka,Nunito,sans-serif">{_e(day)}</text></g></g>',
                 "-6 0 312 330")
 
 
@@ -210,7 +210,7 @@ LAUGH = {"en": "HAHAHA", "he": "חחחחחח"}
 
 def _marquee(word):
     row = (" " + word) * 8
-    font = "400 104px/1 Anton,sans-serif" if word.isascii() else "900 120px/1 Rubik,Heebo,sans-serif"
+    font = "400 104px/1 Anton,Fredoka,Nunito,sans-serif" if word.isascii() else "900 120px/1 Rubik,Nunito,Heebo,sans-serif"
     rows = "".join(
         f'<div style="white-space:nowrap;font:{font};opacity:{.95 if k == 0 else .3}" dir="ltr">'
         f'<div class="mq{" rev" if k else ""}" style="display:inline-block">{row}{row}</div></div>' for k in range(2))
@@ -259,11 +259,12 @@ def _deleted(text):
 
 def pop(s, i, n, m):
     rtl = m["rtl"]
-    lang = "he" if rtl else "en"
+    T = m["T"]
+    lang = T["plural_rule"]
     k = s["kind"]
     lab = f'<div class="lab up"><b>{_e(s["label"])}</b></div>'
     if k == "cover":
-        return (f'<div class="ghostyear in">{m["year"]}</div>' + lab + _who(s["figure"], ".05s")
+        return (f'<div class="ghostyear in">{_e(m["year"])}</div>' + lab + _who(s["figure"], ".05s")
                 + _line(s, ".4s") + _bubbles())
     if k == "numbers":
         return (lab + _fig(s["figure"], ".1s") + f'<div class="unit up" style="--d:.4s">{_e(s["unit"])}</div>'
@@ -308,8 +309,8 @@ def pop(s, i, n, m):
         return (lab + _who(s["winner"], px=min(64, _size(s["winner"], NAME_STEPS)))
                 + _fig(s["figure"], ".35s", 96) + f'<div class="xch">{chat}</div>' + _note(s, "2.2s"))
     if k in ("night", "laugh", "voice", "media", "essay", "regret"):
-        pic = {"night": _moon, "laugh": lambda: _marquee(LAUGH[lang]), "voice": _waves,
-               "media": _polaroids, "essay": lambda: _essay(rtl), "regret": lambda: _deleted(DELETED[lang])}[k]()
+        pic = {"night": _moon, "laugh": lambda: _marquee(T["laugh"]), "voice": _waves,
+               "media": _polaroids, "essay": lambda: _essay(rtl), "regret": lambda: _deleted(T["deleted"])}[k]()
         return lab + _who(s["winner"]) + _fig(s["figure"], ".35s", 120) + _line(s, ".5s", s["figure"]) + _note(s, ".7s") + pic
     if k == "moments":
         # Each memory: when, the real message as a WhatsApp bubble (sender on top), one line under it.
@@ -346,38 +347,38 @@ GRAIN = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width=
 # and picture cut out as a sticker (white keyline + drop shadow) on a glowing ground.
 
 STICKER_CSS = """
-.th-pop.v-sticker{font-family:"Fredoka","Heebo",sans-serif;font-weight:700;isolation:isolate;
+.th-pop.v-sticker{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:700;isolation:isolate;
  background:radial-gradient(95% 62% at 88% -4%,var(--b1) 0%,transparent 62%),radial-gradient(80% 52% at -6% 104%,var(--b2) 0%,transparent 66%),var(--g)}
 .th-pop.v-sticker::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("GRAIN");opacity:.2}
 .th-pop.v-sticker .lab{align-self:center;text-transform:none;letter-spacing:0;margin-bottom:10px}
-.th-pop.v-sticker .lab b{background:#fff;color:#1f2c34;font:700 21px/1.1 "Fredoka","Heebo",sans-serif;padding:9px 16px;border-radius:12px;box-shadow:0 2px 3px #0003}
+.th-pop.v-sticker .lab b{background:#fff;color:#1f2c34;font:700 21px/1.1 "Fredoka","Nunito","Heebo",sans-serif;padding:9px 16px;border-radius:12px;box-shadow:0 2px 3px #0003}
 .th-pop.v-sticker[lang=he] .lab b{font-size:23px}
-.th-pop.v-sticker .who{font-family:"Fredoka","Heebo",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1}
-.th-pop.v-sticker .fig{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--a);text-shadow:3.0px 0.0px 0 #fff,2.6px 1.5px 0 #fff,1.5px 2.6px 0 #fff,0.0px 3.0px 0 #fff,-1.5px 2.6px 0 #fff,-2.6px 1.5px 0 #fff,-3.0px 0.0px 0 #fff,-2.6px -1.5px 0 #fff,-1.5px -2.6px 0 #fff,-0.0px -3.0px 0 #fff,1.5px -2.6px 0 #fff,2.6px -1.5px 0 #fff,5.5px 0.0px 0 #fff,5.1px 2.1px 0 #fff,3.9px 3.9px 0 #fff,2.1px 5.1px 0 #fff,0.0px 5.5px 0 #fff,-2.1px 5.1px 0 #fff,-3.9px 3.9px 0 #fff,-5.1px 2.1px 0 #fff,-5.5px 0.0px 0 #fff,-5.1px -2.1px 0 #fff,-3.9px -3.9px 0 #fff,-2.1px -5.1px 0 #fff,-0.0px -5.5px 0 #fff,2.1px -5.1px 0 #fff,3.9px -3.9px 0 #fff,5.1px -2.1px 0 #fff,0 11px 0 rgba(0,0,0,.35);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
+.th-pop.v-sticker .who{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1}
+.th-pop.v-sticker .fig{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:700;color:var(--a);text-shadow:3.0px 0.0px 0 #fff,2.6px 1.5px 0 #fff,1.5px 2.6px 0 #fff,0.0px 3.0px 0 #fff,-1.5px 2.6px 0 #fff,-2.6px 1.5px 0 #fff,-3.0px 0.0px 0 #fff,-2.6px -1.5px 0 #fff,-1.5px -2.6px 0 #fff,-0.0px -3.0px 0 #fff,1.5px -2.6px 0 #fff,2.6px -1.5px 0 #fff,5.5px 0.0px 0 #fff,5.1px 2.1px 0 #fff,3.9px 3.9px 0 #fff,2.1px 5.1px 0 #fff,0.0px 5.5px 0 #fff,-2.1px 5.1px 0 #fff,-3.9px 3.9px 0 #fff,-5.1px 2.1px 0 #fff,-5.5px 0.0px 0 #fff,-5.1px -2.1px 0 #fff,-3.9px -3.9px 0 #fff,-2.1px -5.1px 0 #fff,-0.0px -5.5px 0 #fff,2.1px -5.1px 0 #fff,3.9px -3.9px 0 #fff,5.1px -2.1px 0 #fff,0 11px 0 rgba(0,0,0,.35);align-self:flex-start;transform:rotate(-4deg);margin:6px 0 4px;line-height:.95}
 .th-pop.v-sticker[dir=rtl] .fig{transform:rotate(4deg)}
-.th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Heebo",sans-serif;font-weight:500}
+.th-pop.v-sticker .unit,.th-pop.v-sticker .line{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:500}
 .th-pop.v-sticker .line{font-size:20px;opacity:.92}
-.th-pop .xch{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}.th-pop .xb{max-width:86%;color:#111b21;font:500 19px/1.3 "Fredoka","Heebo",sans-serif;padding:8px 13px 18px;box-shadow:0 2px 2px #0003;position:relative;min-width:120px}.th-pop .xb b{display:block;font:700 14px/1.2 "Fredoka","Heebo",sans-serif;color:#C8326E;margin-bottom:2px}.th-pop .xb i{position:absolute;bottom:4px;inset-inline-end:10px;font:400 12px/1 "Heebo",sans-serif;font-style:normal;color:#667781}.th-pop .xin{background:#fff;align-self:flex-start;border-radius:0 14px 14px 14px}.th-pop .xout{background:#D9FDD3;align-self:flex-end;border-radius:14px 0 14px 14px}.th-pop .xout b{color:#1A7F64}.th-pop[dir=rtl] .xin{border-radius:14px 0 14px 14px}.th-pop[dir=rtl] .xout{border-radius:0 14px 14px 14px}
-.th-pop .mos{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}.th-pop .mo .md{font:600 15px/1 "Fredoka","Heebo",sans-serif;opacity:.8;margin-bottom:6px}.th-pop .mo .mqt{background:#fff;color:#111b21;font:500 19px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 14px 14px 14px;padding:8px 13px 10px;box-shadow:0 2px 2px #0003;margin-inline-start:8px;position:relative}.th-pop[dir=rtl] .mo .mqt{border-radius:14px 0 14px 14px}.th-pop .mo .mqt::before{content:"";position:absolute;top:0;inset-inline-start:-8px;border-top:11px solid #fff;border-inline-start:9px solid transparent}.th-pop .mo .mqt b{display:block;font:700 14px/1.2 "Fredoka","Heebo",sans-serif;color:#C8326E;margin-bottom:2px}.th-pop .mo .ml{font:600 18px/1.25 "Fredoka","Heebo",sans-serif;margin:8px 4px 0}
-.th-pop .podium{flex:1;display:flex;align-items:flex-end;gap:10px;margin:8px 0 14px;min-height:0}.th-pop .podium .pc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}.th-pop .podium .pn{font:600 16px/1.15 "Fredoka","Heebo",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:2px}.th-pop .podium .p1 .pn{font-size:21px;font-weight:700}.th-pop .podium .pv{font:700 19px/1.1 "Fredoka",sans-serif;margin-bottom:6px;opacity:.9}.th-pop .podium .p1 .pv{font-size:24px;color:var(--a);opacity:1}.th-pop .podium .cr{font-size:34px;line-height:1;margin-bottom:2px}.th-pop .podium .pb{width:100%;background:#ffffff2e;border:4px solid #fff;border-bottom:0;border-radius:14px 14px 0 0;font:700 40px/1.4 "Fredoka",sans-serif;color:#fff;transform-origin:50% 100%}.th-pop .podium .p1 .pb{background:var(--a);color:var(--g)}.th-pop.play .podium .pb.grow{transform-box:border-box}
-.th-pop .erow{display:flex;justify-content:center;gap:18px;margin-top:14px}.th-pop .erow .er{display:flex;flex-direction:column;align-items:center;font:600 16px/1 "Fredoka","Heebo",sans-serif;opacity:.9}.th-pop .erow .er b{font-size:44px;line-height:1.1;margin-bottom:4px}
-.th-pop.v-sticker .note{background:#fff;color:#111b21;font:600 23px/1.3 "Fredoka","Heebo",sans-serif;border-radius:0 16px 16px 16px;padding:12px 16px 13px;margin-block:6px 4px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
+.th-pop .xch{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}.th-pop .xb{max-width:86%;color:#111b21;font:500 19px/1.3 "Fredoka","Nunito","Heebo",sans-serif;padding:8px 13px 18px;box-shadow:0 2px 2px #0003;position:relative;min-width:120px}.th-pop .xb b{display:block;font:700 14px/1.2 "Fredoka","Nunito","Heebo",sans-serif;color:#C8326E;margin-bottom:2px}.th-pop .xb i{position:absolute;bottom:4px;inset-inline-end:10px;font:400 12px/1 "Heebo","Nunito",sans-serif;font-style:normal;color:#667781}.th-pop .xin{background:#fff;align-self:flex-start;border-radius:0 14px 14px 14px}.th-pop .xout{background:#D9FDD3;align-self:flex-end;border-radius:14px 0 14px 14px}.th-pop .xout b{color:#1A7F64}.th-pop[dir=rtl] .xin{border-radius:14px 0 14px 14px}.th-pop[dir=rtl] .xout{border-radius:0 14px 14px 14px}
+.th-pop .mos{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}.th-pop .mo .md{font:600 15px/1 "Fredoka","Nunito","Heebo",sans-serif;opacity:.8;margin-bottom:6px}.th-pop .mo .mqt{background:#fff;color:#111b21;font:500 19px/1.3 "Fredoka","Nunito","Heebo",sans-serif;border-radius:0 14px 14px 14px;padding:8px 13px 10px;box-shadow:0 2px 2px #0003;margin-inline-start:8px;position:relative}.th-pop[dir=rtl] .mo .mqt{border-radius:14px 0 14px 14px}.th-pop .mo .mqt::before{content:"";position:absolute;top:0;inset-inline-start:-8px;border-top:11px solid #fff;border-inline-start:9px solid transparent}.th-pop .mo .mqt b{display:block;font:700 14px/1.2 "Fredoka","Nunito","Heebo",sans-serif;color:#C8326E;margin-bottom:2px}.th-pop .mo .ml{font:600 18px/1.25 "Fredoka","Nunito","Heebo",sans-serif;margin:8px 4px 0}
+.th-pop .podium{flex:1;display:flex;align-items:flex-end;gap:10px;margin:8px 0 14px;min-height:0}.th-pop .podium .pc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}.th-pop .podium .pn{font:600 16px/1.15 "Fredoka","Nunito","Heebo",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:2px}.th-pop .podium .p1 .pn{font-size:21px;font-weight:700}.th-pop .podium .pv{font:700 19px/1.1 "Fredoka","Nunito","Heebo",sans-serif;margin-bottom:6px;opacity:.9}.th-pop .podium .p1 .pv{font-size:24px;color:var(--a);opacity:1}.th-pop .podium .cr{font-size:34px;line-height:1;margin-bottom:2px}.th-pop .podium .pb{width:100%;background:#ffffff2e;border:4px solid #fff;border-bottom:0;border-radius:14px 14px 0 0;font:700 40px/1.4 "Fredoka","Nunito","Heebo",sans-serif;color:#fff;transform-origin:50% 100%}.th-pop .podium .p1 .pb{background:var(--a);color:var(--g)}.th-pop.play .podium .pb.grow{transform-box:border-box}
+.th-pop .erow{display:flex;justify-content:center;gap:18px;margin-top:14px}.th-pop .erow .er{display:flex;flex-direction:column;align-items:center;font:600 16px/1 "Fredoka","Nunito","Heebo",sans-serif;opacity:.9}.th-pop .erow .er b{font-size:44px;line-height:1.1;margin-bottom:4px}
+.th-pop.v-sticker .note{background:#fff;color:#111b21;font:600 23px/1.3 "Fredoka","Nunito","Heebo",sans-serif;border-radius:0 16px 16px 16px;padding:12px 16px 13px;margin-block:6px 4px;box-shadow:0 2px 2px #0003;position:relative;margin-inline-start:10px}
 .th-pop.v-sticker .note::before{content:"";position:absolute;top:0;inset-inline-start:-9px;border-top:12px solid #fff;border-inline-start:10px solid transparent}
 .th-pop.v-sticker[dir=rtl] .note{border-radius:14px 0 14px 14px}
 /* outlines drawn as strokes, not an SVG filter: a filter over moving parts re-renders every frame and stutters */
 .th-pop.v-sticker .pic:not(.nokl) svg :is(.acc,.fill,.pz):not(text){stroke:#fff;stroke-width:9px;stroke-linejoin:round;paint-order:stroke}
 .th-pop.v-sticker .del,.th-pop.v-sticker .qrbox{border:5px solid #fff;box-shadow:0 7px 0 rgba(0,0,0,.35)}
 .th-pop.v-sticker .pic{padding:12px}
-.th-pop.v-sticker .board .r{font-family:"Fredoka","Heebo",sans-serif;font-weight:600}
+.th-pop.v-sticker .board .r{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:600}
 .th-pop.v-sticker .board .r.top .bar{background:var(--a)}.th-pop.v-sticker .board .r.top{color:var(--g)}
-.th-pop.v-sticker .aw .r bdi{font-family:"Fredoka","Heebo",sans-serif}
-.th-pop.v-sticker .aw .r span{font-family:"Fredoka","Heebo",sans-serif;font-weight:600}
-.th-pop.v-sticker .send{font-family:"Fredoka","Heebo",sans-serif;font-weight:500;box-shadow:0 3px 3px #0004}
+.th-pop.v-sticker .aw .r bdi{font-family:"Fredoka","Nunito","Heebo",sans-serif}
+.th-pop.v-sticker .aw .r span{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:600}
+.th-pop.v-sticker .send{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:500;box-shadow:0 3px 3px #0004}
 
-.th-pop.v-sticker .ghostyear{font-family:"Fredoka",sans-serif;font-weight:700;opacity:.1;font-size:150px}
+.th-pop.v-sticker .ghostyear{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:700;opacity:.1;font-size:150px}
 .th-pop.v-sticker .pic div[dir]{font-family:"Fredoka","Rubik",sans-serif!important;font-weight:700!important}
 .th-pop.v-sticker svg text.ml{fill:var(--i);opacity:.85}.th-pop.v-sticker svg text.cm{fill:var(--g)}
-.th-pop.v-sticker svg text{font-family:"Fredoka","Heebo",sans-serif!important;font-weight:700!important}
+.th-pop.v-sticker svg text{font-family:"Fredoka","Nunito","Heebo",sans-serif!important;font-weight:700!important}
 """.replace("GRAIN", GRAIN.replace('"', "%22"))
 
 # deep saturated base, white ink, hot sticker colour, two light sources
@@ -408,24 +409,24 @@ CARD_ICON = {"loudest": "📣", "ghost": "👀", "night": "🌙", "laugh": "😂
 AV = ["#25D366", "#FF7A59", "#53BDEB", "#FFB020", "#C8326E", "#0FA3A3", "#E2341D", "#C8F031"]
 
 CARD_CSS = """
-.lp{width:405px;height:720px;position:relative;overflow:hidden;background:radial-gradient(95% 62% at 88% -4%,#0FA36B66 0%,transparent 62%),radial-gradient(80% 52% at -6% 104%,#075E5499 0%,transparent 66%),#04332C;color:#fff;font-family:"Heebo",sans-serif;
+.lp{width:405px;height:720px;position:relative;overflow:hidden;background:radial-gradient(95% 62% at 88% -4%,#0FA36B66 0%,transparent 62%),radial-gradient(80% 52% at -6% 104%,#075E5499 0%,transparent 66%),#04332C;color:#fff;font-family:"Heebo","Nunito",sans-serif;
  display:flex;flex-direction:column;padding:30px 24px 20px}
-.lp .yr{font:700 14px/1 "Heebo",sans-serif;color:#25D366;letter-spacing:.01em}
-.lp .gname{font:800 38px/1.02 "Heebo",sans-serif;letter-spacing:-.02em;margin:10px 0 6px;text-wrap:balance}.lp .gname .em{font-size:.6em}
-.lp .tot{font:400 15px/1.3 "Heebo",sans-serif;color:#ffffffb3;margin-bottom:14px}
+.lp .yr{font:700 14px/1 "Heebo","Nunito",sans-serif;color:#25D366;letter-spacing:.01em}
+.lp .gname{font:800 38px/1.02 "Heebo","Nunito",sans-serif;letter-spacing:-.02em;margin:10px 0 6px;text-wrap:balance}.lp .gname .em{font-size:.6em}
+.lp .tot{font:400 15px/1.3 "Heebo","Nunito",sans-serif;color:#ffffffb3;margin-bottom:14px}
 .lp .ppl{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
 .lp .who{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff1a}
 .lp .who .av{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;background:radial-gradient(circle at 35% 28%,#2E7A66 0%,#175746 60%,#11483A 100%);box-shadow:0 6px 14px #00140f66,inset 0 1px 0 #ffffff2e}.lp .who .av>span{filter:drop-shadow(0 2px 2px #0006)}
 .lp .who .bd{min-width:0;flex:1}
-.lp .who .nm{font:700 19px/1.2 "Heebo",sans-serif;color:#fff}
-.lp .who .aw{font:500 15px/1.35 "Heebo",sans-serif;color:#D9FDD3;margin-top:2px}
+.lp .who .nm{font:700 19px/1.2 "Heebo","Nunito",sans-serif;color:#fff}
+.lp .who .aw{font:500 15px/1.35 "Heebo","Nunito",sans-serif;color:#D9FDD3;margin-top:2px}
 .lp .who .aw span+span::before{content:"•";margin-inline:6px;color:#25D366}
 .lp .cta{background:#D9FDD3;color:#0B1F1A;border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center}
 .lp .cta .qr{flex:0 0 88px;height:88px;background:#fff;border-radius:10px;padding:5px}.lp .cta .qr svg{width:100%;height:100%;display:block}
 .lp .cta .t{min-width:0;display:flex;flex-direction:column;gap:3px}
-.lp .cta .h{font:800 17px/1.2 "Heebo",sans-serif}
-.lp .cta .s{font:400 14px/1.3 "Heebo",sans-serif;color:#0B1F1Acc}
-.lp .cta .url{font:700 15px/1.2 "Heebo",sans-serif;color:#0b6b52;margin-top:4px}
+.lp .cta .h{font:800 17px/1.2 "Heebo","Nunito",sans-serif}
+.lp .cta .s{font:400 14px/1.3 "Heebo","Nunito",sans-serif;color:#0B1F1Acc}
+.lp .cta .url{font:700 15px/1.2 "Heebo","Nunito",sans-serif;color:#0b6b52;margin-top:4px}
 """
 
 

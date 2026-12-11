@@ -1,4 +1,4 @@
-"""Slide copy (English, Hebrew) and the story page for WhatsApp Wrapped. Visuals live in pop.py."""
+"""Slide copy (English, Hebrew, German, Portuguese, French, Russian, Spanish) and the story page for WhatsApp Wrapped. Visuals live in pop.py."""
 
 import datetime as dt
 import html
@@ -16,54 +16,573 @@ def _e(x):
 # Award names are nouns ("Night Shift", "פרס הלילה") so Hebrew needs no
 # he/she form and nobody is called a name. Lines state a fact; jokes come
 # only from the agent's notes.json.
-COPY = {
-    "en": {
-        "cover_label": "{year} Wrapped", "cover_line": "{messages} messages from {people} people.",
-        "numbers_label": "The year in numbers", "numbers_unit": "messages",
-        "numbers_line": "{words} words on {days} different days. Busiest month: {month}.",
-        "peak_label": "Busiest day", "peak_line": "{n} messages in one day.",
-        "loudest_label": "Most Messages", "loudest_line": "{n} messages, {share}% of the whole chat.",
-        "ghost_label": "The Silent Reader", "ghost_line0": "Read along all year. 0 messages.", "ghost_line": "{n} messages all year.",
-        "emoji_label": "Emoji of the Year", "emoji_line": "Sent {n} times.",
-        "night_label": "Night Shift", "night_line": "{n} messages between midnight and 5 am.",
-        "laugh_label": "Made Us Laugh", "laugh_line": "{n} times someone laughed right after their message.",
-        "speed_label": "Fastest Reply", "speed_line": "Usually answers within {t}.",
-        "voice_label": "Voice Notes", "voice_line": "{n} voice notes.",
-        "media_label": "Photo Album", "media_line": "{n} photos, videos and stickers.",
-        "essay_label": "Longest Message", "essay_line": "{n} words in one message.",
-        "regret_label": "Second Thoughts", "regret_line": "{n} messages deleted.",
-        "moments_label": "Moments of the year",
-        "cta_label": "Want one for your group?", "cta_big": "Send this to your AI:",
-        "cta_prompt": "Make a WhatsApp Wrapped for my group:", "card_forward": "Want one for your group?", "card_send": "Forward this image to your AI.", "cta_small": "Works with ChatGPT, Claude, Gemini and other agents.",
-        "sec": "{n} seconds", "min": "{n} minutes", "min1": "a minute", "hour": "{n} hours",
-        "months": "January February March April May June July August September October November December".split(),
-        "m1": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
-        "people": "people", "messages": "messages", "rank": "Rank",
-    },
-    "he": {
-        "cover_label": "הסיכום של {year}", "cover_line": "{messages} הודעות, {people} אנשים.",
-        "numbers_label": "השנה במספרים", "numbers_unit": "הודעות",
-        "numbers_line": "{words} מילים ב-{days} ימים שונים. החודש הכי עמוס: {month}.",
-        "peak_label": "היום הכי עמוס", "peak_line": "{n} הודעות ביום אחד.",
-        "loudest_label": "שיא ההודעות", "loudest_line": "{n} הודעות. {share}% מכל הקבוצה.",
-        "ghost_label": "פרס הקריאה השקטה", "ghost_line0": "0 הודעות כל השנה. אבל הכל נקרא.", "ghost_line": "{n} הודעות כל השנה.",
-        "emoji_label": "האימוג'י של השנה", "emoji_line": "{n} פעמים.",
-        "night_label": "משמרת לילה", "night_line": "{n} הודעות בין חצות לחמש בבוקר.",
-        "laugh_label": "פרס הצחוק", "laugh_line": "{n} פעמים מישהו צחק מיד אחרי ההודעה.",
-        "speed_label": "פרס התגובה המהירה", "speed_line": "תשובה בדרך כלל תוך {t}.",
-        "voice_label": "פרס ההקלטות", "voice_line": "{n} הודעות קוליות.",
-        "media_label": "פרס האלבום", "media_line": "{n} תמונות, סרטונים ומדבקות.",
-        "essay_label": "פרס המגילה", "essay_line": "{n} מילים בהודעה אחת.",
-        "regret_label": "פרס המחשבה השנייה", "regret_line": "{n} הודעות נמחקו.",
-        "moments_label": "רגעים מהשנה",
-        "cta_label": "רוצים כזה לקבוצה שלכם?", "cta_big": "שלחו את זה ל-AI שלכם:",
-        "cta_prompt": "תכין לי WhatsApp Wrapped לקבוצה:", "card_forward": "רוצים כזה לקבוצה שלכם?", "card_send": "שלחו את התמונה הזאת ל-AI שלכם.", "cta_small": "עובד עם ChatGPT, Claude, Gemini וסוכנים אחרים.",
-        "sec": "{n} שניות", "min": "{n} דקות", "min1": "דקה", "hour": "{n} שעות",
-        "months": "ינואר פברואר מרץ אפריל מאי יוני יולי אוגוסט ספטמבר אוקטובר נובמבר דצמבר".split(),
-        "m1": "ינו פבר מרץ אפר מאי יונ יול אוג ספט אוק נוב דצמ".split(),
-        "people": "אנשים", "messages": "הודעות", "rank": "מקום",
-    },
-}
+COPY = {'en': {'cover_label': '{year} Wrapped',
+        'cover_line': '{messages_count} from {people_count}.',
+        'numbers_label': 'The year in numbers',
+        'numbers_unit': 'messages',
+        'numbers_line': '{words_count} on {days_count}. Busiest month: {month}.',
+        'peak_label': 'Busiest day',
+        'peak_line': '{n_count} in one day.',
+        'loudest_label': 'Most Messages',
+        'loudest_line': '{n_count}, {share}% of the whole chat.',
+        'ghost_label': 'The Silent Reader',
+        'ghost_line0': 'Read along all year. 0 messages.',
+        'ghost_line': '{n_count} all year.',
+        'emoji_label': 'Emoji of the Year',
+        'emoji_line': 'Sent {n_count}.',
+        'night_label': 'Night Shift',
+        'night_line': '{n_count} between midnight and 5 am.',
+        'laugh_label': 'Made Us Laugh',
+        'laugh_line': '{n_count} someone laughed right after their message.',
+        'speed_label': 'Fastest Reply',
+        'speed_line': 'Usually answers within {t}.',
+        'voice_label': 'Voice Notes',
+        'voice_line': '{n_count}.',
+        'media_label': 'Photo Album',
+        'media_line': '{n_count}.',
+        'essay_label': 'Longest Message',
+        'essay_line': '{n_count} in one message.',
+        'regret_label': 'Second Thoughts',
+        'regret_line': '{n_count} deleted.',
+        'moments_label': 'Moments of the year',
+        'cta_label': 'Want one for your group?',
+        'cta_big': 'Send this to your AI:',
+        'cta_prompt': 'Make a WhatsApp Wrapped for my group:',
+        'card_forward': 'Want one for your group?',
+        'card_send': 'Forward this image to your AI.',
+        'cta_small': 'Works with ChatGPT, Claude, Gemini and other agents.',
+        'min1': 'a minute',
+        'months': ['January',
+                   'February',
+                   'March',
+                   'April',
+                   'May',
+                   'June',
+                   'July',
+                   'August',
+                   'September',
+                   'October',
+                   'November',
+                   'December'],
+        'm1': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        'people': 'people',
+        'messages': 'messages',
+        'rank': 'Rank',
+        'forms': {'messages': ['{n} message', '{n} messages'],
+                  'people': ['{n} person', '{n} people'],
+                  'words': ['{n} word', '{n} words'],
+                  'days': ['{n} different day', '{n} different days'],
+                  'times': ['{n} time', '{n} times'],
+                  'voice': ['{n} voice note', '{n} voice notes'],
+                  'sec': ['{n} second', '{n} seconds'],
+                  'min': ['{n} minute', '{n} minutes'],
+                  'hour': ['{n} hour', '{n} hours'],
+                  'media': ['{n} photo, video or sticker', '{n} photos, videos and stickers']},
+        'decimal': '.',
+        'group_sep': ',',
+        'plural_rule': 'en',
+        'date_months': ['January',
+                        'February',
+                        'March',
+                        'April',
+                        'May',
+                        'June',
+                        'July',
+                        'August',
+                        'September',
+                        'October',
+                        'November',
+                        'December'],
+        'date_join': ' ',
+        'laugh': 'HAHAHA',
+        'deleted': 'This message was deleted',
+        'unit_forms': ['message', 'messages']},
+ 'he': {'cover_label': 'הסיכום של {year}',
+        'cover_line': '{messages_count}, {people_count}.',
+        'numbers_label': 'השנה במספרים',
+        'numbers_unit': 'הודעות',
+        'numbers_line': '{words_count}. ימי פעילות: {days}. החודש הכי עמוס: {month}.',
+        'peak_label': 'היום הכי עמוס',
+        'peak_line': '{n_count} ביום אחד.',
+        'loudest_label': 'שיא ההודעות',
+        'loudest_line': '{n_count}. {share}% מכל הקבוצה.',
+        'ghost_label': 'פרס הקריאה השקטה',
+        'ghost_line0': '0 הודעות כל השנה. אבל הכול נקרא.',
+        'ghost_line': '{n_count} כל השנה.',
+        'emoji_label': "האימוג'י של השנה",
+        'emoji_line': '{n_count}.',
+        'night_label': 'משמרת לילה',
+        'night_line': '{n_count} בין חצות לחמש בבוקר.',
+        'laugh_label': 'פרס הצחוק',
+        'laugh_line': '{n_count} מישהו צחק מיד אחרי ההודעה.',
+        'speed_label': 'פרס התגובה המהירה',
+        'speed_line': 'תשובה בדרך כלל תוך {t}.',
+        'voice_label': 'פרס ההקלטות',
+        'voice_line': '{n_count}.',
+        'media_label': 'פרס האלבום',
+        'media_line': '{n_count}.',
+        'essay_label': 'פרס המגילה',
+        'essay_line': '{n_count} בהודעה אחת.',
+        'regret_label': 'פרס המחשבה השנייה',
+        'regret_line': 'נמחקו: {n_count}.',
+        'moments_label': 'רגעים מהשנה',
+        'cta_label': 'רוצים כזה לקבוצה שלכם?',
+        'cta_big': 'שלחו את זה ל-AI שלכם:',
+        'cta_prompt': 'תכין לי WhatsApp Wrapped לקבוצה:',
+        'card_forward': 'רוצים כזה לקבוצה שלכם?',
+        'card_send': 'שלחו את התמונה הזאת ל-AI שלכם.',
+        'cta_small': 'עובד עם ChatGPT, Claude, Gemini וסוכנים אחרים.',
+        'min1': 'דקה',
+        'months': ['ינואר',
+                   'פברואר',
+                   'מרץ',
+                   'אפריל',
+                   'מאי',
+                   'יוני',
+                   'יולי',
+                   'אוגוסט',
+                   'ספטמבר',
+                   'אוקטובר',
+                   'נובמבר',
+                   'דצמבר'],
+        'm1': ['ינו', 'פבר', 'מרץ', 'אפר', 'מאי', 'יונ', 'יול', 'אוג', 'ספט', 'אוק', 'נוב', 'דצמ'],
+        'people': 'אנשים',
+        'messages': 'הודעות',
+        'rank': 'מקום',
+        'forms': {'messages': ['הודעה אחת', '{n} הודעות', 'שתי הודעות'],
+                  'people': ['אדם אחד', '{n} אנשים', 'שני אנשים'],
+                  'words': ['מילה אחת', '{n} מילים', 'שתי מילים'],
+                  'days': ['יום אחד', '{n} ימים', 'יומיים'],
+                  'times': ['פעם אחת', '{n} פעמים', 'פעמיים'],
+                  'voice': ['הודעה קולית אחת', '{n} הודעות קוליות', 'שתי הודעות קוליות'],
+                  'sec': ['שנייה אחת', '{n} שניות', 'שתי שניות'],
+                  'min': ['דקה אחת', '{n} דקות', 'שתי דקות'],
+                  'hour': ['שעה אחת', '{n} שעות', 'שעתיים'],
+                  'media': ['פריט מדיה אחד', '{n} תמונות, סרטונים ומדבקות', 'שני פריטי מדיה']},
+        'decimal': '.',
+        'group_sep': ',',
+        'plural_rule': 'he',
+        'date_months': ['ינואר',
+                        'פברואר',
+                        'מרץ',
+                        'אפריל',
+                        'מאי',
+                        'יוני',
+                        'יולי',
+                        'אוגוסט',
+                        'ספטמבר',
+                        'אוקטובר',
+                        'נובמבר',
+                        'דצמבר'],
+        'date_join': ' ',
+        'laugh': 'חחחחחח',
+        'deleted': 'ההודעה הזו נמחקה',
+        'unit_forms': ['הודעה', 'הודעות', 'הודעות']},
+ 'de': {'cover_label': 'Dein {year} im Chat',
+        'cover_line': '{messages_count} von {people_count}.',
+        'numbers_label': 'Das Jahr in Zahlen',
+        'numbers_unit': 'Nachrichten',
+        'numbers_line': '{words_count} an {days_count}. Aktivster Monat: {month}.',
+        'peak_label': 'Der vollste Tag',
+        'peak_line': '{n_count} an einem Tag.',
+        'loudest_label': 'Dauerfeuer',
+        'loudest_line': '{n_count}. {share}% vom ganzen Chat.',
+        'ghost_label': 'Stilles Mitlesen',
+        'ghost_line0': 'Das ganze Jahr dabei. 0 Nachrichten.',
+        'ghost_line': '{n_count} im ganzen Jahr.',
+        'emoji_label': 'Emoji des Jahres',
+        'emoji_line': '{n_count} verschickt.',
+        'night_label': 'Nachtschicht',
+        'night_line': '{n_count} zwischen Mitternacht und 5 Uhr.',
+        'laugh_label': 'Lachflash',
+        'laugh_line': '{n_count} kam direkt danach ein Lachen.',
+        'speed_label': 'Blitzantwort',
+        'speed_line': 'Typische Antwortzeit: {t}.',
+        'voice_label': 'Sprachnachrichten-Abo',
+        'voice_line': '{n_count}.',
+        'media_label': 'Bilderflut',
+        'media_line': '{n_count}.',
+        'essay_label': 'Romanpreis',
+        'essay_line': '{n_count} in einer Nachricht.',
+        'regret_label': 'Rückzieher',
+        'regret_line': 'Gelöscht: {n_count}.',
+        'moments_label': 'Momente des Jahres',
+        'cta_label': 'Auch für eure Gruppe?',
+        'cta_big': 'Schick das deiner KI:',
+        'cta_prompt': 'Erstelle ein WhatsApp Wrapped für meine Gruppe:',
+        'card_forward': 'Auch für eure Gruppe?',
+        'card_send': 'Leite dieses Bild an deine KI weiter.',
+        'cta_small': 'Mit ChatGPT, Claude, Gemini und anderen KI-Assistenten.',
+        'min1': 'eine Minute',
+        'months': ['Januar',
+                   'Februar',
+                   'März',
+                   'April',
+                   'Mai',
+                   'Juni',
+                   'Juli',
+                   'August',
+                   'September',
+                   'Oktober',
+                   'November',
+                   'Dezember'],
+        'm1': ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        'people': 'Personen',
+        'messages': 'Nachrichten',
+        'rank': 'Platz',
+        'laugh': 'HAHAHA',
+        'deleted': 'Diese Nachricht wurde gelöscht',
+        'forms': {'messages': ['{n} Nachricht', '{n} Nachrichten'],
+                  'people': ['{n} Person', '{n} Personen'],
+                  'words': ['{n} Wort', '{n} Wörter'],
+                  'days': ['{n} Tag', '{n} Tagen'],
+                  'times': ['{n} Mal', '{n} Mal'],
+                  'voice': ['{n} Sprachnachricht', '{n} Sprachnachrichten'],
+                  'sec': ['{n} Sekunde', '{n} Sekunden'],
+                  'min': ['{n} Minute', '{n} Minuten'],
+                  'hour': ['{n} Stunde', '{n} Stunden'],
+                  'media': ['{n} Foto, Video oder Sticker', '{n} Fotos, Videos und Sticker']},
+        'decimal': ',',
+        'group_sep': '.',
+        'plural_rule': 'de',
+        'date_months': ['Januar',
+                        'Februar',
+                        'März',
+                        'April',
+                        'Mai',
+                        'Juni',
+                        'Juli',
+                        'August',
+                        'September',
+                        'Oktober',
+                        'November',
+                        'Dezember'],
+        'date_join': ' ',
+        'unit_forms': ['Nachricht', 'Nachrichten']},
+ 'pt': {'cover_label': 'Retrospectiva {year}',
+        'cover_line': '{messages_count} de {people_count}.',
+        'numbers_label': 'O ano em números',
+        'numbers_unit': 'mensagens',
+        'numbers_line': '{words_count} em {days_count}. Mês mais movimentado: {month}.',
+        'peak_label': 'O dia mais agitado',
+        'peak_line': '{n_count} em um só dia.',
+        'loudest_label': 'Sem freio',
+        'loudest_line': '{n_count}. {share}% do grupo inteiro.',
+        'ghost_label': 'Só de olho',
+        'ghost_line0': 'Acompanhou o ano todo. 0 mensagens.',
+        'ghost_line': '{n_count} no ano todo.',
+        'emoji_label': 'Emoji do ano',
+        'emoji_line': 'Enviado {n_count}.',
+        'night_label': 'Plantão da madrugada',
+        'night_line': '{n_count} entre meia-noite e 5 da manhã.',
+        'laugh_label': 'Fábrica de risadas',
+        'laugh_line': '{n_count} alguém riu logo depois da mensagem.',
+        'speed_label': 'Resposta a jato',
+        'speed_line': 'Costuma responder em {t}.',
+        'voice_label': 'Podcast do grupo',
+        'voice_line': '{n_count}.',
+        'media_label': 'Rolo da câmera',
+        'media_line': '{n_count}.',
+        'essay_label': 'Prêmio textão',
+        'essay_line': '{n_count} em uma só mensagem.',
+        'regret_label': 'Bateu o arrependimento',
+        'regret_line': 'Apagou {n_count}.',
+        'moments_label': 'Momentos do ano',
+        'cta_label': 'Quer um pro seu grupo?',
+        'cta_big': 'Mande isto pra sua IA:',
+        'cta_prompt': 'Faça um WhatsApp Wrapped do meu grupo:',
+        'card_forward': 'Quer um pro seu grupo?',
+        'card_send': 'Encaminhe esta imagem pra sua IA.',
+        'cta_small': 'Funciona com ChatGPT, Claude, Gemini e outros agentes.',
+        'min1': 'um minuto',
+        'months': ['janeiro',
+                   'fevereiro',
+                   'março',
+                   'abril',
+                   'maio',
+                   'junho',
+                   'julho',
+                   'agosto',
+                   'setembro',
+                   'outubro',
+                   'novembro',
+                   'dezembro'],
+        'm1': ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+        'people': 'pessoas',
+        'messages': 'mensagens',
+        'rank': 'Lugar',
+        'laugh': 'KKKKKK',
+        'deleted': 'Esta mensagem foi apagada',
+        'forms': {'messages': ['{n} mensagem', '{n} mensagens'],
+                  'people': ['{n} pessoa', '{n} pessoas'],
+                  'words': ['{n} palavra', '{n} palavras'],
+                  'days': ['{n} dia', '{n} dias'],
+                  'times': ['{n} vez', '{n} vezes'],
+                  'voice': ['{n} mensagem de voz', '{n} mensagens de voz'],
+                  'sec': ['{n} segundo', '{n} segundos'],
+                  'min': ['{n} minuto', '{n} minutos'],
+                  'hour': ['{n} hora', '{n} horas'],
+                  'media': ['{n} foto, vídeo ou figurinha', '{n} fotos, vídeos e figurinhas']},
+        'decimal': ',',
+        'group_sep': '.',
+        'plural_rule': 'pt',
+        'date_months': ['janeiro',
+                        'fevereiro',
+                        'março',
+                        'abril',
+                        'maio',
+                        'junho',
+                        'julho',
+                        'agosto',
+                        'setembro',
+                        'outubro',
+                        'novembro',
+                        'dezembro'],
+        'date_join': ' de ',
+        'unit_forms': ['mensagem', 'mensagens']},
+ 'fr': {'cover_label': 'Votre récap {year}',
+        'cover_line': '{messages_count}, {people_count}.',
+        'numbers_label': 'L’année en chiffres',
+        'numbers_unit': 'messages',
+        'numbers_line': '{words_count} sur {days_count}. Mois le plus animé\u202f: {month}.',
+        'peak_label': 'Le jour le plus animé',
+        'peak_line': '{n_count} en une seule journée.',
+        'loudest_label': 'Clavier en feu',
+        'loudest_line': '{n_count}, soit {share}\u202f% du groupe.',
+        'ghost_label': 'En sous-marin',
+        'ghost_line0': 'Toute l’année à lire. 0 message.',
+        'ghost_line': '{n_count} sur toute l’année.',
+        'emoji_label': 'L’emoji de l’année',
+        'emoji_line': 'Envoyé {n_count}.',
+        'night_label': 'Équipe de nuit',
+        'night_line': '{n_count} entre minuit et 5 h du matin.',
+        'laugh_label': 'Fous rires garantis',
+        'laugh_line': '{n_count}, quelqu’un a ri juste après son message.',
+        'speed_label': 'Réponse éclair',
+        'speed_line': 'Répond généralement en {t}.',
+        'voice_label': 'Radio du groupe',
+        'voice_line': '{n_count}.',
+        'media_label': 'Pellicule sans fin',
+        'media_line': '{n_count}.',
+        'essay_label': 'Prix du roman',
+        'essay_line': '{n_count} dans un seul message.',
+        'regret_label': 'Marche arrière',
+        'regret_line': 'Messages supprimés\u202f: {n}.',
+        'moments_label': 'Les moments de l’année',
+        'cta_label': 'Et pour votre groupe\u202f?',
+        'cta_big': 'Envoyez ceci à votre IA\u202f:',
+        'cta_prompt': 'Crée un WhatsApp Wrapped pour mon groupe\u202f:',
+        'card_forward': 'Et pour votre groupe\u202f?',
+        'card_send': 'Transférez cette image à votre IA.',
+        'cta_small': 'Avec ChatGPT, Claude, Gemini et d’autres agents.',
+        'min1': 'une minute',
+        'months': ['janvier',
+                   'février',
+                   'mars',
+                   'avril',
+                   'mai',
+                   'juin',
+                   'juillet',
+                   'août',
+                   'septembre',
+                   'octobre',
+                   'novembre',
+                   'décembre'],
+        'm1': ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+        'people': 'personnes',
+        'messages': 'messages',
+        'rank': 'Place',
+        'laugh': 'HAHAHA',
+        'deleted': 'Ce message a été supprimé',
+        'forms': {'messages': ['{n} message', '{n} messages'],
+                  'people': ['{n} personne', '{n} personnes'],
+                  'words': ['{n} mot', '{n} mots'],
+                  'days': ['{n} jour', '{n} jours'],
+                  'times': ['{n} fois', '{n} fois'],
+                  'voice': ['{n} message vocal', '{n} messages vocaux'],
+                  'sec': ['{n} seconde', '{n} secondes'],
+                  'min': ['{n} minute', '{n} minutes'],
+                  'hour': ['{n} heure', '{n} heures'],
+                  'media': ['{n} photo, vidéo ou sticker', '{n} photos, vidéos et stickers']},
+        'decimal': ',',
+        'group_sep': '\u202f',
+        'plural_rule': 'fr',
+        'date_months': ['janvier',
+                        'février',
+                        'mars',
+                        'avril',
+                        'mai',
+                        'juin',
+                        'juillet',
+                        'août',
+                        'septembre',
+                        'octobre',
+                        'novembre',
+                        'décembre'],
+        'date_join': ' ',
+        'unit_forms': ['message', 'messages']},
+ 'ru': {'cover_label': 'Итоги {year}',
+        'cover_line': '{messages_count}, {people_count}.',
+        'numbers_label': 'Год в цифрах',
+        'numbers_unit': 'Сообщения',
+        'numbers_line': '{words_count}. Дней общения: {days}. Самый активный месяц: {month}.',
+        'peak_label': 'Самый шумный день',
+        'peak_line': '{n_count} за один день.',
+        'loudest_label': 'Пулемёт сообщений',
+        'loudest_line': '{n_count} — {share}% всего чата.',
+        'ghost_label': 'Тихое присутствие',
+        'ghost_line0': 'Весь год читает. 0 сообщений.',
+        'ghost_line': '{n_count} за весь год.',
+        'emoji_label': 'Эмодзи года',
+        'emoji_line': 'Отправлено {n_count}.',
+        'night_label': 'Ночная смена',
+        'night_line': '{n_count} с полуночи до пяти утра.',
+        'laugh_label': 'Генератор смеха',
+        'laugh_line': '{n_count} кто-то засмеялся сразу после сообщения.',
+        'speed_label': 'Молниеносный ответ',
+        'speed_line': 'Обычное время ответа: {t}.',
+        'voice_label': 'Радио чата',
+        'voice_line': '{n_count}.',
+        'media_label': 'Фотопоток',
+        'media_line': '{n_count}.',
+        'essay_label': 'Роман в сообщении',
+        'essay_line': '{n_count} в одном сообщении.',
+        'regret_label': 'Задний ход',
+        'regret_line': 'Удалено: {n_count}.',
+        'moments_label': 'Моменты года',
+        'cta_label': 'Хотите итоги для своего чата?',
+        'cta_big': 'Отправьте это своему ИИ:',
+        'cta_prompt': 'Сделай WhatsApp Wrapped для моей группы:',
+        'card_forward': 'Хотите итоги для своего чата?',
+        'card_send': 'Отправьте эту картинку своему ИИ.',
+        'cta_small': 'Работает с ChatGPT, Claude, Gemini и другими агентами.',
+        'min1': 'минута',
+        'months': ['январь',
+                   'февраль',
+                   'март',
+                   'апрель',
+                   'май',
+                   'июнь',
+                   'июль',
+                   'август',
+                   'сентябрь',
+                   'октябрь',
+                   'ноябрь',
+                   'декабрь'],
+        'm1': ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+        'people': 'Участники',
+        'messages': 'Сообщения',
+        'rank': 'Место',
+        'laugh': 'АХАХАХ',
+        'deleted': 'Это сообщение удалено',
+        'forms': {'messages': ['{n} сообщение', '{n} сообщения', '{n} сообщений'],
+                  'people': ['{n} участник', '{n} участника', '{n} участников'],
+                  'words': ['{n} слово', '{n} слова', '{n} слов'],
+                  'days': ['{n} день', '{n} дня', '{n} дней'],
+                  'times': ['{n} раз', '{n} раза', '{n} раз'],
+                  'voice': ['{n} голосовое сообщение', '{n} голосовых сообщения', '{n} голосовых сообщений'],
+                  'sec': ['{n} секунда', '{n} секунды', '{n} секунд'],
+                  'min': ['{n} минута', '{n} минуты', '{n} минут'],
+                  'hour': ['{n} час', '{n} часа', '{n} часов'],
+                  'media': ['{n} медиафайл', '{n} медиафайла', '{n} медиафайлов']},
+        'decimal': ',',
+        'group_sep': '\xa0',
+        'plural_rule': 'ru',
+        'date_months': ['января',
+                        'февраля',
+                        'марта',
+                        'апреля',
+                        'мая',
+                        'июня',
+                        'июля',
+                        'августа',
+                        'сентября',
+                        'октября',
+                        'ноября',
+                        'декабря'],
+        'date_join': ' ',
+        'unit_forms': ['сообщение', 'сообщения', 'сообщений']},
+ 'es': {'cover_label': 'Tu {year} en el chat',
+        'cover_line': '{messages_count} de {people_count}.',
+        'numbers_label': 'El año en cifras',
+        'numbers_unit': 'mensajes',
+        'numbers_line': '{words_count} en {days_count}. Mes más activo: {month}.',
+        'peak_label': 'El día más movido',
+        'peak_line': '{n_count} en un solo día.',
+        'loudest_label': 'Teclado en llamas',
+        'loudest_line': '{n_count}, el {share}% de todo el grupo.',
+        'ghost_label': 'Modo fantasma',
+        'ghost_line0': 'Todo el año leyendo. 0 mensajes.',
+        'ghost_line': '{n_count} en todo el año.',
+        'emoji_label': 'Emoji del año',
+        'emoji_line': 'Enviado {n_count}.',
+        'night_label': 'Turno de madrugada',
+        'night_line': '{n_count} entre medianoche y las 5 de la mañana.',
+        'laugh_label': 'Risas aseguradas',
+        'laugh_line': '{n_count} alguien se rio justo después del mensaje.',
+        'speed_label': 'Respuesta relámpago',
+        'speed_line': 'Suele responder en {t}.',
+        'voice_label': 'Pódcast del grupo',
+        'voice_line': '{n_count}.',
+        'media_label': 'Carrete infinito',
+        'media_line': '{n_count}.',
+        'essay_label': 'Premio a la novela',
+        'essay_line': '{n_count} en un solo mensaje.',
+        'regret_label': 'Marcha atrás',
+        'regret_line': 'Mensajes eliminados: {n}.',
+        'moments_label': 'Momentos del año',
+        'cta_label': '¿Quieres uno para tu grupo?',
+        'cta_big': 'Envía esto a tu IA:',
+        'cta_prompt': 'Crea un WhatsApp Wrapped para mi grupo:',
+        'card_forward': '¿Quieres uno para tu grupo?',
+        'card_send': 'Reenvía esta imagen a tu IA.',
+        'cta_small': 'Funciona con ChatGPT, Claude, Gemini y otros agentes.',
+        'min1': 'un minuto',
+        'months': ['enero',
+                   'febrero',
+                   'marzo',
+                   'abril',
+                   'mayo',
+                   'junio',
+                   'julio',
+                   'agosto',
+                   'septiembre',
+                   'octubre',
+                   'noviembre',
+                   'diciembre'],
+        'm1': ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+        'people': 'personas',
+        'messages': 'mensajes',
+        'rank': 'Puesto',
+        'laugh': 'JAJAJA',
+        'deleted': 'Se eliminó este mensaje',
+        'forms': {'messages': ['{n} mensaje', '{n} mensajes'],
+                  'people': ['{n} persona', '{n} personas'],
+                  'words': ['{n} palabra', '{n} palabras'],
+                  'days': ['{n} día', '{n} días'],
+                  'times': ['{n} vez', '{n} veces'],
+                  'voice': ['{n} nota de voz', '{n} notas de voz'],
+                  'sec': ['{n} segundo', '{n} segundos'],
+                  'min': ['{n} minuto', '{n} minutos'],
+                  'hour': ['{n} hora', '{n} horas'],
+                  'media': ['{n} foto, vídeo o sticker', '{n} fotos, vídeos y stickers']},
+        'decimal': ',',
+        'group_sep': '.',
+        'plural_rule': 'es',
+        'date_months': ['enero',
+                        'febrero',
+                        'marzo',
+                        'abril',
+                        'mayo',
+                        'junio',
+                        'julio',
+                        'agosto',
+                        'septiembre',
+                        'octubre',
+                        'noviembre',
+                        'diciembre'],
+        'date_join': ' de ',
+        'unit_forms': ['mensaje', 'mensajes']}}
 
 
 # A title needs real evidence: 2 night messages is not a "night shift".
@@ -72,14 +591,48 @@ COPY = {
 
 
 
+def _count(value, T):
+    if T["plural_rule"] == "es" and abs(value) < 10000:
+        return str(value)
+    return f"{value:,}".replace(",", T["group_sep"])
+
+
+def _phrase(key, value, T, shown=None):
+    forms = T["forms"][key]
+    lang = T["plural_rule"]
+    if lang == "ru":
+        if value != int(value) or (shown is not None and T["decimal"] in shown):
+            index = 1
+        elif 11 <= value % 100 <= 14:
+            index = 2
+        else:
+            index = 0 if value % 10 == 1 else 1 if value % 10 in (2, 3, 4) else 2
+    elif lang == "he" and value == 2:
+        index = 2
+    else:
+        index = 0 if value == 1 or (lang == "fr" and value == 0) else 1
+    return forms[index].format(n=_count(value, T) if shown is None else shown)
+
+
+def _unit(value, T):
+    unit_copy = dict(T, forms=dict(T["forms"], messages=T["unit_forms"]))
+    return _phrase("messages", value, unit_copy)
+
+
+def _line_values(value, T, noun="messages"):
+    return dict(n=_count(value, T), n_count=_phrase(noun, value, T))
+
+
 def _secs(s, T):
     if s < 60:
-        return T["sec"].format(n=int(s))
+        return _phrase("sec", int(s), T)
     if s < 90:
         return T["min1"]
     if s < 3600:
-        return T["min"].format(n=round(s / 60))
-    return T["hour"].format(n=f"{s / 3600:.1f}")
+        return _phrase("min", round(s / 60), T)
+    value = round(s / 3600, 1)
+    shown = f"{s / 3600:.1f}".replace(".", T["decimal"])
+    return _phrase("hour", value, T, shown)
 
 
 def _rename(x, names):
@@ -94,15 +647,15 @@ def _rename(x, names):
 def build_slides(stats, notes):
     """Theme-free slide list. Every number comes from stats; jokes from notes."""
     notes = notes or {}
+    lang = notes.get("lang") or stats.get("lang") or "en"
     names = notes.get("names") or {}
     if names:
         stats, notes = _rename(stats, names), _rename(notes, names)
-    lang = notes.get("lang") or stats.get("lang") or "en"
     T = COPY.get(lang, COPY["en"])
     lines = notes.get("award_lines", {}) or {}
     t, a = stats["totals"], stats["awards"]
     P = {p["name"]: p for p in stats["people"]}
-    n = lambda x: f"{x:,}"
+    n = lambda x: _count(x, T)
     S = []
 
     def add(kind, label, winner=None, figure="", unit="", line="", note="", **kw):
@@ -110,48 +663,48 @@ def build_slides(stats, notes):
                       line=line, note=note or "", **kw))
 
     add("cover", T["cover_label"].format(year=stats["year"]), figure=stats["group"],
-        line=T["cover_line"].format(messages=n(t["messages"]), people=t["members_active"]))
+        line=T["cover_line"].format(messages_count=_phrase("messages", t["messages"], T), people_count=_phrase("people", t["members_active"], T)))
     bm = stats["by_month"]
     month = T["months"][bm.index(max(bm))]
-    add("numbers", T["numbers_label"], figure=n(t["messages"]), unit=T["numbers_unit"],
-        line=T["numbers_line"].format(words=n(t["words"]), days=t["days_active"], month=month),
+    add("numbers", T["numbers_label"], figure=n(t["messages"]), unit=_unit(t["messages"], T),
+        line=T["numbers_line"].format(words_count=_phrase("words", t["words"], T), days_count=_phrase("days", t["days_active"], T), days=n(t["days_active"]), month=month),
         bars=list(zip(T["m1"], bm)))
     busy = dt.date.fromisoformat(t["busiest_day"])
-    add("peak", T["peak_label"], figure=f"{busy.day} {T['months'][busy.month - 1]}",
-        line=T["peak_line"].format(n=t["busiest_day_messages"]), note=notes.get("busiest_day_topic"))
+    add("peak", T["peak_label"], figure=f"{busy.day}{T['date_join']}{T['date_months'][busy.month - 1]}",
+        line=T["peak_line"].format(**_line_values(t["busiest_day_messages"], T)), note=notes.get("busiest_day_topic"))
     lp = P[a["loudest"]]
-    add("loudest", T["loudest_label"], a["loudest"], n(lp["messages"]), T["messages"],
-        T["loudest_line"].format(n=n(lp["messages"]), share=lp["share"]), lines.get("loudest"),
+    add("loudest", T["loudest_label"], a["loudest"], n(lp["messages"]), _unit(lp["messages"], T),
+        T["loudest_line"].format(**_line_values(lp["messages"], T), share=str(lp["share"]).replace(".", T["decimal"])), lines.get("loudest"),
         rows=[(p["name"], n(p["messages"])) for p in stats["people"][:5]])
     if a["ghost"]:
         k = 0 if a["ghost_is_silent"] else P[a["ghost"]]["messages"]
-        add("ghost", T["ghost_label"], a["ghost"], str(k), T["messages"],
-            T["ghost_line0"] if k == 0 else T["ghost_line"].format(n=k), lines.get("ghost"))
+        add("ghost", T["ghost_label"], a["ghost"], n(k), _unit(k, T),
+            T["ghost_line0"] if k == 0 else T["ghost_line"].format(**_line_values(k, T)), lines.get("ghost"))
     if stats["group_top_emoji"]:
         e0 = stats["group_top_emoji"][0]
-        add("emoji", T["emoji_label"], None, e0[0], "", T["emoji_line"].format(n=n(e0[1])), lines.get("emoji"),
+        add("emoji", T["emoji_label"], None, e0[0], "", T["emoji_line"].format(**_line_values(e0[1], T, "times")), lines.get("emoji"),
             rows=[(e, n(c)) for e, c in stats["group_top_emoji"][1:5]])
     for key, kind, stat in [("night_owl", "night", "night"), ("comedian", "laugh", "laughs_received")]:
         if a.get(key):
             v = P[a[key]][stat]
-            add(kind, T[f"{kind}_label"], a[key], n(v), "", T[f"{kind}_line"].format(n=n(v)), lines.get(key))
+            add(kind, T[f"{kind}_label"], a[key], n(v), "", T[f"{kind}_line"].format(**_line_values(v, T, "messages" if kind == "night" else "times")), lines.get(key))
     if a["speed_demon"]:
         s = P[a["speed_demon"]]["median_reply_seconds"]
         add("speed", T["speed_label"], a["speed_demon"], _secs(s, T), "", T["speed_line"].format(t=_secs(s, T)),
             lines.get("speed_demon"), exchange=notes.get("speed_exchange"))
     if a["voice_note_villain"] and stats["voice_notes_known"]:
         v = P[a["voice_note_villain"]]["voice"]
-        add("voice", T["voice_label"], a["voice_note_villain"], n(v), "", T["voice_line"].format(n=n(v)),
+        add("voice", T["voice_label"], a["voice_note_villain"], n(v), "", T["voice_line"].format(**_line_values(v, T, "voice")),
             lines.get("voice_note_villain"))
     elif a["media_machine"]:
         v = P[a["media_machine"]]["media"]
-        add("media", T["media_label"], a["media_machine"], n(v), "", T["media_line"].format(n=n(v)), lines.get("media_machine"))
+        add("media", T["media_label"], a["media_machine"], n(v), "", T["media_line"].format(**_line_values(v, T, "media")), lines.get("media_machine"))
     if a["essayist"]:
         v = P[a["essayist"]]["longest"]
-        add("essay", T["essay_label"], a["essayist"], n(v), "", T["essay_line"].format(n=v), lines.get("essayist"))
+        add("essay", T["essay_label"], a["essayist"], n(v), "", T["essay_line"].format(**_line_values(v, T, "words")), lines.get("essayist"))
     if a["regret_award"] and P[a["regret_award"]]["deleted"] >= 3:
         v = P[a["regret_award"]]["deleted"]
-        add("regret", T["regret_label"], a["regret_award"], n(v), "", T["regret_line"].format(n=v), lines.get("regret_award"))
+        add("regret", T["regret_label"], a["regret_award"], n(v), "", T["regret_line"].format(**_line_values(v, T)), lines.get("regret_award"))
     moments = [x for x in (notes.get("moments") or []) if x.get("quote")][:3]
     if moments:
         add("moments", T["moments_label"], rows=moments)
@@ -203,7 +756,7 @@ def qr_svg(fg="#000", bg="#fff"):
             f'<rect x="-2" y="-2" width="{s}" height="{s}" fill="{bg}"/><path d="{QR_PATH}" fill="{fg}"/></svg>')
 
 
-FONTS = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Heebo:wght@400;500;700;800&display=swap"
+FONTS = "wrapped-fonts/fonts.css"
 BASE_CSS = """*{box-sizing:border-box;margin:0}
 .slide{width:405px;height:720px;position:relative;overflow:hidden;border-radius:16px;flex:0 0 auto}
 .slide .prog{position:absolute;z-index:5;top:6px;left:12px;right:12px;display:flex;gap:3px}
@@ -220,7 +773,7 @@ def render_slides(stats, notes=None):
     out = []
     for i, s in enumerate(slides):
         prog = "".join(f'<i class="{"on" if j <= i else ""}"></i>' for j in range(len(slides)))
-        out.append(f'<section class="slide th-pop v-sticker" data-kind="{s["kind"]}" dir="{"rtl" if rtl else "ltr"}" lang="{lang}" '
+        out.append(f'<section class="slide th-pop v-sticker" data-kind="{s["kind"]}" dir="{"rtl" if rtl else "ltr"}" lang="{_e(lang)}" '
                    f'style="{pop.sticker_style(s["kind"])}"><div class="prog">{prog}</div>{pop.pop(s, i, len(slides), meta)}</section>')
     return BASE_CSS + pop.POP_CSS + pop.STICKER_CSS, out
 
@@ -261,16 +814,16 @@ def render_card(stats, notes=None):
     """Who won what, on one 9:16 image (shown with #card)."""
     lang, T, slides = build_slides(stats, notes)
     meta = dict(T=T, group=stats["group"], year=stats["year"], rtl=lang == "he", qr=qr_svg())
-    return (f'<section class="card lp" dir="{"rtl" if lang == "he" else "ltr"}" lang="{lang}">'
+    return (f'<section class="card lp" dir="{"rtl" if lang == "he" else "ltr"}" lang="{_e(lang)}">'
             f'{pop.card(slides, meta)}</section>')
 
 
 def render(stats, notes=None):
     css, secs = render_slides(stats, notes)
     css += pop.CARD_CSS
-    lang = (notes or {}).get("lang") or stats.get("lang", "en")
+    lang = (notes or {}).get("lang") or stats.get("lang") or "en"
     title = _e(f'{stats["group"]} Wrapped {stats["year"]}')
-    return (f'<!doctype html><html lang="{lang}" dir="{"rtl" if lang == "he" else "ltr"}"><head><meta charset="utf-8">'
+    return (f'<!doctype html><html lang="{_e(lang)}" dir="{"rtl" if lang == "he" else "ltr"}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>'
             f'<link rel="stylesheet" href="{FONTS}"><style>{css}{STORY_CSS}</style></head><body>'
             '<div class="story">' + "\n".join(secs) + '</div><div class="cardwrap">' + render_card(stats, notes)
