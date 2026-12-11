@@ -376,7 +376,7 @@ STICKER_CSS = """
 .th-pop.v-sticker .send{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:500;box-shadow:0 3px 3px #0004}
 
 .th-pop.v-sticker .ghostyear{font-family:"Fredoka","Nunito","Heebo",sans-serif;font-weight:700;opacity:.1;font-size:150px}
-.th-pop.v-sticker .pic div[dir]{font-family:"Fredoka","Rubik",sans-serif!important;font-weight:700!important}
+.th-pop.v-sticker .pic div[dir]{font-family:"Fredoka","Nunito","Heebo",sans-serif!important;font-weight:700!important}
 .th-pop.v-sticker svg text.ml{fill:var(--i);opacity:.85}.th-pop.v-sticker svg text.cm{fill:var(--g)}
 .th-pop.v-sticker svg text{font-family:"Fredoka","Nunito","Heebo",sans-serif!important;font-weight:700!important}
 """.replace("GRAIN", GRAIN.replace('"', "%22"))

@@ -673,8 +673,10 @@ def build_slides(stats, notes):
     add("peak", T["peak_label"], figure=f"{busy.day}{T['date_join']}{T['date_months'][busy.month - 1]}",
         line=T["peak_line"].format(**_line_values(t["busiest_day_messages"], T)), note=notes.get("busiest_day_topic"))
     lp = P[a["loudest"]]
+    # JSON round-trips may encode a whole percentage as an integer.
+    share = str(float(lp["share"])).replace(".", T["decimal"])
     add("loudest", T["loudest_label"], a["loudest"], n(lp["messages"]), _unit(lp["messages"], T),
-        T["loudest_line"].format(**_line_values(lp["messages"], T), share=str(lp["share"]).replace(".", T["decimal"])), lines.get("loudest"),
+        T["loudest_line"].format(**_line_values(lp["messages"], T), share=share), lines.get("loudest"),
         rows=[(p["name"], n(p["messages"])) for p in stats["people"][:5]])
     if a["ghost"]:
         k = 0 if a["ghost_is_silent"] else P[a["ghost"]]["messages"]
