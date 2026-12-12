@@ -1,9 +1,10 @@
-# wa2agent: read-only WhatsApp MCP for Claude, Codex and other AI agents
+# wa2agent: hosted, read-only, encrypted WhatsApp MCP for Instinct, Muse, ChatGPT, Claude and other AI agents
 
-[wa2agent](https://wa2agent.link) gives your AI agent read-only access to the
-WhatsApp chats you choose. It is a hosted WhatsApp MCP server: your agent
-connects over MCP (or reads new messages by email), and you do not run
-anything on your own computer.
+[wa2agent](https://wa2agent.link) is a hosted, read-only and encrypted
+WhatsApp MCP server. It gives your AI agent access to the chats you choose;
+stored messages are encrypted with a key only your agent holds. Your agent
+connects over MCP (or reads new messages by email), and you do not run anything
+on your own computer.
 
 This repo holds the agent skill that sets it up.
 
