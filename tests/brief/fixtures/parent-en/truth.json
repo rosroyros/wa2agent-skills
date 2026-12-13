@@ -14,11 +14,12 @@
     {
       "summary": "The school concert on 13 December moved to 19:00 in the town hall.",
       "patterns": [
-        "concert",
+        "\\bconcert\\b",
         "(?<![\\d.,])13(?!\\d|[.,]\\d)",
-        "(?<![\\d.,])19(?!\\d|[.,]\\d):(?<![\\d.,])00(?!\\d|[.,]\\d)|(?<![\\d.,])7(?!\\d|[.,]\\d)\\s*(?:pm|p\\.m\\.)",
-        "town hall",
-        "mov|chang|reschedul"
+        "(?<![\\d.,:])(?:19:00|7(?::00)?\\s*p\\.?m\\b\\.?)(?!\\d|[.,:]\\d)",
+        "\\btown hall\\b",
+        "\\b(?:mov|chang|reschedul|updat)|\\b(?:now (?:at|starts?|begins?)|previously|instead of|rather than|from 18:00 to)\\b",
+        "(?s)\\A(?!.*\\b(?:from|not|instead of|rather than|previously|originally|was|used to be|unchanged|remains?|stays?|still(?: starts?| begins?)?)\\s+(?:at\\s+)?(?:19:00|7(?::00)?\\s*p\\.?m\\b)(?!\\d))"
       ],
       "time": "2026-12-13T07:01:00"
     },

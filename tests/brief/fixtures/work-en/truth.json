@@ -15,11 +15,12 @@
     {
       "summary": "The release review on 13 December moved to 11:00 in Room Pine.",
       "patterns": [
-        "release review",
+        "\\brelease review\\b",
         "(?<![\\d.,])13(?!\\d|[.,]\\d)",
-        "(?<![\\d.,])11(?!\\d|[.,]\\d):(?<![\\d.,])00(?!\\d|[.,]\\d)|(?<![\\d.,])11(?!\\d|[.,]\\d)\\s*(?:am|a\\.m\\.)",
-        "pine",
-        "mov|chang|reschedul"
+        "(?<![\\d.,:])(?:11:00(?!\\s*p\\.?m\\b)|11\\s*a\\.?m\\b\\.?)(?!\\d|[.,:]\\d)",
+        "\\bpine\\b",
+        "\\b(?:mov|chang|reschedul|updat)|\\b(?:now (?:at|starts?|begins?)|previously|instead of|rather than|from 10:00 to)\\b",
+        "(?s)\\A(?!.*\\b(?:from|not|instead of|rather than|previously|originally|was|used to be|unchanged|remains?|stays?|still(?: starts?| begins?)?)\\s+(?:at\\s+)?(?:11:00(?!\\s*p\\.?m\\b)|11\\s*a\\.?m\\b)(?!\\d))"
       ],
       "time": "2026-12-13T07:01:00"
     },

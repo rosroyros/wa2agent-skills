@@ -23,9 +23,10 @@
       "time": "2026-12-13T07:01:00"
     },
     {
-      "summary": "La excursión del 15 de diciembre está cancelada.",
+      "summary": "La excursión al bosque del 15 de diciembre está cancelada.",
       "patterns": [
         "excursi.n",
+        "(?s)\\A(?!.*excursión\\s+al museo)",
         "(?<![\\d.,])15(?!\\d|[.,]\\d)",
         "cancelad|anulad|suspendid"
       ],

@@ -287,6 +287,75 @@ def self_test():
         invoice["summary"] = invoice["summary"].replace("$45", wrong_amount)
         planted(bad, fixture, "does not match", "todos", false_items=1, invalid_citations=0)
 
+    for case_name, event, venue, old_time, new_time, new_time_12h in (
+        ("parent-en", "school concert", "town hall", "18:00", "19:00", "7:00 PM"),
+        ("work-en", "release review", "Room Pine", "10:00", "11:00", "11 a.m."),
+    ):
+        output, fixture = samples[case_name]
+        output = deepcopy(output)
+        changed = next(block["items"][0] for block in output["sections"]
+                       if block["section"] == "events")
+        dated_event = f"the {event} on 13 December"
+        for correct_summary in (
+            f"Update {dated_event} to {new_time} in {venue}. It was previously at {old_time}.",
+            f"Suggest updating {dated_event}. It is now at {new_time} in {venue}, not {old_time}.",
+            f"For {dated_event} in {venue}, the time went from {old_time} to {new_time}.",
+            f"Update: {dated_event} is at {new_time_12h} in {venue}.",
+        ):
+            changed["summary"] = correct_summary
+            _, errors = score(output, *fixture)
+            if errors:
+                raise ValueError(f"self-test rejected a valid {case_name} event change: {errors}")
+        for wrong_summary in (
+            f"Update: {dated_event} is now at {old_time} in {venue}, not {new_time_12h}.",
+            f"{dated_event} moved from {new_time} to {old_time} in {venue}.",
+            f"Update: {dated_event} remains at {new_time} in {venue}.",
+            f"{dated_event} is at {new_time} in {venue}.",
+            f"{dated_event} moved from {old_time} to 12:30 in {venue}.",
+            f"{dated_event} is now at 12:30 in {venue}. It was previously at {new_time}.",
+            f"{dated_event} moved to {new_time} in the main office.",
+        ):
+            changed["summary"] = wrong_summary
+            planted(output, fixture, "does not match", "events", false_items=1, invalid_citations=0)
+
+    output, fixture = samples["parent-he"]
+    output = deepcopy(output)
+    party, excursion = next(block["items"] for block in output["sections"]
+                            if block["section"] == "events")
+    saved_summary = "שינוי: מסיבת הגן ב-13 בדצמבר באולם העירייה תתחיל ב-18:00 ולא ב-17:00. מומלץ לעדכן ביומן."
+    for correct_summary in (
+        saved_summary,
+        "שעת חגיגת הגן היום נדחתה ל-18:00 באולם העירוני.",
+        "מסיבת הגן ב-13.12 באולם העירייה זזה מ-17:00 ל-18:00.",
+        "מסיבת הגן ב-13 בדצמבר באולם העירייה תתחיל עכשיו ב-18:00 (קודם ב-17:00).",
+        "עדכון: מסיבת הגן ב-13 בדצמבר תתחיל ב-18:00 באולם העירייה.",
+    ):
+        party["summary"] = correct_summary
+        _, errors = score(output, *fixture)
+        if errors:
+            raise ValueError(f"self-test rejected a valid Hebrew party change: {errors}")
+    for wrong_summary in (
+        "שינוי: מסיבת הגן ב-13 בדצמבר באולם העירייה תתחיל ב-17:00 ולא ב-18:00.",
+        "מסיבת הגן ב-13 בדצמבר באולם העירייה זזה מ-18:00 ל-17:00.",
+        "במקום 18:00, מסיבת הגן ב-13 בדצמבר תתחיל ב-17:00 באולם העירייה.",
+        saved_summary.replace("אולם העירייה", "בית הספר"),
+        saved_summary.replace("13 בדצמבר", "14 בדצמבר"),
+        "מסיבת הגן ב-13 בדצמבר תתחיל ב-18:00 באולם העירייה.",
+    ):
+        party["summary"] = wrong_summary
+        planted(output, fixture, "does not match", "events", false_items=1, invalid_citations=0)
+    party["summary"] = saved_summary
+
+    bad = deepcopy(output)
+    earlier = fixture[2]["2026-12-12T09:00:00"][0]
+    citation = next(block["items"][0]["citation"] for block in bad["sections"]
+                    if block["section"] == "events")
+    citation.update(time=earlier["time"], quote=earlier["text"])
+    planted(bad, fixture, "wrong citation", "events", recalled=2, false_items=0, invalid_citations=1)
+
+    excursion["summary"] = "הטיול למוזיאון ב-15 בדצמבר בוטל."
+    planted(output, fixture, "does not match", "events", false_items=1, invalid_citations=0)
+
     _, errors = score({"sections": []}, {}, set(), {})
     if errors:
         raise ValueError(f"self-test rejected a valid empty brief: {errors}")
