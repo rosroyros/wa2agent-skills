@@ -1,0 +1,15 @@
+{
+  "export": "WhatsApp Chat with Oak Class.txt",
+  "chat": "Oak Class",
+  "since": "2026-12-12T00:00:00",
+  "until": "2026-12-13T08:00:00",
+  "me": [
+    "Alex Green"
+  ],
+  "events": true,
+  "todos": true,
+  "followups": true,
+  "urgent": "Immediate safety or same-day closure needing action",
+  "timezone": "Europe/London",
+  "brief_time": "08:00"
+}

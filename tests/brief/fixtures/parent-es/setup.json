@@ -1,0 +1,15 @@
+{
+  "export": "WhatsApp Chat with Familias Olivo.txt",
+  "chat": "Familias Olivo",
+  "since": "2026-12-12T00:00:00",
+  "until": "2026-12-13T08:00:00",
+  "me": [
+    "Luz Soto"
+  ],
+  "events": true,
+  "todos": true,
+  "followups": true,
+  "urgent": "Cierre de la escuela hoy o peligro inmediato que requiere actuar",
+  "timezone": "Europe/Madrid",
+  "brief_time": "08:00"
+}

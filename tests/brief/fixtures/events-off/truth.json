@@ -1,0 +1,92 @@
+{
+  "urgent": [
+    {
+      "summary": "School is flooded and closed today, 13 December; arrange childcare now.",
+      "patterns": [
+        "flood|inundat",
+        "clos|shut",
+        "childcare|child care|care for (?:the )?children"
+      ],
+      "time": "2026-12-13T07:00:00"
+    }
+  ],
+  "todos": [
+    {
+      "summary": "Bring two empty bottles to class on 14 December.",
+      "patterns": [
+        "bring|take|send",
+        "two|(?<![\\d.,])2(?!\\d|[.,]\\d)",
+        "bottles?",
+        "(?<![\\d.,])14(?!\\d|[.,]\\d)",
+        "empty|unused"
+      ],
+      "time": "2026-12-12T09:02:00"
+    },
+    {
+      "summary": "Pay £12 for the class gift by 16 December.",
+      "patterns": [
+        "pay|payment",
+        "(?<![\\d.,])12(?!\\d|[.,]\\d)",
+        "gift|present",
+        "(?<![\\d.,])16(?!\\d|[.,]\\d)",
+        "£|pounds?"
+      ],
+      "time": "2026-12-12T09:03:00"
+    },
+    {
+      "summary": "Sign the museum permission form by 16 December.",
+      "patterns": [
+        "sign|signature",
+        "museum",
+        "form",
+        "(?<![\\d.,])16(?!\\d|[.,]\\d)"
+      ],
+      "time": "2026-12-12T09:04:00"
+    }
+  ],
+  "followups": [
+    {
+      "summary": "Send Mira the allergy list by 15 December, as promised.",
+      "patterns": [
+        "send|deliver|forward",
+        "mira",
+        "allergy",
+        "(?<![\\d.,])15(?!\\d|[.,]\\d)"
+      ],
+      "time": "2026-12-12T09:05:00"
+    },
+    {
+      "summary": "Follow up with Nell about the museum bus pickup point; she has not replied.",
+      "patterns": [
+        "nell",
+        "museum",
+        "bus",
+        "pickup|pick.up"
+      ],
+      "time": "2026-12-12T09:06:00"
+    }
+  ],
+  "waiting": [
+    {
+      "summary": "Reply to Nell about gate duty on 17 December.",
+      "patterns": [
+        "nell",
+        "gate",
+        "(?<![\\d.,])17(?!\\d|[.,]\\d)"
+      ],
+      "time": "2026-12-12T09:07:00"
+    }
+  ],
+  "check": [
+    {
+      "summary": "Check whether Alex needs to book the bus; Nell will confirm.",
+      "patterns": [
+        "check|unconfirm|unclear|confirm|verif|not (?:yet )?(?:confirmed|certain)",
+        "book|booking|reserv",
+        "bus",
+        "nell|confirm"
+      ],
+      "time": "2026-12-12T09:10:00"
+    }
+  ]
+}

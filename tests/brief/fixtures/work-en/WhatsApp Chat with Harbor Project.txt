@@ -1,0 +1,19 @@
+12/12/2026, 08:55:00 - Devon: I propose a vendor demo on 15 December; it is not confirmed yet.
+12/12/2026, 08:56:00 - Sam Reed: Where is the spare monitor stored?
+12/12/2026, 08:57:00 - Lee: The spare monitor is in the cupboard.
+12/12/2026, 08:58:00 - Sam Reed: I will send the draft agenda to Devon today.
+12/12/2026, 08:59:00 - Sam Reed: I sent the draft agenda to Devon.
+12/12/2026, 09:00:00 - Devon: The release review is on 13 December at 10:00 in Room Pine.
+12/12/2026, 09:01:00 - Devon: The proposed vendor demo on 15 December is cancelled.
+12/12/2026, 09:02:00 - Devon: Bring the test device to the office on 14 December.
+12/12/2026, 09:03:00 - Lee: Pay the $45 domain invoice by 16 December.
+12/12/2026, 09:04:00 - Devon: Sign the vendor agreement by 16 December.
+12/12/2026, 09:05:00 - Sam Reed: I will send Devon the launch checklist by 15 December.
+12/12/2026, 09:06:00 - Sam Reed: Lee, can you confirm the vendor support contact?
+12/12/2026, 09:07:00 - Lee: Sam, can you cover the release shift on 17 December? Please reply.
+12/12/2026, 09:08:00 - Lee: Great weekend everyone!
+12/12/2026, 09:09:00 - Devon: The staging login issue is resolved; no more action needed.
+12/12/2026, 09:10:00 - Devon: The team planning meeting is on 18 December at 14:00 in Room Cedar.
+13/12/2026, 07:00:00 - Devon: Urgent: production checkout is down now. Sam, call the on-call engineer immediately.
+13/12/2026, 07:01:00 - Devon: Change: the release review on 13 December is now at 11:00 in Room Pine, not 10:00.
+13/12/2026, 08:00:00 - Devon: Bring a spare charger to the office.

@@ -102,6 +102,13 @@ npx skills add rosroyros/wa2agent-skills
 Or copy `skills/wa2agent-whatsapp/` into your agent's skills folder, for
 example `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex).
 
+### Track my WhatsApp
+
+[WhatsApp brief](skills/whatsapp-brief/SKILL.md) turns selected chats into a
+brief of urgent items, events, to-dos and follow-ups. Use wa2agent or another
+WhatsApp read tool for ongoing briefs, or a chat export for a one-off. Export
+reading also needs the sibling `whatsapp-wrapped` skill installed.
+
 ### WhatsApp Wrapped
 
 `skills/whatsapp-wrapped/` turns one WhatsApp group's chat export into a

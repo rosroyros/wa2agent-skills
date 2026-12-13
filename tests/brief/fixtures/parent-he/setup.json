@@ -1,0 +1,15 @@
+{
+  "export": "WhatsApp Chat with הורי שקד.txt",
+  "chat": "הורי שקד",
+  "since": "2026-12-12T00:00:00",
+  "until": "2026-12-13T08:00:00",
+  "me": [
+    "עדי לוי"
+  ],
+  "events": true,
+  "todos": true,
+  "followups": true,
+  "urgent": "סגירת הגן היום או סכנה מיידית שמחייבת פעולה",
+  "timezone": "Asia/Jerusalem",
+  "brief_time": "08:00"
+}

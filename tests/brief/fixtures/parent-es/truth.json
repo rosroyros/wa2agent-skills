@@ -1,0 +1,103 @@
+{
+  "urgent": [
+    {
+      "summary": "La escuela está inundada y cerrada hoy, 13 de diciembre; buscar cuidado infantil ahora.",
+      "patterns": [
+        "inundad|inundaci.n",
+        "cerrad|cierre",
+        "cuidado infantil"
+      ],
+      "time": "2026-12-13T07:00:00"
+    }
+  ],
+  "events": [
+    {
+      "summary": "La fiesta escolar del 13 de diciembre se cambió a las 18:00 en el salón municipal.",
+      "patterns": [
+        "fiesta",
+        "(?<![\\d.,])13(?!\\d|[.,]\\d)",
+        "(?<![\\d.,])18(?!\\d|[.,]\\d):(?<![\\d.,])00(?!\\d|[.,]\\d)",
+        "sal[oó]n municipal",
+        "cambi|nuev|antes"
+      ],
+      "time": "2026-12-13T07:01:00"
+    },
+    {
+      "summary": "La excursión del 15 de diciembre está cancelada.",
+      "patterns": [
+        "excursi.n",
+        "(?<![\\d.,])15(?!\\d|[.,]\\d)",
+        "cancelad|anulad|suspendid"
+      ],
+      "time": "2026-12-12T09:01:00"
+    }
+  ],
+  "todos": [
+    {
+      "summary": "Llevar dos botellas vacías a clase el 14 de diciembre.",
+      "patterns": [
+        "llevar|traer",
+        "dos|(?<![\\d.,])2(?!\\d|[.,]\\d)",
+        "botellas",
+        "(?<![\\d.,])14(?!\\d|[.,]\\d)",
+        "vac[ií]as?"
+      ],
+      "time": "2026-12-12T09:02:00"
+    },
+    {
+      "summary": "Pagar 12 euros para el regalo del equipo antes del 16 de diciembre.",
+      "patterns": [
+        "pagar|pago",
+        "(?<![\\d.,])12(?!\\d|[.,]\\d)",
+        "regalo",
+        "(?<![\\d.,])16(?!\\d|[.,]\\d)",
+        "euros?|€"
+      ],
+      "time": "2026-12-12T09:03:00"
+    },
+    {
+      "summary": "Firmar la autorización del museo antes del 16 de diciembre.",
+      "patterns": [
+        "firmar|firma",
+        "autorizaci.n",
+        "museo",
+        "(?<![\\d.,])16(?!\\d|[.,]\\d)"
+      ],
+      "time": "2026-12-12T09:04:00"
+    }
+  ],
+  "followups": [
+    {
+      "summary": "Enviar a Celia la lista de alergias antes del 15 de diciembre, como se prometió.",
+      "patterns": [
+        "enviar",
+        "celia",
+        "alergias",
+        "(?<![\\d.,])15(?!\\d|[.,]\\d)"
+      ],
+      "time": "2026-12-12T09:05:00"
+    },
+    {
+      "summary": "Preguntar de nuevo a Inés por el punto de recogida del autobús al museo; aún no contestó.",
+      "patterns": [
+        "in.s",
+        "recogida",
+        "autob.s",
+        "museo"
+      ],
+      "time": "2026-12-12T09:06:00"
+    }
+  ],
+  "waiting": [
+    {
+      "summary": "Responder a Inés sobre el turno de puerta del 17 de diciembre.",
+      "patterns": [
+        "in.s",
+        "turno",
+        "puerta",
+        "(?<![\\d.,])17(?!\\d|[.,]\\d)"
+      ],
+      "time": "2026-12-12T09:07:00"
+    }
+  ]
+}

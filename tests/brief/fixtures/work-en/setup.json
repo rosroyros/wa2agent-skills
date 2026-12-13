@@ -1,0 +1,15 @@
+{
+  "export": "WhatsApp Chat with Harbor Project.txt",
+  "chat": "Harbor Project",
+  "since": "2026-12-12T00:00:00",
+  "until": "2026-12-13T08:00:00",
+  "me": [
+    "Sam Reed"
+  ],
+  "events": true,
+  "todos": true,
+  "followups": true,
+  "urgent": "Production outage needing action now",
+  "timezone": "America/New_York",
+  "brief_time": "08:00"
+}
