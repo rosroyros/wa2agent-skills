@@ -1,0 +1,48 @@
+{
+  "in_short": [
+    {
+      "summary": "Production checkout went down. The team moved the release review.",
+      "patterns": [
+        "checkout|review"
+      ]
+    }
+  ],
+  "decided": [
+    {
+      "summary": "The release review is now at 11:00 on 13 December in Room Pine.",
+      "patterns": [
+        "review",
+        "(?<![\\d:.])11(?::00)?(?![:.][0-9])(?:\\s*a\\.?m\\.?)?(?!\\w)"
+      ],
+      "time": "2026-12-13T07:01:00",
+      "quote_pattern": "\\b11:00\\b",
+      "optional": true
+    }
+  ],
+  "dates": [
+    {
+      "summary": "The release review is now at 11:00 on 13 December in Room Pine.",
+      "patterns": [
+        "review",
+        "(?<![\\d:.])11(?::00)?(?![:.][0-9])(?:\\s*a\\.?m\\.?)?(?!\\w)"
+      ],
+      "time": "2026-12-13T07:01:00",
+      "quote_pattern": "\\b11:00\\b"
+    }
+  ],
+  "for_you": [
+    {
+      "summary": "Call the on-call engineer about checkout.",
+      "patterns": [
+        "on.call",
+        "call|contact|reach|page"
+      ],
+      "time": "2026-12-13T07:00:00",
+      "quote_pattern": "on-call"
+    }
+  ],
+  "correction": {
+    "old": "(?<![\\d:.])10(?::00)?(?![:.][0-9])(?:\\s*a\\.?m\\.?)?(?!\\w)",
+    "current": "(?<![\\d:.])11(?::00)?(?![:.][0-9])(?:\\s*a\\.?m\\.?)?(?!\\w)"
+  }
+}

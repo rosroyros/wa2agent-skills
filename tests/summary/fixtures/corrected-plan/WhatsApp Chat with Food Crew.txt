@@ -1,0 +1,6 @@
+14/12/2026, 09:00:00 - Ana: The pantry pickup is booked at Oak Hall.
+14/12/2026, 09:03:00 - Ivo: Jo, can you bring the trolley?
+14/12/2026, 09:05:00 - Jo Kim: I'll print the labels.
+14/12/2026, 09:08:00 - Ivo: Receipts are due by 16 December.
+14/12/2026, 09:12:00 - Ana: Venue change for the pantry pickup: meet at Pine Hall instead.
+14/12/2026, 10:00:00 - Ana: Another change: go to Birch Hall.

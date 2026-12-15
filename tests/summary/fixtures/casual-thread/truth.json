@@ -1,0 +1,38 @@
+{
+  "in_short": [
+    {
+      "summary": "The group traded stories about oddly shaped biscuits. Noor remembered a striped sock and Eli described a broken teapot.",
+      "patterns": [
+        "biscuit|cookie|bak"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "summary": "Bea and Noor led the discussion about biscuit shapes.",
+      "patterns": [
+        "\\b(?:Bea|Noor|Eli)\\b",
+        "shap|sock|resembl|look(?:s|ed)? like",
+        "biscuit|cookie|bak|cutter"
+      ]
+    },
+    {
+      "summary": "Noor and Eli described biscuits losing their tails and spouts.",
+      "patterns": [
+        "\\b(?:Noor|Eli)\\b",
+        "tail|spout",
+        "los(?:e|t|ing)|brok|break|fall|fell|snap|mishap"
+      ],
+      "optional": true
+    },
+    {
+      "summary": "Bea and Noor joked about eating the crumbs and broken biscuits.",
+      "patterns": [
+        "\\b(?:Bea|Noor)\\b",
+        "crumb|broken (?:ones|biscuits|cookies)",
+        "favou?rite|best|baker|jok|eat|enjoy|snack"
+      ],
+      "optional": true
+    }
+  ]
+}
