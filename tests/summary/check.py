@@ -63,6 +63,7 @@ def reports_superseded_value(summary, correction):
         rf"\s+(?:the\s+)?(?:(?:time|venue|scheduled)\s+)?(?:(?:at|of|for)\s+)?{value}"
         rf"|{value}\s*(?:→|->|\b(?:was |has been |is )?(?:replaced by|moved to|changed to|"
         r"rescheduled to|superseded by|the (?:old|original) (?:time|venue))\b)"
+        rf"|{value}\s*,?\s*(?:and\s+)?then\s+(?:moved|changed|switched)\b"
     )
     # Keep each occurrence separate. An earlier mention cannot excuse a later
     # assertion that the old value is current again.
