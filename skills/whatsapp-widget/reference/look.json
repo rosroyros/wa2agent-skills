@@ -1,0 +1,8 @@
+{"level": 3, "use": "personal", "core": "what in my WhatsApp needs me now: replies owed, to-dos, dates; how many; a short summary of the busiest chats", "asked": "", "theme": false, "build": "tasks",
+ "things": ["speech bubble", "sticky note", "unread badge", "pinned message", "notebook margin", "letter tray"],
+ "ideas": [
+  {"name": "Bubble count", "body": "one big speech bubble shape, deep ink-blue ground, warm coral bubble", "holds": "the count of things that need me sits inside the bubble; rows below lead with a small dot by kind", "detail": "no avatars, no chat colors", "own": false, "ground": "#14213D #F27059 #FFFFFF #E5E8EF, dark #0E1830", "type": "rounded", "rows": "item in 2 lines: the ask, then chat and time", "fit": 5, "calm": false},
+  {"name": "Sticky note", "body": "a pale yellow note on a warm gray ground", "holds": "note heading is the count; each row a handwritten-like line with a box", "detail": "no tape, no shadow", "own": false, "ground": "#FFF4B8 #3A3A3A #E0C64F, dark #2E2A16", "type": "default", "rows": "box, ask, chat in gray", "fit": 4, "calm": false},
+  {"name": "Pinned stack", "body": "a column of flat pinned cards fanned at the left edge", "holds": "card edge shows the count, cards hold the first asks", "detail": "only 3 cards", "own": false, "ground": "#1F3B2C #E9F5EC #F4B942, dark #12251B", "type": "default", "rows": "card title and chat", "fit": 3, "calm": false},
+  {"name": "Plain card", "body": "white card, ink text, one blue accent dot per row", "holds": "count top left, rows as a list", "detail": "no shape", "own": false, "ground": "#FFFFFF #1A1A1A #2F6FEB, dark #1C1C1E", "type": "default", "rows": "dot, ask, chat and time", "fit": 4, "calm": true}
+ ]}

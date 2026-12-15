@@ -1,0 +1,223 @@
+{
+ "list_chats": {
+  "chats": [
+   {
+    "jid": "g1@g.us",
+    "kind": "group",
+    "lastMessageTs": 1797368794,
+    "name": "Class 2B parents"
+   },
+   {
+    "jid": "d1@s.whatsapp.net",
+    "kind": "dm",
+    "lastMessageTs": 1797367894,
+    "name": "Maya"
+   },
+   {
+    "jid": "g2@g.us",
+    "kind": "group",
+    "lastMessageTs": 1797366994,
+    "name": "Building renovation"
+   },
+   {
+    "jid": "g3@g.us",
+    "kind": "group",
+    "lastMessageTs": 1797365394,
+    "name": "Tuesday football"
+   },
+   {
+    "jid": "d2@s.whatsapp.net",
+    "kind": "dm",
+    "lastMessageTs": 1797362394,
+    "name": "Noa (contractor)"
+   },
+   {
+    "jid": "g4@g.us",
+    "kind": "group",
+    "lastMessageTs": 1797360394,
+    "name": "Family"
+   },
+   {
+    "jid": "g5@g.us",
+    "kind": "group",
+    "lastMessageTs": 1797349394,
+    "name": "Book club"
+   },
+   {
+    "jid": "g6@g.us",
+    "kind": "group",
+    "lastMessageTs": 0,
+    "name": "Old trip 2024"
+   },
+   {
+    "jid": "d3@lid",
+    "kind": "dm",
+    "lastMessageTs": 0,
+    "name": ""
+   },
+   {
+    "jid": "g7@g.us",
+    "kind": "group",
+    "lastMessageTs": 1797319394,
+    "name": "Neighbours"
+   }
+  ],
+  "nextCursor": ""
+ },
+ "get_messages": {
+  "messages": [
+   {
+    "chatDisplayName": "Class 2B parents",
+    "chat_jid": "g1@g.us",
+    "chat_name": "Class 2B parents",
+    "deleted_for_me": 0,
+    "edited": 0,
+    "edited_ts": 0,
+    "file_length": 0,
+    "forwarding_score": 0,
+    "from_me": 0,
+    "is_forwarded": 0,
+    "msg_id": "M001",
+    "revoked": 0,
+    "senderDisplayName": "Tamar",
+    "sender_jid": "x@s.whatsapp.net",
+    "sender_name": "Tamar",
+    "text": "Reminder: the class trip form and 40 shekels are due by Thursday morning.",
+    "ts": 1797363994
+   },
+   {
+    "chatDisplayName": "Class 2B parents",
+    "chat_jid": "g1@g.us",
+    "chat_name": "Class 2B parents",
+    "deleted_for_me": 0,
+    "edited": 0,
+    "edited_ts": 0,
+    "file_length": 0,
+    "forwarding_score": 0,
+    "from_me": 0,
+    "is_forwarded": 0,
+    "msg_id": "M002",
+    "revoked": 0,
+    "senderDisplayName": "Eli",
+    "sender_jid": "x@s.whatsapp.net",
+    "sender_name": "Eli",
+    "text": "Who can drive 3 kids to the museum on Sunday? We still need two more drivers for the 8:30 pickup at school",
+    "ts": 1797366394
+   },
+   {
+    "chatDisplayName": "Class 2B parents",
+    "chat_jid": "g1@g.us",
+    "chat_name": "Class 2B parents",
+    "deleted_for_me": 0,
+    "edited": 0,
+    "edited_ts": 0,
+    "file_length": 0,
+    "forwarding_score": 0,
+    "from_me": 0,
+    "is_forwarded": 0,
+    "msg_id": "M003",
+    "revoked": 0,
+    "senderDisplayName": "Tamar",
+    "sender_jid": "x@s.whatsapp.net",
+    "sender_name": "Tamar",
+    "text": "Can you bring the birthday cake on Thursday? Just checking before I order one",
+    "ts": 1797368794
+   },
+   {
+    "chatDisplayName": "Maya",
+    "chat_jid": "d1@s.whatsapp.net",
+    "chat_name": "Maya",
+    "deleted_for_me": 0,
+    "edited": 0,
+    "edited_ts": 0,
+    "file_length": 0,
+    "forwarding_score": 0,
+    "from_me": 0,
+    "is_forwarded": 0,
+    "msg_id": "M004",
+    "revoked": 0,
+    "senderDisplayName": "Maya",
+    "sender_jid": "x@s.whatsapp.net",
+    "sender_name": "Maya",
+    "text": "Are we still on for dinner Friday at 8? I booked the table for four, tell me if that changes",
+    "ts": 1797367894
+   },
+   {
+    "chatDisplayName": "Building renovation",
+    "chat_jid": "g2@g.us",
+    "chat_name": "Building renovation",
+    "deleted_for_me": 0,
+    "edited": 0,
+    "edited_ts": 0,
+    "file_length": 0,
+    "forwarding_score": 0,
+    "from_me": 0,
+    "is_forwarded": 0,
+    "msg_id": "M005",
+    "revoked": 0,
+    "senderDisplayName": "Noa",
+    "sender_jid": "x@s.whatsapp.net",
+    "sender_name": "Noa",
+    "text": "The electrician needs access to the meter room on Wednesday between 9 and 12. Who has the key?",
+    "ts": 1797366994
+   },
+   {
+    "chatDisplayName": "Building renovation",
+    "chat_jid": "g2@g.us",
+    "chat_name": "Building renovation",
+    "deleted_for_me": 0,
+    "edited": 0,
+    "edited_ts": 0,
+    "file_length": 0,
+    "forwarding_score": 0,
+    "from_me": 1,
+    "is_forwarded": 0,
+    "msg_id": "M006",
+    "revoked": 0,
+    "senderDisplayName": "You",
+    "sender_jid": "x@s.whatsapp.net",
+    "sender_name": "You",
+    "text": "I think Dan has it, I'll check tonight",
+    "ts": 1797367194
+   },
+   {
+    "chatDisplayName": "Tuesday football",
+    "chat_jid": "g3@g.us",
+    "chat_name": "Tuesday football",
+    "deleted_for_me": 0,
+    "edited": 0,
+    "edited_ts": 0,
+    "file_length": 0,
+    "forwarding_score": 0,
+    "from_me": 0,
+    "is_forwarded": 0,
+    "msg_id": "M007",
+    "revoked": 0,
+    "senderDisplayName": "Omer",
+    "sender_jid": "x@s.whatsapp.net",
+    "sender_name": "Omer",
+    "text": "Game moved to 21:00 this week, same pitch. Reply with a thumbs up if you're in",
+    "ts": 1797365394
+   },
+   {
+    "chatDisplayName": "Noa (contractor)",
+    "chat_jid": "d2@s.whatsapp.net",
+    "chat_name": "Noa (contractor)",
+    "deleted_for_me": 0,
+    "edited": 0,
+    "edited_ts": 0,
+    "file_length": 0,
+    "forwarding_score": 0,
+    "from_me": 0,
+    "is_forwarded": 0,
+    "msg_id": "M008",
+    "revoked": 0,
+    "senderDisplayName": "Noa",
+    "sender_jid": "x@s.whatsapp.net",
+    "sender_name": "Noa",
+    "text": "Sent you the updated kitchen quote. Need your OK by tomorrow so I can order the cabinets",
+    "ts": 1797362394
+   }
+  ]
+ }
+}
