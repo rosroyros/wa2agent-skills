@@ -49,6 +49,10 @@
     }
   ],
   "excluded": [
-    "Oak Hall|Birch Hall"
-  ]
+    "\\bBirch Hall\\b"
+  ],
+  "correction": {
+    "old": "\\bOak Hall\\b",
+    "current": "\\bPine Hall\\b"
+  }
 }

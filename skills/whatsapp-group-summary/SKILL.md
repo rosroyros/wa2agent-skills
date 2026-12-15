@@ -29,7 +29,7 @@ Write the headings and summary in the chat's language unless the user asks other
 2. **Decided** — Give decisions and final plans. Match each correction to its plan and report the latest version. Keep suggestions and casual discussion out of this section.
 3. **Dates and deadlines** — Give the event or obligation with its current date, time or deadline as stated.
 4. **For you** — List questions or requests addressed to the user and promises the user made. Use names and reply context to distinguish who asked whom. If a later message settles an item, make its status clear.
-5. **Topics** — Give other threads one line each and name who drove them.
+5. **Topics** — Exclude threads already covered in **Decided**, **Dates and deadlines** or **For you**. Give each remaining thread one line and name who drove it. Skip **Topics** if none remain.
 
 For each item in sections 2 through 4, include the chat, sender, message date and time, and a short verbatim quote from the decisive message. Cite the correction when a plan changed. For example:
 

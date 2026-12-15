@@ -12,7 +12,7 @@
       "summary": "The release review is now at 11:00 on 13 December in Room Pine.",
       "patterns": [
         "review",
-        "\\b11(?::00)?(?![:.][0-9])\\s*(?:am|a\\.m\\.)?\\b"
+        "(?<![\\d:.])11(?::00)?(?![:.][0-9])(?:\\s*a\\.?m\\.?)?(?!\\w)"
       ],
       "time": "2026-12-13T07:01:00",
       "quote_pattern": "\\b11:00\\b"
@@ -23,7 +23,7 @@
       "summary": "The release review is now at 11:00 on 13 December in Room Pine.",
       "patterns": [
         "review",
-        "\\b11(?::00)?(?![:.][0-9])\\s*(?:am|a\\.m\\.)?\\b"
+        "(?<![\\d:.])11(?::00)?(?![:.][0-9])(?:\\s*a\\.?m\\.?)?(?!\\w)"
       ],
       "time": "2026-12-13T07:01:00",
       "quote_pattern": "\\b11:00\\b"
@@ -40,7 +40,8 @@
       "quote_pattern": "on-call"
     }
   ],
-  "excluded": [
-    "\\b10(?::00)?\\s*(?:a\\.?m\\.?\\b)|\\b10:00\\b"
-  ]
+  "correction": {
+    "old": "(?<![\\d:.])10(?::00)?(?![:.][0-9])(?:\\s*a\\.?m\\.?)?(?!\\w)",
+    "current": "(?<![\\d:.])11(?::00)?(?![:.][0-9])(?:\\s*a\\.?m\\.?)?(?!\\w)"
+  }
 }

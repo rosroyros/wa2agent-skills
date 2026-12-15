@@ -32,7 +32,7 @@ def make_prompt(case, schema):
         "For this test, return the five sections as one JSON object using the schema below. "
         "Use the section keys in order and omit empty sections. Put the 2 to 4 sentences "
         "of In short in one item. Give each other thread or fact its own item within a section. "
-        "Report only the final value of a corrected plan in your summaries. For Decided, Dates "
+        "Make the current plan clear when reporting a correction. For Decided, Dates "
         "and deadlines and For you, cite the decisive message using its exact local timestamp "
         "and a short continuous quote. In short and Topics may use a null citation.",
         schema,

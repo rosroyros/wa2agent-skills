@@ -28,7 +28,7 @@ def matches(patterns, text):
 def load_case(case):
     setup = read_json(case / "setup.json")
     truth = read_json(case / "truth.json")
-    if set(truth) - {*SECTIONS, "excluded"}:
+    if set(truth) - {*SECTIONS, "excluded", "correction"}:
         raise ValueError(f"{case.name} has an unknown truth field")
     source = [json.loads(line) for line in read_messages(case, setup).splitlines()]
     for section in SECTIONS:
@@ -50,12 +50,33 @@ def valid_citation(citation, source):
     )
 
 
+def reports_superseded_value(summary, correction):
+    """Every mention of the old value must identify it as the earlier plan."""
+    text = re.sub(correction["old"], "<old>", summary, flags=re.I)
+    if "<old>" not in text:
+        return False
+    text = re.sub(correction["current"], "<current>", text, flags=re.I)
+    value = r"(?:<old>|<current>)"
+    historical = (
+        r"\b(?:previously|originally|formerly|earlier|old|original|from|was|not|"
+        r"instead of|rather than|replaces?|replacing|no longer)"
+        rf"\s+(?:the\s+)?(?:(?:time|venue|scheduled)\s+)?(?:(?:at|of|for)\s+)?{value}"
+        rf"|{value}\s*(?:→|->|\b(?:was |has been |is )?(?:replaced by|moved to|changed to|"
+        r"rescheduled to|superseded by|the (?:old|original) (?:time|venue))\b)"
+    )
+    # Keep each occurrence separate. An earlier mention cannot excuse a later
+    # assertion that the old value is current again.
+    without_history = re.sub(historical, "", text, flags=re.I)
+    return "<old>" in without_history or ("<current>" in text and "<current>" not in without_history)
+
+
 def score(output, truth, source):
     errors = []
     if not isinstance(output, dict) or set(output) != {"sections"} or not isinstance(output["sections"], list):
         return ["output must contain a sections array"]
 
     order = []
+    topic_lines = set()
     found = {section: set() for section in SECTIONS}
     for block in output["sections"]:
         if not isinstance(block, dict) or block.get("section") not in SECTIONS:
@@ -74,12 +95,23 @@ def score(output, truth, source):
                 continue
             summary = item["summary"]
             if any(re.search(p, summary, re.I) for p in truth.get("excluded", [])):
-                errors.append(f"{section} includes a superseded or out-of-window value")
+                errors.append(f"{section} includes an out-of-window value")
+            if "correction" in truth and reports_superseded_value(summary, truth["correction"]):
+                errors.append(f"{section} reports a superseded value as current or unclear")
             citation = item["citation"]
             if section in CITED or citation is not None:
                 if not valid_citation(citation, source):
                     errors.append(f"{section} has a missing or invalid citation")
                     continue
+            if section == "topics":
+                # One line may cover several supported aspects of the conversation.
+                aspects = frozenset(index for index, entry in enumerate(truth.get("topics", []))
+                                    if matches(entry["patterns"], summary))
+                if not aspects or aspects in topic_lines:
+                    errors.append(f"topics contains an unexpected, repeated or unsupported item: {summary!r}")
+                topic_lines.add(aspects)
+                found[section].update(aspects)
+                continue
             for index, entry in enumerate(truth.get(section, [])):
                 if index in found[section] or not matches(entry["patterns"], summary):
                     continue
@@ -94,7 +126,7 @@ def score(output, truth, source):
         errors.append("sections repeated or out of order")
     for section in SECTIONS:
         for index, entry in enumerate(truth.get(section, [])):
-            if index not in found[section]:
+            if index not in found[section] and not entry.get("optional"):
                 errors.append(f"{section} missed {entry['summary']!r}")
     return errors
 
@@ -130,6 +162,11 @@ def self_test():
         if not any(expected_error in err for err in errors):
             raise ValueError(f"self-test missed {expected_error!r}: {errors}")
 
+    def accepted(answer):
+        errors = score(answer, truth, source)
+        if errors:
+            raise ValueError(f"self-test rejected supported wording: {errors}")
+
     good, truth, source = samples["corrected-plan"]
     bad = deepcopy(good)
     decision = next(b["items"][0] for b in bad["sections"] if b["section"] == "decided")
@@ -153,6 +190,7 @@ def self_test():
     personal.remove(question)
     bad["sections"].append({"section": "topics", "items": [question]})
     rejected(bad, "for_you missed")
+    rejected(bad, "topics contains an unexpected")
 
     good, truth, source = samples["casual-thread"]
     bad = deepcopy(good)
@@ -163,6 +201,60 @@ def self_test():
         {"summary": "Everyone agreed to bake biscuits.", "citation": citation},
     ]})
     rejected(bad, "decided contains an unexpected")
+
+    answer = deepcopy(good)
+    topics = next(b["items"] for b in answer["sections"] if b["section"] == "topics")
+    topics[0]["summary"] = "Bea asked about cookie shapes and Noor described a striped sock."
+    accepted(answer)
+    topics.reverse()
+    accepted(answer)
+    main_topic = topics.pop()
+    rejected(answer, "topics missed")
+    topics[:] = [main_topic]
+    accepted(answer)
+    topics.append({"summary": "Bea and Noor sold biscuits to raise money for school.", "citation": None})
+    rejected(answer, "topics contains an unexpected")
+
+    good, truth, source = samples["parent-en"]
+    answer = deepcopy(good)
+    personal = next(b["items"] for b in answer["sections"] if b["section"] == "for_you")
+    gate = next(item for item in personal if "gate" in item["summary"])
+    gate["summary"] = "Open request from Nell: take gate duty on 17 December and reply."
+    gate["citation"]["quote"] = "Please reply."
+    topic = next(b["items"][0] for b in answer["sections"] if b["section"] == "topics")
+    topic["summary"] = "Museum trip bus pickup point: you asked Nell to confirm it."
+    accepted(answer)
+    gate["summary"] = "Please reply to Nell about paying for the museum bus."
+    rejected(answer, "for_you missed")
+    gate["summary"] = "Can you cover the gate shift?"
+    gate["citation"] = personal[0]["citation"].copy()
+    rejected(answer, "for_you missed")
+
+    for case_name, plan, old, current in (
+        ("work-en", "release review", "10:00", "11:00"),
+        ("corrected-plan", "pantry pickup", "Oak Hall", "Pine Hall"),
+    ):
+        good, truth, source = samples[case_name]
+        answer = deepcopy(good)
+        decision = next(b["items"][0] for b in answer["sections"] if b["section"] == "decided")
+        for wording in (
+            f"The {plan} is now at {current}. This replaces the earlier {old}.",
+            f"The {plan} moved from {old} to {current}.",
+            f"The {plan} is at {current}, not {old}.",
+            f"For the {plan}, {old} was replaced by {current}.",
+        ):
+            decision["summary"] = wording
+            accepted(answer)
+        for wording in (
+            f"The {plan} is at {old}.",
+            f"The {plan} moved from {current} to {old}.",
+            f"The {plan} is now at {old}. This replaces the earlier {current}.",
+            f"The {plan} moved from {old} to {current}, then back to {old}.",
+        ):
+            decision["summary"] = wording
+            rejected(answer, "reports a superseded value")
+    decision["summary"] = "The pantry pickup moved from Birch Hall to Pine Hall."
+    rejected(answer, "out-of-window value")
 
     print(f"Self-test passed for {len(samples)} fixtures and caught all planted errors.")
 
