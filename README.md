@@ -52,7 +52,10 @@ Help me connect my WhatsApp chats to you through wa2agent. Read https://wa2agent
 
 ### <img src="assets/logos/claude.svg" alt="" width="18" height="18"> Claude and <img src="assets/logos/openai.svg" alt="" width="18" height="18"> ChatGPT
 
-Coming soon. Use Claude Code or Codex today.
+Add `https://wa2agent.link/mcp` as a custom connector (Claude: Settings > Connectors;
+ChatGPT: Plugins > Add custom MCP server, on Business, Enterprise and Edu plans),
+then press Allow. Guides: [Claude](https://wa2agent.link/connect/claude) ·
+[ChatGPT](https://wa2agent.link/connect/chatgpt).
 
 ## How is this different from lharries/whatsapp-mcp and other free servers?
 
@@ -136,23 +139,31 @@ school and family groups."
 Tested with fresh Claude Code and Codex agents: set up a vault, then read a
 message and an export email in new sessions.
 
-## Agent guides
+## WhatsApp MCP for Claude Code, Codex, Cursor, ChatGPT and other agents
 
-Step-by-step guides, also in [docs/](docs/README.md):
+One hosted WhatsApp MCP server works with every agent below, with nothing to install or keep running.
+Agents connect over MCP (sign in at `https://wa2agent.link/mcp`, or use your vault's address and access key),
+or read new messages by email. Step-by-step guides are also in [docs/](docs/README.md).
 
-- [Claude Code](https://wa2agent.link/connect/claude)
-- [Codex](https://wa2agent.link/connect/codex)
-- [Hermes Agent](https://wa2agent.link/connect/hermes)
-- [Cursor](https://wa2agent.link/connect/cursor)
-- [VS Code (GitHub Copilot)](https://wa2agent.link/connect/vscode)
-- [Gemini CLI](https://wa2agent.link/connect/gemini-cli)
-- [OpenClaw](https://wa2agent.link/connect/openclaw)
-- [Kimi Code](https://wa2agent.link/connect/kimi-code)
-- [ZCode (Z.ai)](https://wa2agent.link/connect/zcode)
-- [Grok Build (xAI)](https://wa2agent.link/connect/grok-build)
-- [Muse](https://wa2agent.link/connect/muse)
-- [Instinct](https://wa2agent.link/connect/instinct)
-- [Full setup guide](https://wa2agent.link/docs)
+| Agent | How it reads your chosen WhatsApp chats (read-only) | Guide |
+|---|---|---|
+| Claude (web, desktop, phone) | Custom connector, press Allow | [WhatsApp MCP for Claude](https://wa2agent.link/connect/claude) |
+| Claude Code | MCP | [WhatsApp MCP for Claude Code](https://wa2agent.link/connect/claude) |
+| ChatGPT | Custom MCP plugin (Business, Enterprise, Edu) | [WhatsApp MCP for ChatGPT](https://wa2agent.link/connect/chatgpt) |
+| Codex | MCP | [WhatsApp MCP for Codex](https://wa2agent.link/connect/codex) |
+| Cursor | MCP | [WhatsApp MCP for Cursor](https://wa2agent.link/connect/cursor) |
+| VS Code (GitHub Copilot) | MCP | [WhatsApp MCP for VS Code](https://wa2agent.link/connect/vscode) |
+| Gemini CLI | MCP | [WhatsApp MCP for Gemini CLI](https://wa2agent.link/connect/gemini-cli) |
+| Hermes Agent | MCP | [WhatsApp MCP for Hermes Agent](https://wa2agent.link/connect/hermes) |
+| OpenClaw | MCP | [WhatsApp MCP for OpenClaw](https://wa2agent.link/connect/openclaw) |
+| Kimi Code | MCP | [WhatsApp MCP for Kimi Code](https://wa2agent.link/connect/kimi-code) |
+| ZCode (Z.ai) | MCP | [WhatsApp MCP for ZCode](https://wa2agent.link/connect/zcode) |
+| Grok Build (xAI) | MCP | [WhatsApp MCP for Grok Build](https://wa2agent.link/connect/grok-build) |
+| Muse | MCP, or email to the inbox Muse reads | [WhatsApp MCP for Muse](https://wa2agent.link/connect/muse) |
+| Instinct | Email delivery to your Instinct address | [Instinct WhatsApp guide](https://wa2agent.link/connect/instinct) |
+| Claude Duet | Same Claude connector | [WhatsApp MCP for Claude Duet](https://wa2agent.link/connect/claude-duet) |
+
+[Full setup guide](https://wa2agent.link/docs)
 
 ## About
 
