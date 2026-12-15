@@ -8,25 +8,11 @@
     "url": "https://github.com/rosroyros/wa2agent-skills",
     "source": "github"
   },
-  "version": "1.1.2",
+  "version": "1.2.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://vault-{vault_id}.wa2agent.link/mcp",
-      "variables": {
-        "vault_id": {
-          "description": "Your vault ID, from the MCP address on your wa2agent vault page",
-          "isRequired": true
-        }
-      },
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Bearer <agent access key from your vault page>",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
+      "url": "https://wa2agent.link/mcp"
     },
     {
       "type": "streamable-http",
