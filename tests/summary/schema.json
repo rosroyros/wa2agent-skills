@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": ["in_short", "decided", "dates", "for_you", "topics"]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "summary": {
+                  "type": "string",
+                  "description": "A concise summary in the chat's language that includes the essential facts."
+                },
+                "citation": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "chat": {"type": "string"},
+                        "sender": {"type": "string"},
+                        "time": {
+                          "type": "string",
+                          "description": "The original local ISO timestamp, YYYY-MM-DDTHH:MM:SS."
+                        },
+                        "quote": {
+                          "type": "string",
+                          "description": "A short, contiguous excerpt copied verbatim from the decisive message."
+                        }
+                      },
+                      "required": ["chat", "sender", "time", "quote"],
+                      "additionalProperties": false
+                    },
+                    {"type": "null"}
+                  ]
+                }
+              },
+              "required": ["summary", "citation"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["section", "items"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["sections"],
+  "additionalProperties": false
+}

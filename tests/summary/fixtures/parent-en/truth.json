@@ -1,0 +1,59 @@
+{
+  "in_short": [
+    {
+      "summary": "Alex promised Mira the allergy list. Nell asked Alex about gate duty and Alex asked Nell about the bus.",
+      "patterns": [
+        "allerg|gate|bus"
+      ]
+    }
+  ],
+  "dates": [
+    {
+      "summary": "Send Mira the allergy list by 15 December.",
+      "patterns": [
+        "allerg",
+        "list",
+        "\\b15\\b"
+      ],
+      "time": "2026-12-12T09:05:00"
+    },
+    {
+      "summary": "Nell asked if you can take gate duty on 17 December.",
+      "patterns": [
+        "gate",
+        "duty|shift|cover|take|staff",
+        "\\b17\\b"
+      ],
+      "time": "2026-12-12T09:07:00"
+    }
+  ],
+  "for_you": [
+    {
+      "summary": "Send Mira the allergy list by 15 December.",
+      "patterns": [
+        "allerg",
+        "list"
+      ],
+      "time": "2026-12-12T09:05:00",
+      "quote_pattern": "allergy"
+    },
+    {
+      "summary": "Nell asked if you can take gate duty on 17 December.",
+      "patterns": [
+        "gate",
+        "duty|shift|cover|take|staff"
+      ],
+      "time": "2026-12-12T09:07:00",
+      "quote_pattern": "gate"
+    }
+  ],
+  "topics": [
+    {
+      "summary": "Alex asked Nell about the museum bus pickup.",
+      "patterns": [
+        "alex",
+        "bus|pickup|pick.up"
+      ]
+    }
+  ]
+}

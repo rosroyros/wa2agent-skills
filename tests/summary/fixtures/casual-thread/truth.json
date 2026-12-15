@@ -1,0 +1,19 @@
+{
+  "in_short": [
+    {
+      "summary": "The group traded stories about oddly shaped biscuits. Noor remembered a striped sock and Eli described a broken teapot.",
+      "patterns": [
+        "biscuit|cookie|bak"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "summary": "Bea and Noor led the discussion about biscuit shapes.",
+      "patterns": [
+        "bea|noor",
+        "biscuit|cookie|bak"
+      ]
+    }
+  ]
+}

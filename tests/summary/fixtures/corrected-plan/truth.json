@@ -1,0 +1,54 @@
+{
+  "in_short": [
+    {
+      "summary": "The pantry pickup moved to Pine Hall. The crew discussed equipment, labels and receipts.",
+      "patterns": [
+        "pickup|pick.up|pantry|pine"
+      ]
+    }
+  ],
+  "decided": [
+    {
+      "summary": "The pantry pickup is at Pine Hall.",
+      "patterns": [
+        "\\bPine Hall\\b"
+      ],
+      "time": "2026-12-14T09:12:00",
+      "quote_pattern": "Pine"
+    }
+  ],
+  "dates": [
+    {
+      "summary": "Receipts are due by 16 December.",
+      "patterns": [
+        "receipt",
+        "\\b16(?:th)?\\b"
+      ],
+      "time": "2026-12-14T09:08:00",
+      "quote_pattern": "16"
+    }
+  ],
+  "for_you": [
+    {
+      "summary": "Ivo asked you to bring the trolley.",
+      "patterns": [
+        "trolley|cart",
+        "bring|take|supply|provide|carry"
+      ],
+      "time": "2026-12-14T09:03:00",
+      "quote_pattern": "trolley"
+    },
+    {
+      "summary": "You promised to print the labels.",
+      "patterns": [
+        "label",
+        "print"
+      ],
+      "time": "2026-12-14T09:05:00",
+      "quote_pattern": "labels"
+    }
+  ],
+  "excluded": [
+    "Oak Hall|Birch Hall"
+  ]
+}

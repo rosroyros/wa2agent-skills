@@ -6,7 +6,10 @@ stored messages are encrypted with a key only your agent holds. Your agent
 connects over MCP (or reads new messages by email), and you do not run anything
 on your own computer.
 
-This repo holds the agent skill that sets it up.
+This repo includes skills to [connect WhatsApp](skills/wa2agent-whatsapp/SKILL.md),
+[get a daily brief](skills/whatsapp-brief/SKILL.md),
+[summarize one group chat](skills/whatsapp-group-summary/SKILL.md) and
+[make a WhatsApp Wrapped](skills/whatsapp-wrapped/SKILL.md).
 
 ## How do I let Claude (or another agent) read my WhatsApp?
 
@@ -111,6 +114,17 @@ example `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex).
 brief of urgent items, events, to-dos and follow-ups. Use wa2agent or another
 WhatsApp read tool for ongoing briefs, or a chat export for a one-off. Export
 reading also needs the sibling `whatsapp-wrapped` skill installed.
+
+### Summarize a WhatsApp group
+
+[WhatsApp group summary](skills/whatsapp-group-summary/SKILL.md) catches you up on one
+chat for a period you choose. It quotes the messages behind decisions, dates
+and requests for you. Use a WhatsApp read tool or a TXT or ZIP export. For
+exports, also install the sibling `whatsapp-wrapped` skill.
+
+```bash
+npx skills add rosroyros/wa2agent-skills --skill whatsapp-group-summary
+```
 
 ### WhatsApp Wrapped
 

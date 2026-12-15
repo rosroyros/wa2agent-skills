@@ -1,0 +1,46 @@
+{
+  "in_short": [
+    {
+      "summary": "Production checkout went down. The team moved the release review.",
+      "patterns": [
+        "checkout|review"
+      ]
+    }
+  ],
+  "decided": [
+    {
+      "summary": "The release review is now at 11:00 on 13 December in Room Pine.",
+      "patterns": [
+        "review",
+        "\\b11(?::00)?(?![:.][0-9])\\s*(?:am|a\\.m\\.)?\\b"
+      ],
+      "time": "2026-12-13T07:01:00",
+      "quote_pattern": "\\b11:00\\b"
+    }
+  ],
+  "dates": [
+    {
+      "summary": "The release review is now at 11:00 on 13 December in Room Pine.",
+      "patterns": [
+        "review",
+        "\\b11(?::00)?(?![:.][0-9])\\s*(?:am|a\\.m\\.)?\\b"
+      ],
+      "time": "2026-12-13T07:01:00",
+      "quote_pattern": "\\b11:00\\b"
+    }
+  ],
+  "for_you": [
+    {
+      "summary": "Call the on-call engineer about checkout.",
+      "patterns": [
+        "on.call",
+        "call|contact|reach|page"
+      ],
+      "time": "2026-12-13T07:00:00",
+      "quote_pattern": "on-call"
+    }
+  ],
+  "excluded": [
+    "\\b10(?::00)?\\s*(?:a\\.?m\\.?\\b)|\\b10:00\\b"
+  ]
+}
