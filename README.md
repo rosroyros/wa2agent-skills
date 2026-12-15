@@ -160,7 +160,7 @@ or read new messages by email. Step-by-step guides are also in [docs/](docs/READ
 | ZCode (Z.ai) | MCP | [WhatsApp MCP for ZCode](https://wa2agent.link/connect/zcode) |
 | Grok Build (xAI) | MCP | [WhatsApp MCP for Grok Build](https://wa2agent.link/connect/grok-build) |
 | Muse | MCP, or email to the inbox Muse reads | [WhatsApp MCP for Muse](https://wa2agent.link/connect/muse) |
-| Instinct | Email delivery to your Instinct address | [Instinct WhatsApp guide](https://wa2agent.link/connect/instinct) |
+| Instinct | Email to your Instinct address, or MCP | [Instinct WhatsApp guide](https://wa2agent.link/connect/instinct) |
 | Claude Duet | Same Claude connector | [WhatsApp MCP for Claude Duet](https://wa2agent.link/connect/claude-duet) |
 
 [Full setup guide](https://wa2agent.link/docs)
