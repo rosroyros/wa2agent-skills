@@ -9,7 +9,7 @@ on your own computer.
 This repo includes skills to [connect WhatsApp](skills/wa2agent-whatsapp/SKILL.md),
 [get a daily brief](skills/whatsapp-brief/SKILL.md),
 [summarize one group chat](skills/whatsapp-group-summary/SKILL.md),
-[put what needs you on your iPhone Home Screen](skills/whatsapp-widget/SKILL.md) and
+[put your WhatsApp to-dos and chat summaries on your iPhone Home Screen](skills/whatsapp-widget/SKILL.md) and
 [make a WhatsApp Wrapped](skills/whatsapp-wrapped/SKILL.md).
 
 ## How do I let Claude (or another agent) read my WhatsApp?
