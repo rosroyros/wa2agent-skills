@@ -1,6 +1,6 @@
 ---
 name: whatsapp-widget
-description: Put your WhatsApp on your iPhone Home Screen. Build live Claude widgets that show what needs you (questions people asked you, plans that changed, deadlines) and a one-line summary of each recent chat, from a read-only wa2agent connection.
+description: "Builds an iPhone or iPad Home Screen or Lock Screen widget from the person's WhatsApp chats (wa2agent connector): what needs them (questions, changed plans, deadlines, to-dos, replies waiting) and chat summaries. Use it whenever someone asks for any widget about WhatsApp on an iPhone, iPad or iOS, even a vague one (\"make me a WhatsApp widget\", \"my WhatsApp on my home screen\"). Load it together with iphone-widget-builder: that skill owns the build steps, this one adds the WhatsApp data logic and look. Not for Android, web pages or mockups."
 ---
 
 # WhatsApp widget for the iPhone Home Screen

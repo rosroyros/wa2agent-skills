@@ -139,13 +139,13 @@ widget = {
         : !s.at ? ["chat", s.byTap ? "Not loaded yet" : "Opening", s.byTap ? "Tap Load to start" : "Reading your chats", {}]
         : known ? ["check-circle", "Nothing needs you", "Checked " + clockOf(s.at), { style: "fill", color: MINT }]
         : ["chat", "Nothing yet", big ? "Your next items show here" : small ? "Questions, plans, dates" : "Questions, plans and dates show here", {}];
-      if (!big) return VStack({ align: "leading", spacing: 4, ...FULL, frameAlign: "topLeading" },
+      if (!big) return VStack({ align: "leading", spacing: 8, ...FULL, frameAlign: "topLeading" },
         HStack({ spacing: 8, ...LEFT }, small ? null : Icon(icon, { font: 17, color: MINT, ...o }), t(words, 15, "semibold", { minScale: 0.8, lineLimit: small ? 2 : 1, ...LEFT })),
         small && s.byTap ? null : small && first && !clear ? HStack({ spacing: 12, height: 24, ...LEFT }, [["question", SKY, "Questions"], ["swap", GOLD, "Changed plans"], ["calendar-dots", CORAL, "Deadlines"]].map(([name, color, label]) => Icon(name, { font: 17, style: "fill", color, label })))
           : second(line, 13, { lineLimit: 2, ...LEFT }));
       return VStack({ align: "leading", spacing: 12, ...FULL, frameAlign: "topLeading", padding: { top: 12 } },
         !first || (xl && !known) ? Icon(icon, o.style ? { font: xl ? 56 : 40, ...o } : { font: xl ? 56 : 40, style: "duotone", color: INK, fill: MINT }) : null,
-        VStack({ align: "leading", spacing: 4, ...LEFT }, t(words, 20, "semibold", { lineLimit: 2, ...LEFT }), second(line, 15, { lineLimit: 2, ...LEFT })),
+        VStack({ align: "leading", spacing: 8, ...LEFT }, t(words, 20, "semibold", { lineLimit: 2, ...LEFT }), second(line, 15, { lineLimit: 2, ...LEFT })),
         first && !wide ? VStack({ align: "leading", spacing: xl ? 12 : 8, padding: { top: 4 }, ...LEFT }, legendRows(xl ? 36 : 24)) : null); };
     const list = (rh, size, lines, meta, room, words) => items.length ? List({ id: "need", spacing: 0 }, head(room, words), items.map(it => row(it, rh, size, lines, meta)))
       : VStack({ spacing: 0, ...FULL }, HStack({ height: 32, padding: { trailing: room }, ...LEFT }, t(words || smallHead, 15, "semibold", { minScale: 0.75, ...LEFT })), quietState());
