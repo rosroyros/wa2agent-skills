@@ -1,0 +1,42 @@
+{
+ "name": "WhatsApp Needs You",
+ "prompt": "An iPhone widget from the Wa2agent MCP connector that shows what in my recent WhatsApp chats and groups needs me: questions people asked me, plans that changed, and deadlines with their dates, the most urgent first, with a tick for each. A look native to iOS and WhatsApp: the iPhone's own white or dark widget ground with WhatsApp green, and a small 'powered by wa2agent.link' line at the bottom. Chat summaries are in a separate widget.",
+ "look": {
+  "level": 3,
+  "style": "iOS WhatsApp",
+  "idea": "What in my chats is waiting on me",
+  "hero": "Open count on a green badge beside the title",
+  "archetype": "color-coded list",
+  "palette": "iOS white or dark ground, WhatsApp green badge and ticks; blue for questions, amber for changes, orange for deadlines",
+  "type": "default, title 17, rows 15 over 15"
+ },
+ "hosts": [
+  "wa.me",
+  "wa2agent.link"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Wa2agent MCP",
+  "tools": [
+   "list_chats",
+   "get_messages"
+  ],
+  "reads": [
+   "get_messages",
+   "list_chats"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 15
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

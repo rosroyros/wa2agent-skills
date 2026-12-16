@@ -1,0 +1,41 @@
+{
+ "name": "WhatsApp Summary",
+ "prompt": "An iPhone widget from the Wa2agent MCP connector with a one-line summary of each of my recently active WhatsApp chats and groups, newest first, with how many chats were active today. Tapping a direct chat opens it in WhatsApp. A look native to iOS and WhatsApp: the iPhone's own white or dark widget ground with WhatsApp green and a colored initial for each chat, and a small 'powered by wa2agent.link' line at the bottom. What needs you is in a separate widget, WhatsApp Needs You.",
+ "look": {
+  "level": 3,
+  "style": "iOS WhatsApp",
+  "idea": "What each recent chat is about",
+  "hero": "Chats active today on a mint badge, then one row per chat",
+  "archetype": "color-coded list",
+  "palette": "iOS white or dark ground, WhatsApp green marks, badge and ticks, pastel initials",
+  "type": "default, title 17, rows 15 over 15"
+ },
+ "hosts": [
+  "wa.me"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Wa2agent MCP",
+  "tools": [
+   "list_chats",
+   "get_messages"
+  ],
+  "reads": [
+   "get_messages",
+   "list_chats"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 15
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
